@@ -16,7 +16,7 @@ export const router = createBrowserRouter([
       // La carta es inmersiva: sin navegación inferior.
       {
         path: '/carta',
-        lazy: async () => ({ Component: (await import('@/pages/CartaPage')).CartaPage }),
+        lazy: async () => ({ Component: (await import('@/features/carta/CartaPage')).CartaPage }),
       },
       {
         element: <AppShell />,

@@ -245,6 +245,9 @@ isOneToOne: false
               "categorias": Json,"created_at": string,"excluir_de_cartas": boolean,"favorita": boolean,"id": string,"idioma": string,"libro_autor": string,"libro_id": string,"libro_titulo": string,"nota_personal": string,"origen": string,"pagina": string,"pendiente_etiquetado": boolean,"personaje_id": string,"personaje_nombre": string,"saga_id": string,"saga_nombre": string,"texto": string,"total": number
             }[]
                            },
+"carta_contexto":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
 "gasto_ia_mes":
 { Args: { "p_mes": string }; Returns: number
                            },

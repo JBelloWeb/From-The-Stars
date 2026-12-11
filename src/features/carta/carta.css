@@ -1,0 +1,121 @@
+/* Carta a las estrellas: animaciones de la respuesta (doc 02 §6.3). Solo transform, opacity,
+ * filter y máscaras. Con reduced motion el CSS global ya acorta todo a 1 ms y el componente
+ * no aplica estas clases. */
+
+/* Llegada del papel desde el cielo (600 ms, ease-enter). */
+.carta-llega {
+  animation: carta-llega var(--dur-l) var(--ease-enter) both;
+}
+@keyframes carta-llega {
+  from {
+    opacity: 0;
+    transform: translateY(-24px) rotate(-1.5deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(0.5deg);
+  }
+}
+
+/* Tinta: cada palabra aparece (280 ms) y la tinta húmeda se asienta 400 ms después. */
+.carta-tinta {
+  animation: carta-tinta 680ms var(--ease-standard) both;
+}
+@keyframes carta-tinta {
+  0% {
+    opacity: 0;
+    filter: blur(2px);
+    color: var(--color-tinta-humeda);
+  }
+  41% {
+    opacity: 1;
+    filter: blur(0);
+    color: var(--color-tinta-humeda);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0);
+    color: var(--color-tinta-900);
+  }
+}
+
+.carta-fade {
+  animation: carta-fade var(--dur-s) var(--ease-standard) both;
+}
+.carta-fade-lento {
+  animation: carta-fade 300ms var(--ease-standard) both;
+}
+@keyframes carta-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Constelación que se dibuja en paralelo a la llegada (800 ms). */
+.carta-trazo {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: carta-trazo 800ms var(--ease-standard) forwards;
+}
+@keyframes carta-trazo {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Desvanecer (900 ms): se borra de abajo hacia arriba y sube un poco. */
+.carta-desvanece {
+  mask-image: linear-gradient(to bottom, black 0 45%, transparent 62%);
+  mask-size: 100% 300%;
+  mask-repeat: no-repeat;
+  animation: carta-desvanece 900ms var(--ease-exit) forwards;
+}
+@keyframes carta-desvanece {
+  from {
+    mask-position: 0 0%;
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    mask-position: 0 100%;
+    transform: translateY(-12px);
+    opacity: 0;
+  }
+}
+.carta-fundido-salida {
+  animation: carta-fundido-salida var(--dur-s) linear forwards;
+}
+@keyframes carta-fundido-salida {
+  to {
+    opacity: 0;
+  }
+}
+
+/* La estrella de favorita se estampa. */
+.carta-estampa {
+  animation: carta-estampa 240ms var(--ease-enter) both;
+}
+@keyframes carta-estampa {
+  from {
+    transform: scale(1.4);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+/* Mientras las estrellas leen: "Las estrellas están leyendo…" respira despacio. */
+.carta-respira {
+  animation: carta-respira 2.4s ease-in-out infinite alternate;
+}
+@keyframes carta-respira {
+  from {
+    opacity: 0.65;
+  }
+  to {
+    opacity: 1;
+  }
+}

@@ -48,6 +48,8 @@ export interface StarrySkyProps {
   /** Halo de vela en la esquina. */
   candle?: boolean;
   seed?: string;
+  /** Las estrellas "leen": titila un tercio del cielo, más rápido (espera de la carta). */
+  intense?: boolean;
 }
 
 /**
@@ -59,6 +61,7 @@ export function StarrySky({
   count = 60,
   candle = false,
   seed = 'cielo',
+  intense = false,
 }: StarrySkyProps) {
   const reduce = useReducedMotion();
   const stars = useMemo(() => makeStars(count, hashString(seed)), [count, seed]);
@@ -79,26 +82,30 @@ export function StarrySky({
     >
       <div className="texture-sky absolute inset-0" />
       <svg className="absolute inset-0 h-full w-full" preserveAspectRatio="none">
-        {stars.map((st, i) => (
-          <circle
-            key={i}
-            cx={`${st.x}%`}
-            cy={`${st.y}%`}
-            r={st.r}
-            fill={fill[st.tone]}
-            opacity={st.twinkle ? undefined : 0.55 + (st.r - 1) * 0.25}
-            className={st.twinkle && !reduce ? 'animate-twinkle' : undefined}
-            style={
-              st.twinkle && !reduce
-                ? {
-                    animationDuration: `${st.dur.toFixed(2)}s`,
-                    animationDelay: `${st.delay.toFixed(2)}s`,
-                    animationPlayState: hidden ? 'paused' : 'running',
-                  }
-                : undefined
-            }
-          />
-        ))}
+        {stars.map((st, i) => {
+          const twinkle = st.twinkle || (intense && i % 3 === 0);
+          const dur = intense ? 1.6 + (st.dur - 3) / 2 : st.dur;
+          return (
+            <circle
+              key={i}
+              cx={`${st.x}%`}
+              cy={`${st.y}%`}
+              r={st.r}
+              fill={fill[st.tone]}
+              opacity={st.twinkle || (twinkle && !reduce) ? undefined : 0.55 + (st.r - 1) * 0.25}
+              className={twinkle && !reduce ? 'animate-twinkle' : undefined}
+              style={
+                twinkle && !reduce
+                  ? {
+                      animationDuration: `${dur.toFixed(2)}s`,
+                      animationDelay: `${st.delay.toFixed(2)}s`,
+                      animationPlayState: hidden ? 'paused' : 'running',
+                    }
+                  : undefined
+              }
+            />
+          );
+        })}
       </svg>
       {candle && <div className="candle-halo absolute inset-0 motion-safe:animate-candle" />}
     </div>

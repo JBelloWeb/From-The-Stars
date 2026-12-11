@@ -428,3 +428,8 @@ verify_jwt = true
 # sb_secret_* que el gateway no reconoce como JWT.
 [functions.asignar-categorias]
 verify_jwt = false
+
+# verify_jwt = false: la función valida el JWT de la sesión (auth.getUser) y responde 401 { error: 'sin_sesion' }
+# con headers CORS (el 401 del gateway no los trae y el cliente no podría leerlo).
+[functions.carta]
+verify_jwt = false
