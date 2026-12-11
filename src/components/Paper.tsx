@@ -1,4 +1,4 @@
-import { useReducedMotion } from 'motion/react';
+import { useReducedMotion } from '@/lib/useReducedMotion';
 import type { ElementType, HTMLAttributes, ReactNode } from 'react';
 import { cn } from '@/lib/cn';
 import { deckleFor, rotationFor } from '@/lib/paper';

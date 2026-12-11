@@ -7,7 +7,7 @@ export interface ChipProps {
   /** Si se pasa, el chip es un botón con `aria-pressed`; si no, es una etiqueta. */
   onToggle?: (selected: boolean) => void;
   selected?: boolean;
-  /** `paper` = chip mini dentro de tarjetas de papel. */
+  /** `paper` = sobre papel (etiqueta mini en tarjetas o, con `onToggle`, chip de formulario). */
   surface?: 'night' | 'paper';
   className?: string;
 }
@@ -20,7 +20,7 @@ export function Chip({
   surface = 'night',
   className,
 }: ChipProps) {
-  if (!onToggle || surface === 'paper') {
+  if (!onToggle) {
     return (
       <span
         className={cn(
@@ -53,7 +53,9 @@ export function Chip({
           'transition-colors duration-(--dur-s) ease-standard',
           selected
             ? 'bg-laton-400 text-noche-900'
-            : 'border border-noche-400 text-marfil-100 group-hover:border-laton-400',
+            : surface === 'paper'
+              ? 'border border-sepia-500 bg-papel-200 text-tinta-700 group-hover:border-laton-600'
+              : 'border border-noche-400 text-marfil-100 group-hover:border-laton-400',
         )}
       >
         {selected && <Check size={16} weight="bold" aria-hidden="true" />}

@@ -1,13 +1,15 @@
 import { createBrowserRouter } from 'react-router';
-import { EntrarPage } from '@/features/auth/EntrarPage';
 import { RequireSession } from '@/features/auth/RequireSession';
 import { EscritorioPage } from '@/pages/EscritorioPage';
 import { AppShell } from './AppShell';
 
-// El escritorio y la entrada van en el bundle inicial; el resto se carga bajo demanda
+// El escritorio va en el bundle inicial (la entrada, que trae Motion, se carga aparte); el resto se carga bajo demanda
 // (igual queda en el precache del service worker para uso offline).
 export const router = createBrowserRouter([
-  { path: '/entrar', element: <EntrarPage /> },
+  {
+    path: '/entrar',
+    lazy: async () => ({ Component: (await import('@/features/auth/EntrarPage')).EntrarPage }),
+  },
   {
     element: <RequireSession />,
     children: [
@@ -22,12 +24,32 @@ export const router = createBrowserRouter([
           { path: '/', element: <EscritorioPage /> },
           {
             path: '/citas',
-            lazy: async () => ({ Component: (await import('@/pages/CitasPage')).CitasPage }),
+            lazy: async () => ({
+              Component: (await import('@/features/citas/CitasPage')).CitasPage,
+            }),
+          },
+          {
+            path: '/citas/nueva',
+            lazy: async () => ({
+              Component: (await import('@/features/citas/CitaFormPage')).CitaNuevaPage,
+            }),
+          },
+          {
+            path: '/citas/importar',
+            lazy: async () => ({
+              Component: (await import('@/features/citas/ImportarCitasPage')).ImportarCitasPage,
+            }),
           },
           {
             path: '/citas/:id',
             lazy: async () => ({
-              Component: (await import('@/pages/CitaDetallePage')).CitaDetallePage,
+              Component: (await import('@/features/citas/CitaDetallePage')).CitaDetallePage,
+            }),
+          },
+          {
+            path: '/citas/:id/editar',
+            lazy: async () => ({
+              Component: (await import('@/features/citas/CitaFormPage')).CitaEditarPage,
             }),
           },
           {

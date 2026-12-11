@@ -19,6 +19,41 @@ export default defineConfig({
   resolve: {
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
   },
+  build: {
+    rolldownOptions: {
+      output: {
+        // Dependencias pesadas en chunks propios: cachean aparte entre despliegues y Motion
+        // solo se descarga con las pantallas que animan (entrada, carta, hojas, toasts).
+        codeSplitting: {
+          groups: [
+            // El helper de precarga de Vite iba a parar al chunk de Motion y lo arrastraba al inicio.
+            { name: 'vite-runtime', test: /preload-helper/, priority: 40 },
+            {
+              name: 'react',
+              test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/,
+              priority: 30,
+            },
+            {
+              name: 'router',
+              test: /node_modules[\\/](react-router|cookie|set-cookie-parser)[\\/]/,
+              priority: 20,
+            },
+            {
+              name: 'supabase',
+              test: /node_modules[\\/](@supabase|tslib|iceberg-js)[\\/]/,
+              priority: 20,
+            },
+            {
+              name: 'motion',
+              test: /node_modules[\\/](motion|motion-dom|motion-utils|framer-motion)[\\/]/,
+              priority: 20,
+            },
+            { name: 'query', test: /node_modules[\\/]@tanstack[\\/]/, priority: 20 },
+          ],
+        },
+      },
+    },
+  },
   plugins: [
     react(),
     tailwindcss(),

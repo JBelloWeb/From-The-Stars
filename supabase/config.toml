@@ -422,3 +422,9 @@ verify_jwt = false
 
 [functions.cambiar-pin]
 verify_jwt = true
+
+# verify_jwt = false: la función valida por su cuenta el JWT de la sesión (auth.getUser) o la service
+# role (seed de la colección base), y responde 401 si no hay ninguno. Así acepta también claves
+# sb_secret_* que el gateway no reconoce como JWT.
+[functions.asignar-categorias]
+verify_jwt = false

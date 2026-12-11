@@ -237,7 +237,18 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
-            "login_bloqueado_hasta":
+            "aplicar_categorias_ia":
+{ Args: { "p_asignaciones": Json }; Returns: number
+                           },
+"buscar_citas":
+{ Args: { "p_categorias"?: (string)[],"p_libro"?: string,"p_limite"?: number,"p_offset"?: number,"p_origen"?: string,"p_pendientes"?: boolean,"p_personaje"?: string,"p_q"?: string,"p_saga"?: string,"p_solo_favoritas"?: boolean }; Returns: {
+              "categorias": Json,"created_at": string,"excluir_de_cartas": boolean,"favorita": boolean,"id": string,"idioma": string,"libro_autor": string,"libro_id": string,"libro_titulo": string,"nota_personal": string,"origen": string,"pagina": string,"pendiente_etiquetado": boolean,"personaje_id": string,"personaje_nombre": string,"saga_id": string,"saga_nombre": string,"texto": string,"total": number
+            }[]
+                           },
+"gasto_ia_mes":
+{ Args: { "p_mes": string }; Returns: number
+                           },
+"login_bloqueado_hasta":
 { Args: Record<PropertyKey, never>; Returns: string
                            },
 "login_registrar_exito":
@@ -246,11 +257,17 @@ isOneToOne: false
 "login_registrar_fallo":
 { Args: Record<PropertyKey, never>; Returns: Record<string, unknown>
                            },
+"normalizar_busqueda":
+{ Args: { "p_texto": string }; Returns: string
+                           },
 "normalizar_texto":
 { Args: { "p_texto": string }; Returns: string
                            },
 "sumar_uso_ia":
 { Args: { "p_costo_usd": number,"p_mes": string,"p_tokens_entrada": number,"p_tokens_salida": number }; Returns: number
+                           },
+"tsquery_busqueda":
+{ Args: { "p_q": string }; Returns: unknown
                            }
           }
           Enums: {

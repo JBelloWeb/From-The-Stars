@@ -87,13 +87,13 @@ Dos capas, para que las cartas nunca dejen de responderse:
 2. **Límite en la consola de Anthropic:** límite de gasto mensual de US$5 en el workspace de la clave, como red de seguridad por si falla el contador. Si la API lo rechaza por límite o cuota (error 429 o 400 de facturación), la función también pasa al modo palabras clave.
 
 **Modo palabras clave (sin IA):**
-- Diccionario versionado en el repo (`supabase/functions/_shared/palabras_clave.json`): cada categoría de la taxonomía con sus palabras y raíces en español (p. ej. *tristeza*: triste, llor, vacío, pena, extraño…).
+- Diccionario versionado en el repo (`supabase/functions/_shared/palabras_clave.ts`, módulo puro): cada categoría de la taxonomía con sus palabras y raíces en español (p. ej. *tristeza*: triste, llor, vacío, pena, extraño…).
 - La carta se normaliza (minúsculas, sin tildes) y se cuentan coincidencias por categoría. Ganan las 1 a 3 categorías con más coincidencias.
 - Se traen las candidatas de esas categorías con las mismas reglas de siempre (anti-repetición, `excluir_de_cartas`, prioridad de propias) y se elige una al azar, ponderando por cantidad de coincidencias. Sin coincidencias, cualquier cita no mostrada recientemente.
 - La respuesta se ve igual que siempre: el usuario no nota el cambio en el papel. En Ajustes aparece "Las estrellas responden de memoria hasta el 1 de <mes>" y el gasto del mes.
 - **Categorías al cargar citas:** mientras dure el tope, las citas sin categorías se etiquetan en silencio con el mismo diccionario de palabras clave aplicado al texto de la cita.
 
-Se prueba con tests de `deno test`: contador en US$4,99 → llama a la IA; en US$5,00 → no llama y responde por palabras clave; API devolviendo 429 → responde por palabras clave.
+Se prueba con `node --test` sobre los módulos puros de `supabase/functions/_shared/` (`presupuesto.ts`, `palabras_clave.ts`): contador en US$4,99 → llama a la IA; en US$5,00 → no llama y responde por palabras clave; API devolviendo 429 → responde por palabras clave.
 
 ## 4. Offline y sincronización
 
@@ -113,8 +113,8 @@ Se prueba con tests de `deno test`: contador en US$4,99 → llama a la IA; en US
 
 ## 5. Colección base de citas (seed)
 
-- **Formato:** `supabase/seed/citas.json` en el repo, versionado. Cada entrada lleva `texto`, `libro`, `autor`, `saga?`, `personaje?`, `categorias[]`, `idioma`, `origen: "base"`, `fuente`.
-- **Carga:** un script (`npm run seed`) inserta libros, personajes y citas, asigna categorías con Haiku a las que no las traigan y es idempotente (upsert por hash del texto).
+- **Formato:** `supabase/seed/citas_base.json` en el repo, versionado. Cada entrada lleva `texto`, `libro`, `autor`, `saga?`, `personaje?`, `categorias[]`, `idioma`, `origen: "base"`, `fuente`.
+- **Carga:** `scripts/seed-base.mjs` (`npm run seed:base`) inserta libros, personajes y citas, asigna categorías con Haiku a las que no las traigan y es idempotente (upsert por hash del texto).
 - **Contenido:** lo aporta el usuario más adelante. Conviene que cubra todas las categorías emocionales (consuelo, valor, amor, duelo, humor, esperanza, ira, soledad…) para que el top-20 siempre tenga variedad.
 - **Derechos:**
   - Citas **breves** (hasta ~2 o 3 frases, por debajo de ~300 caracteres), con atribución de libro y autor, en una app privada y no comercial. Es el escenario más defendible del derecho de cita, aunque no garantiza nada.

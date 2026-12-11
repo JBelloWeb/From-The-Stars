@@ -15,7 +15,9 @@
     "format": "prettier --write .",
     "setup:local": "node scripts/setup-local.mjs",
     "pin:set": "node scripts/set-pin.mjs",
-    "db:types": "supabase gen types typescript --local > src/types/db.ts"
+    "db:types": "supabase gen types typescript --local > src/types/db.ts",
+    "test:functions": "node --test \"supabase/functions/_shared/*.test.ts\"",
+    "seed:base": "node scripts/seed-base.mjs"
   },
   "dependencies": {
     "@fontsource-variable/dancing-script": "^5.3.1",

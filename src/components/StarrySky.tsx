@@ -1,4 +1,4 @@
-import { useReducedMotion } from 'motion/react';
+import { useReducedMotion } from '@/lib/useReducedMotion';
 import { useEffect, useMemo, useState } from 'react';
 import { cn } from '@/lib/cn';
 import { hashString } from '@/lib/paper';
