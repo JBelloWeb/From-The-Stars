@@ -1,0 +1,29 @@
+# Dependencias y build
+node_modules/
+dist/
+dev-dist/
+*.tsbuildinfo
+coverage/
+
+# Entorno (nunca commitear valores reales)
+.env
+.env.*
+!.env.example
+
+# Supabase
+supabase/.temp/
+supabase/.branches/
+supabase/functions/.env
+
+# Playwright
+test-results/
+playwright-report/
+playwright/.cache/
+
+# Editor / SO
+.DS_Store
+Thumbs.db
+*.log
+.vscode/*
+!.vscode/extensions.json
+.idea/

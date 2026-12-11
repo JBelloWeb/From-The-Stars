@@ -1,0 +1,45 @@
+/*
+ * Fuentes autoalojadas (OFL 1.1) vía @fontsource. Solo subset latin y pesos usados.
+ * Se precachean con el service worker (woff2 en globPatterns de Workbox).
+ */
+@import '@fontsource/alegreya-sans/latin-400.css';
+@import '@fontsource/alegreya-sans/latin-400-italic.css';
+@import '@fontsource/alegreya-sans/latin-500.css';
+@import '@fontsource/alegreya-sans/latin-700.css';
+@import '@fontsource/eb-garamond/latin-400.css';
+@import '@fontsource/eb-garamond/latin-400-italic.css';
+@import '@fontsource/eb-garamond/latin-600.css';
+@import '@fontsource/cinzel/latin-500.css';
+
+/* Dancing Script variable: el paquete no trae CSS solo-latin, se declara a mano.
+   font-display: optional (doc 3.3): si no llega a tiempo, la carta cae en EB Garamond itálica. */
+@font-face {
+  font-family: 'Dancing Script';
+  font-style: normal;
+  font-display: optional;
+  font-weight: 400 700;
+  src: url('@fontsource-variable/dancing-script/files/dancing-script-latin-wght-normal.woff2')
+    format('woff2-variations');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Fallbacks métricos (CLS ≈ 0) mientras cargan UI y citas. */
+@font-face {
+  font-family: 'Alegreya Sans Fallback';
+  src: local('Arial'), local('Helvetica'), local('Roboto');
+  size-adjust: 92%;
+  ascent-override: 98%;
+  descent-override: 29%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'EB Garamond Fallback';
+  src: local('Georgia'), local('Times New Roman');
+  size-adjust: 88%;
+  ascent-override: 105%;
+  descent-override: 31%;
+  line-gap-override: 0%;
+}

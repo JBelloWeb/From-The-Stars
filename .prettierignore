@@ -1,0 +1,12 @@
+dist
+dev-dist
+coverage
+node_modules
+package-lock.json
+docs
+CLAUDE.md
+supabase
+scripts
+playwright-report
+test-results
+src/types/db.ts

@@ -1,0 +1,50 @@
+@import 'tailwindcss';
+@import './tokens.css';
+@import './fonts.css';
+@import './textures.css';
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background-color: var(--color-noche-950);
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    min-height: 100dvh;
+    font-family: var(--font-ui);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    color: var(--color-text-primary);
+    background-color: var(--color-bg-app);
+    font-synthesis-weight: none;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* 7. Foco visible: 2 px + 2 px de separación; estelar-300 sobre noche, estelar-600 sobre papel. */
+  :focus-visible {
+    outline: 2px solid var(--color-focus-dark);
+    outline-offset: 2px;
+  }
+  .on-paper :focus-visible,
+  .on-paper:focus-visible {
+    outline-color: var(--color-focus-paper);
+  }
+
+  ::selection {
+    background-color: rgb(201 164 92 / 0.35);
+  }
+}
+
+/* 6.5: sin titileo, sin vela animada, sin sacudidas; transiciones ≤ 200 ms. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-iteration-count: 1 !important;
+    animation-duration: 1ms !important;
+    transition-duration: min(var(--dur-s), 200ms) !important;
+    scroll-behavior: auto !important;
+  }
+}

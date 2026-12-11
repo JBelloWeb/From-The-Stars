@@ -1,0 +1,142 @@
+/*
+ * Texturas livianas (doc 4.1): CSS + SVG inline como data URI, sin bitmaps.
+ * feTurbulence se aplica en pseudo-elementos estáticos, nunca en capas que animan.
+ */
+
+@utility texture-paper {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--color-papel-100);
+  background-image: radial-gradient(
+    ellipse at 50% 45%,
+    transparent 55%,
+    rgb(106 74 44 / 0.08) 100%
+  );
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    border-radius: inherit;
+    opacity: 0.07;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.25 0 0 0 0 0.18 0 0 0 0 0.1 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+@utility texture-wood {
+  background-color: var(--color-madera-800);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='240'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.02 0.6' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.25 0 0 0 0 0.16 0 0 0 0.35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E"),
+    repeating-linear-gradient(
+      90deg,
+      rgb(255 255 255 / 0.015) 0 1px,
+      transparent 1px 7px,
+      rgb(0 0 0 / 0.05) 7px 8px,
+      transparent 8px 19px
+    ),
+    linear-gradient(180deg, var(--color-madera-800), var(--color-madera-700));
+}
+
+@utility texture-leather {
+  position: relative;
+  background-color: var(--color-cuero-700);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='l'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23l)'/%3E%3C/svg%3E");
+  /* Costura: línea punteada de latón al 40 % a 6 px del borde superior. */
+  &::after {
+    content: '';
+    position: absolute;
+    left: 8px;
+    right: 8px;
+    top: 6px;
+    border-top: 1px dashed rgb(201 164 92 / 0.4);
+    pointer-events: none;
+  }
+}
+
+/* Cielo: degradé noche-950 → noche-900 + dos capas de estrellas generadas con radial-gradient. */
+@utility texture-sky {
+  background-color: var(--color-noche-900);
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, rgb(237 230 214 / 0.8), transparent),
+    radial-gradient(1px 1px at 33% 72%, rgb(237 230 214 / 0.6), transparent),
+    radial-gradient(1.5px 1.5px at 58% 26%, rgb(224 194 127 / 0.8), transparent),
+    radial-gradient(1px 1px at 81% 61%, rgb(169 188 255 / 0.7), transparent),
+    radial-gradient(1px 1px at 92% 12%, rgb(237 230 214 / 0.5), transparent),
+    radial-gradient(1px 1px at 6% 88%, rgb(237 230 214 / 0.4), transparent),
+    linear-gradient(180deg, var(--color-noche-950) 0%, #10142a 40%, var(--color-noche-900) 100%);
+  background-size:
+    220px 260px,
+    180px 210px,
+    310px 290px,
+    260px 240px,
+    150px 170px,
+    340px 300px,
+    100% 100%;
+}
+
+/* Halo de vela (decorativo). */
+@utility candle-halo {
+  background: radial-gradient(circle at 85% 8%, rgb(244 184 96 / 0.18), transparent 45%);
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes candle-halo {
+  from {
+    opacity: 0.78; /* ≈ 0.14 / 0.18 */
+  }
+  to {
+    opacity: 1.11; /* ≈ 0.20 / 0.18 */
+  }
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  16% {
+    transform: translateX(-4px);
+  }
+  33% {
+    transform: translateX(4px);
+  }
+  50% {
+    transform: translateX(-4px);
+  }
+  66% {
+    transform: translateX(4px);
+  }
+  83% {
+    transform: translateX(-2px);
+  }
+}
+
+@keyframes flame {
+  0%,
+  100% {
+    transform: scaleY(1) skewX(0deg);
+  }
+  20% {
+    transform: scaleY(1.04) skewX(-2deg);
+  }
+  45% {
+    transform: scaleY(0.97) skewX(1.5deg);
+  }
+  70% {
+    transform: scaleY(1.03) skewX(-1deg);
+  }
+  85% {
+    transform: scaleY(0.96) skewX(2deg);
+  }
+}

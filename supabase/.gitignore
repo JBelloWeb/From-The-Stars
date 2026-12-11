@@ -1,0 +1,11 @@
+# Supabase
+.branches
+.temp
+
+# dotenvx
+.env.keys
+.env.local
+.env.*.local
+
+# Secrets locales de las Edge Functions (los genera scripts/setup-local.mjs)
+functions/.env
