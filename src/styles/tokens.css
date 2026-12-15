@@ -22,13 +22,13 @@
   --color-madera-700: #2a1b26;
   --color-madera-500: #4e3340;
   --color-cuero-700: #3a1f2e;
-  /* Lomos generados (portada placeholder, §3.5): seis cueros, el tono sale del título. */
-  --color-lomo-0: #4a2e24;
-  --color-lomo-1: #3b2a40;
-  --color-lomo-2: #233a36;
-  --color-lomo-3: #4d3a1f;
-  --color-lomo-4: #2a3350;
-  --color-lomo-5: #5a2626;
+  /* Lomos generados (portada placeholder, §3.5): seis cueros de tonos joya, el tono sale del título. */
+  --color-lomo-0: #6b1f33; /* vino */
+  --color-lomo-1: #2c2a6e; /* índigo */
+  --color-lomo-2: #1f4a3f; /* esmeralda */
+  --color-lomo-3: #4a2f6e; /* violeta */
+  --color-lomo-4: #1e3358; /* azul noche */
+  --color-lomo-5: #5a2848; /* ciruela */
   --color-papel-50: #f7f0e1;
   --color-papel-100: #efe4cc;
   --color-papel-200: #e3d3b0;

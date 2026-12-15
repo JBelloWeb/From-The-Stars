@@ -1,4 +1,4 @@
-import { Books, MagnifyingGlass, Plus, Rows, SquaresFour } from '@phosphor-icons/react';
+import { Books, MagnifyingGlass, Plus, Rows } from '@phosphor-icons/react';
 import { useState } from 'react';
 import { Link } from 'react-router';
 import { Button } from '@/components/Button';
@@ -10,8 +10,9 @@ import { Sheet } from '@/components/Sheet';
 import { cn } from '@/lib/cn';
 import { toast } from '@/stores/toast';
 import { mensajeDeError } from './api';
+import { Estante } from './components/Estante';
 import { EstrellasFijas } from './components/Estrellas';
-import { Lomo, PortadaLibro } from './components/Portada';
+import { Lomo } from './components/Portada';
 import { useEstanteUi, type Segmento } from './estante';
 import { useCrearSaga, useEstante, useSagasResumen } from './hooks';
 import {
@@ -31,7 +32,7 @@ const SEGMENTOS: { id: Segmento; etiqueta: string }[] = [
   { id: 'sagas', etiqueta: 'Sagas' },
 ];
 
-/** Bitácora: estantería (grilla de portadas o filas tipo lomo) y sagas. */
+/** Bitácora: estantería (lomos sobre tablas, o lista) y sagas. */
 export function BitacoraPage() {
   const segmento = useEstanteUi((s) => s.segmento);
   const set = useEstanteUi((s) => s.set);
@@ -152,8 +153,8 @@ function Libros() {
         <div role="group" aria-label="Vista" className="flex">
           {(
             [
-              ['grilla', 'Portadas', SquaresFour],
-              ['filas', 'Lomos', Rows],
+              ['estante', 'Estante', Books],
+              ['filas', 'Lista', Rows],
             ] as const
           ).map(([id, etiqueta, Icono]) => (
             <button
@@ -200,33 +201,12 @@ function Libros() {
         <Vacio />
       ) : libros.length === 0 ? (
         <p className="mt-6 text-center text-body text-bruma-300">Ningún libro coincide con eso.</p>
-      ) : vista === 'grilla' ? (
-        <Grilla libros={libros} />
+      ) : vista === 'estante' ? (
+        <Estante libros={libros} />
       ) : (
         <Filas libros={libros} />
       )}
     </>
-  );
-}
-
-function Grilla({ libros }: { libros: LibroEstante[] }) {
-  return (
-    <ul aria-label="Libros" className="grid grid-cols-3 gap-x-3 gap-y-5 sm:grid-cols-4">
-      {libros.map((l) => (
-        <li key={l.id}>
-          <Link to={`/libros/${l.id}`} className="group block rounded-paper">
-            <div className="transition-transform duration-(--dur-s) ease-standard group-hover:-translate-y-0.5">
-              <PortadaLibro src={l.portada_src} titulo={l.titulo} compacto />
-            </div>
-            <p className="mt-1.5 line-clamp-2 text-caption text-marfil-100">{l.titulo}</p>
-            {l.puntuacion !== null && (
-              <EstrellasFijas valor={l.puntuacion} tamano={11} className="text-laton-400" />
-            )}
-            {l.estado === 'leyendo' && <p className="text-caption text-laton-400">Leyendo</p>}
-          </Link>
-        </li>
-      ))}
-    </ul>
   );
 }
 

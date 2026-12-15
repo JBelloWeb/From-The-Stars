@@ -56,6 +56,21 @@ async function entrar(page: Page) {
       json: [
         libro('00000000-0000-4000-8000-00000000000a', 'Una corte de llamas plateadas', 'leyendo'),
         libro('00000000-0000-4000-8000-00000000000b', 'Terminado hace rato', 'terminado'),
+        ...[
+          'Una corte de rosas y espinas',
+          'Una corte de niebla y furia',
+          'Una corte de alas y ruina',
+          'Trono de cristal',
+          'Corona de medianoche',
+          'Heredera de fuego',
+          'El nombre del viento',
+          'Orgullo y prejuicio',
+          'Cumbres borrascosas',
+          'La sombra del viento',
+          'Circe',
+        ].map((t, i) =>
+          libro(`00000000-0000-4000-8000-0000000001${String(i).padStart(2, '0')}`, t, 'terminado'),
+        ),
       ],
     }),
   );
@@ -95,4 +110,16 @@ test('en pantalla ancha usa la escena horizontal', async ({ page }) => {
   await expect(page.locator('main img').first()).toHaveAttribute('src', /escena-horizontal/);
   if (process.env.CAPTURAS)
     await page.screenshot({ path: `${process.env.CAPTURAS}/escritorio-1440.png` });
+});
+
+test('la bitácora es un estante de lomos', async ({ page }) => {
+  await entrar(page);
+  await page.goto('/bitacora');
+  const libros = page.getByRole('list', { name: 'Libros' });
+  await expect(libros.getByRole('link')).toHaveCount(13);
+  await expect(
+    libros.getByRole('link', { name: 'Una corte de llamas plateadas, Sarah J. Maas, leyendo' }),
+  ).toBeVisible();
+  if (process.env.CAPTURAS)
+    await page.screenshot({ path: `${process.env.CAPTURAS}/estante-375.png`, fullPage: true });
 });
