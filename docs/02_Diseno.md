@@ -19,6 +19,16 @@ Prevalece sobre lo que contradiga en las secciones siguientes.
 - **Bitácora:** la vista principal es un estante: lomos de cuero parados sobre tablas de madera, título en vertical, ancho y alto derivados del id, el libro en curso asoma. La lista queda como vista alternativa.
 - **Mensajes:** las confirmaciones (guardado, borrado) solo se anuncian al lector de pantalla; se ven los errores y los avisos con acción.
 
+**Segunda ronda (Correcciones 12–19):**
+
+- **Sin vela dibujada:** se quitó el SVG de la vela de la carta y de la entrada (la vela pintada de la escena sigue siendo Ajustes).
+- **Cielo en todas las vistas** (`Cielo.tsx`, fijo detrás de todo): degradé índigo, nebulosas violeta, azul y vino, estrellas, el resplandor desenfocado de la ciudad tomado de la escena y dos capas de niebla lavanda que se desplazan muy lento (quietas con movimiento reducido). El `body` no tiene fondo propio.
+- **iPhone a pantalla completa:** barra de estado translúcida (`apple-mobile-web-app-status-bar-style: black-translucent`), escritorio `fixed inset-0`; en vertical la escena se agranda hasta recortar ≤ 10 % de los costados (más el izquierdo) y lo que sobra arriba queda tras la barra de estado, en cielo. Los generadores solo entregan 9:16, por eso el encuadre y no una imagen 1:2.
+- **Controles "vidrio de noche"** (`@utility vidrio`): píldoras translúcidas con filo de luz. Pestañas en Cinzel con una estrella bajo la elegida (`Pestanas`), buscador en píldora (`CampoBusqueda`), acciones de cabecera en círculos de vidrio (`BotonIcono`), chips que se encienden en violeta con una estrella (sobre papel: punteados que se sellan en lacre), botón primario dorado con halo, hojas y ajustes en vidrio.
+- **Cabeceras:** "← Escritorio" (o "← Bitácora", "← Citas") escrito en Cinzel; título centrado en Cinzel con `Ornamento` (filete y estrella de cuatro puntas). Formularios: "× Cancelar" y el sello dorado "Guardar" (`CabeceraFormulario`).
+- **Formularios menos rígidos:** etiquetas en Cinzel versalitas, renglón punteado que al enfocar se vuelve trazo de lacre (sin cajas ni contorno azul), elecciones como fichas con ícono que quedan selladas en lacre (`Eleccion`), casillas como sellos, sin "(opcional)" ni asteriscos (lo obligatorio va con `aria-required`), aclaraciones como placeholder o solo para lector de pantalla, contador de la cita recién cerca del tope.
+- **Carta → niebla estrellada:** al final del ritual el sobre sube apenas, se desenfoca y se deshace en ~200 motas de polvo estelar con destellos y bocanadas de niebla violeta (`nieblaEstrellada` en `ritual.ts`).
+
 ---
 
 ## 1. Concepto visual
