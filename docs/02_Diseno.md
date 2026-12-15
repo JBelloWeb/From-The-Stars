@@ -4,6 +4,23 @@ Fecha: 2026-12-11. Basado en `00_Brief.md` y `README.md`. Alcance: concepto visu
 
 ---
 
+## 0. Rediseño Velaris (2026-12-15, `Correcciones.md` + `Mood Board.canvas`)
+
+Prevalece sobre lo que contradiga en las secciones siguientes.
+
+- **Dirección:** Velaris, la ciudad de luz estelar. Noche índigo y violeta, luz estelar plateada, ámbar de vela y vino. Fantasía pintada, interfaz limpia y sin mensajes de sistema.
+- **Paleta:** `noche-*` pasa a índigo (`#0a0919`, `#110f2a`, `#1b1840`, `#3b3570`, `#7a76ad`); `madera-*` y `cuero-700` a ciruela oscuro; `lacre-*` a vino (`#7a1f33`, `#561526`); nuevos `vino-400 #a3354f` y `violeta-400 #9a7bd8`; `bruma-300 #b0abcf`. Lomos en tonos joya (vino, índigo, esmeralda, violeta, azul noche, ciruela).
+- **Cursiva:** Dancing Script siempre (`font-display: block`, sin Segoe Script ni Apple Chancery de respaldo). La diferencia entre pantallas era el respaldo del sistema, no la resolución.
+- **Monograma:** una C de serifa alta (es por una persona) con terminal en gota y la cola rematada en una estrella de cuatro puntas. SVG propio en `Logo.tsx` (`Monograma`); favicon e íconos PWA salen de `scripts/generar-iconos.mjs`.
+- **Escritorio = escena ilustrada** (reemplaza §5.2 y la textura de madera de §4.1): una ilustración pintada vertical (celular) y otra horizontal (pantalla ancha) de una ventana al cielo sobre Velaris y un escritorio. Ocupa todo el ancho, se apoya abajo y, si sobra alto, arriba sigue el cielo. Fuentes en `design-src/escena/` (generadas con IA en Figma), WebP en `src/assets/escena/` (≈ 200 KB cada una, en el precache).
+- **Navegación por la escena** (reemplaza la barra inferior de §8): carta con lacre → escribir; frasco de estrellas → citas; pila de libros → bitácora; vela → ajustes. Cada objeto es un enlace con nombre accesible; al llegar, un brillo recorre los objetos una vez; al pasar o enfocar vuelve el brillo y aparece su nombre en Cinzel. Las demás pantallas vuelven al escritorio con el monograma de la cabecera. Zonas en `src/pages/escena.ts`.
+- **Libro en curso:** la portada (o lomo generado) del libro en estado "leyendo" se apoya en el escritorio; si hay varios, uno al azar por visita. Lleva a su ficha.
+- **Carta:** sin placeholder ni renglones; la etiqueta y el aviso "no se guardará" quedan solo para lector de pantalla.
+- **Bitácora:** la vista principal es un estante: lomos de cuero parados sobre tablas de madera, título en vertical, ancho y alto derivados del id, el libro en curso asoma. La lista queda como vista alternativa.
+- **Mensajes:** las confirmaciones (guardado, borrado) solo se anuncian al lector de pantalla; se ven los errores y los avisos con acción.
+
+---
+
 ## 1. Concepto visual
 
 **"Un escritorio junto a la ventana, de noche."** La app es el escritorio de alguien que escribe a las estrellas: madera oscura gastada, una vela encendida, un tintero, papeles sueltos con bordes irregulares y, del otro lado de la ventana, un cielo profundo con constelaciones. Cuando una carta se envía, se dobla, se desprende del escritorio y se disuelve en polvo de estrellas. La respuesta llega igual de silenciosa: un papel que aparece y se escribe solo, con tinta que todavía se está secando.
