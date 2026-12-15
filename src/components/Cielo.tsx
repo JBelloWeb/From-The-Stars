@@ -1,4 +1,4 @@
-import horizontal from '@/assets/escena/escena-horizontal.webp';
+import { ESCENAS, useEscena } from '@/lib/escena';
 import { StarrySky } from './StarrySky';
 
 /**
@@ -8,6 +8,7 @@ import { StarrySky } from './StarrySky';
  * Decorativo; la niebla queda quieta con movimiento reducido.
  */
 export function Cielo() {
+  const horizontal = useEscena((s) => ESCENAS[s.estilo].horizontal.src);
   return (
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
       <div className="absolute inset-0 bg-[linear-gradient(180deg,var(--color-noche-950)_0%,#15113a_45%,#1d1846_100%)]" />

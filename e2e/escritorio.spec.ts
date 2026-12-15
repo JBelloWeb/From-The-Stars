@@ -123,3 +123,27 @@ test('la bitácora es un estante de lomos', async ({ page }) => {
   if (process.env.CAPTURAS)
     await page.screenshot({ path: `${process.env.CAPTURAS}/estante-375.png`, fullPage: true });
 });
+
+test('en Ajustes se elige la escena serena y el escritorio la usa', async ({ page }) => {
+  await entrar(page);
+  await page.goto('/ajustes');
+  await page.getByRole('button', { name: 'Noche serena' }).click();
+  await page.getByRole('link', { name: 'Volver al escritorio' }).click();
+  await expect(page.locator('main img').first()).toHaveAttribute('src', /escena-vertical-serena/);
+  if (process.env.CAPTURAS) {
+    await page.addStyleTag({
+      content: 'nav[aria-label="Escritorio"] a { outline: 2px solid #f0f !important; }',
+    });
+    await page.screenshot({ path: `${process.env.CAPTURAS}/serena-375.png` });
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await expect(page.locator('main img').first()).toHaveAttribute(
+      'src',
+      /escena-horizontal-serena/,
+    );
+    await page
+      .locator('main img')
+      .first()
+      .evaluate((img: HTMLImageElement) => img.decode());
+    await page.screenshot({ path: `${process.env.CAPTURAS}/serena-1440.png` });
+  }
+});

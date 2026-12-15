@@ -7,7 +7,7 @@ import { useEstante } from '@/features/bitacora/hooks';
 import type { LibroEstante } from '@/features/bitacora/tipos';
 import { cn } from '@/lib/cn';
 import { useMediaQuery } from '@/lib/useMediaQuery';
-import { ESCENAS, type Rect } from './escena';
+import { ESCENAS, useEscena, type Rect } from '@/lib/escena';
 
 /** Uno de los libros en curso, al azar (Correcciones §5). `r` en [0, 1). */
 export function elegirLeyendo(libros: readonly LibroEstante[], r: number): LibroEstante | null {
@@ -45,7 +45,8 @@ function encuadre(ar: number, ancha: boolean): CSSProperties {
  */
 export function EscritorioPage() {
   const ancha = useMediaQuery('(min-aspect-ratio: 1/1)');
-  const escena = ESCENAS[ancha ? 'horizontal' : 'vertical'];
+  const estilo = useEscena((s) => s.estilo);
+  const escena = ESCENAS[estilo][ancha ? 'horizontal' : 'vertical'];
   const estante = useEstante();
   const [azar] = useState(() => Math.random());
   const libro = elegirLeyendo(estante.data ?? [], azar);

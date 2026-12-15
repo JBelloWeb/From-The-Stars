@@ -28,6 +28,7 @@ Prevalece sobre lo que contradiga en las secciones siguientes.
 - **Cabeceras:** "← Escritorio" (o "← Bitácora", "← Citas") escrito en Cinzel; título centrado en Cinzel con `Ornamento` (filete y estrella de cuatro puntas). Formularios: "× Cancelar" y el sello dorado "Guardar" (`CabeceraFormulario`).
 - **Formularios menos rígidos:** etiquetas en Cinzel versalitas, renglón punteado que al enfocar se vuelve trazo de lacre (sin cajas ni contorno azul), elecciones como fichas con ícono que quedan selladas en lacre (`Eleccion`), casillas como sellos, sin "(opcional)" ni asteriscos (lo obligatorio va con `aria-required`), aclaraciones como placeholder o solo para lector de pantalla, contador de la cita recién cerca del tope.
 - **Carta → niebla estrellada:** al final del ritual el sobre sube apenas, se desenfoca y se deshace en ~200 motas de polvo estelar con destellos y bocanadas de niebla violeta (`nieblaEstrellada` en `ritual.ts`).
+- **Dos escenas del escritorio** (`src/lib/escena.ts`): "Velaris" (la original, saturada, predeterminada) y "Noche serena" (desaturada: luna, índigo pizarra, lavanda y plata, niebla en el valle). Se elige en Ajustes → Apariencia → Escena del escritorio y se recuerda en el dispositivo; el resplandor del cielo de las demás vistas toma la escena elegida.
 
 ---
 
