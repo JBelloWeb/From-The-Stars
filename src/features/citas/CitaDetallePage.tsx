@@ -27,7 +27,7 @@ export function CitaDetallePage() {
 
   return (
     <main className="mx-auto max-w-content px-screen pb-6">
-      <PageHeader title="Cita" back="/citas" />
+      <PageHeader title="Cita" back="/citas" backLabel="Citas" />
       {cita.isPending ? (
         <p role="status" className="mt-6 text-center text-body text-bruma-300">
           Buscando la cita en el cajón…
@@ -123,7 +123,7 @@ export function CitaDetallePage() {
                 <div className="mt-8 flex flex-col gap-3">
                   <Link
                     to={`/citas/${c.id}/editar`}
-                    className="inline-flex min-h-12 items-center justify-center gap-2 rounded-control border border-laton-400 px-5 text-label text-laton-400"
+                    className="inline-flex min-h-12 items-center justify-center gap-2 vidrio rounded-pill border-laton-400/45 px-6 text-label text-laton-300"
                   >
                     <PencilSimple size={20} aria-hidden="true" />
                     Editar

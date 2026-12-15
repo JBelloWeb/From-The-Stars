@@ -43,7 +43,7 @@ export function Toaster() {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.2, ease: [0.2, 0, 0, 1] }}
               className={cn(
-                'pointer-events-auto flex w-full max-w-content items-center gap-3 rounded-field border-l-[3px] bg-noche-800 px-4 py-3 text-body-sm text-marfil-100 shadow-surface',
+                'pointer-events-auto flex w-full max-w-content items-center gap-3 vidrio rounded-pill border-l-[3px] px-5 py-3 text-body-sm text-marfil-100 shadow-surface',
                 toneStyles[t.tone].border,
                 !esVisible(t) && 'sr-only',
               )}

@@ -14,36 +14,39 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const base =
-  'inline-flex items-center justify-center gap-2 select-none font-ui text-label rounded-control ' +
-  'transition-[transform,background-color,box-shadow,color] duration-(--dur-xs) ease-standard ' +
+  'inline-flex items-center justify-center gap-2 select-none font-ui text-label rounded-pill ' +
+  'transition-[transform,background-color,box-shadow,color,border-color] duration-(--dur-s) ease-standard ' +
   'active:scale-[0.97] aria-disabled:opacity-40 aria-disabled:cursor-not-allowed ' +
   'aria-disabled:active:scale-100';
 
+/** Dorado de vela con un halo suave (Correcciones §15). */
+const dorado =
+  'px-6 text-noche-950 bg-[linear-gradient(180deg,var(--color-laton-300),var(--color-laton-400)_60%)] ' +
+  'shadow-[inset_0_1px_0_rgb(255_255_255/0.35),0_0_18px_rgb(224_194_127/0.28)] ' +
+  'hover:shadow-[inset_0_1px_0_rgb(255_255_255/0.35),0_0_26px_rgb(224_194_127/0.45)]';
+
 const variants: Record<ButtonVariant, Record<ButtonSurface, string>> = {
-  primary: {
-    night:
-      'px-5 text-noche-900 bg-[linear-gradient(180deg,var(--color-laton-300),var(--color-laton-400)_45%)] ' +
-      'shadow-[inset_0_0_0_1px_var(--color-laton-300)] hover:brightness-105',
-    paper:
-      'px-5 text-noche-900 bg-[linear-gradient(180deg,var(--color-laton-300),var(--color-laton-400)_45%)] ' +
-      'shadow-[inset_0_0_0_1px_var(--color-laton-300)] hover:brightness-105',
-  },
+  primary: { night: dorado, paper: dorado },
   secondary: {
-    night: 'px-5 text-laton-400 border border-laton-400 hover:bg-laton-400/10',
-    paper: 'px-5 text-laton-600 border border-sepia-500 hover:bg-papel-200',
+    night:
+      'vidrio px-6 text-laton-300 border-laton-400/45 hover:border-laton-300 hover:shadow-[0_0_18px_rgb(224_194_127/0.25)]',
+    paper: 'px-6 text-lacre-600 border border-dashed border-sepia-500 hover:border-lacre-600',
   },
   tertiary: {
-    night: 'px-3 text-marfil-100 underline underline-offset-4 decoration-1',
-    paper: 'px-3 text-estelar-600 underline underline-offset-4 decoration-1',
+    night: 'px-3 text-bruma-300 underline underline-offset-4 decoration-1 hover:text-marfil-100',
+    paper: 'px-3 text-lacre-600 underline underline-offset-4 decoration-1',
   },
   destructive: {
-    night: 'px-5 bg-lacre-600 text-papel-100 hover:brightness-110',
-    paper: 'px-5 bg-lacre-600 text-papel-100 hover:brightness-110',
+    night:
+      'px-6 text-papel-50 bg-[radial-gradient(circle_at_35%_30%,var(--color-vino-400),var(--color-lacre-600)_70%)] hover:brightness-110',
+    paper:
+      'px-6 text-papel-50 bg-[radial-gradient(circle_at_35%_30%,var(--color-vino-400),var(--color-lacre-600)_70%)] hover:brightness-110',
   },
 };
 
 /**
- * Botón: primario latón, secundario (noche/papel), terciario (link) y destructivo (lacre).
+ * Botón: primario dorado con halo, secundario de vidrio (noche) o punteado (papel), terciario
+ * (link) y destructivo (lacre). Todos en píldora.
  * Deshabilitado = `aria-disabled` + opacidad 40 % (sigue siendo enfocable y anunciable).
  */
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(

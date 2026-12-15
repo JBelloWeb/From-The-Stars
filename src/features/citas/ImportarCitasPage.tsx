@@ -43,7 +43,7 @@ export function ImportarCitasPage() {
 
   return (
     <main className="mx-auto max-w-content px-screen pb-6">
-      <PageHeader title="Importar citas" back="/citas" />
+      <PageHeader title="Importar citas" back="/citas" backLabel="Citas" />
       {paso === 'pegar' && (
         <Pegar
           texto={texto}

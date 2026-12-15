@@ -1,9 +1,18 @@
+import {
+  Book,
+  BookBookmark,
+  BookOpen,
+  DeviceTablet,
+  Headphones,
+  SealCheck,
+  type Icon,
+} from '@phosphor-icons/react';
 import { useState, type FormEvent } from 'react';
 import { Combobox } from '@/components/Combobox';
+import { Eleccion } from '@/components/Eleccion';
 import { PaperInput } from '@/components/PaperInput';
 import { Paper } from '@/components/Paper';
 import { normalizarTexto } from '@/features/citas/importar';
-import { cn } from '@/lib/cn';
 import { useEstante, useSagasResumen } from '../hooks';
 import { hoyIso } from '../reglas';
 import { ETIQUETA_ESTADO, ETIQUETA_FORMATO, type EstadoLibro, type Formato } from '../tipos';
@@ -11,55 +20,25 @@ import { validarLibro, type CampoLibro, type LibroFormState } from '../formulari
 import { CamposFecha } from './CamposFecha';
 import { PortadaPicker } from './PortadaPicker';
 
-function Opciones<T extends string>({
-  etiqueta,
-  opciones,
-  valor,
-  onChange,
-  permitirNinguna = false,
-}: {
-  etiqueta: string;
-  opciones: { id: T; etiqueta: string }[];
-  valor: T | null;
-  onChange: (v: T | null) => void;
-  permitirNinguna?: boolean;
-}) {
-  return (
-    <fieldset>
-      <legend className="mb-1 text-label text-tinta-700">{etiqueta}</legend>
-      <div className="flex flex-wrap gap-x-2">
-        {opciones.map((o) => (
-          <button
-            key={o.id}
-            type="button"
-            aria-pressed={valor === o.id}
-            onClick={() => onChange(permitirNinguna && valor === o.id ? null : o.id)}
-            className="group inline-flex min-h-11 items-center"
-          >
-            <span
-              className={cn(
-                'inline-flex h-8 items-center rounded-pill px-3 text-caption',
-                valor === o.id
-                  ? 'bg-laton-400 text-noche-900'
-                  : 'border border-sepia-500 bg-papel-200 text-tinta-700',
-              )}
-            >
-              {o.etiqueta}
-            </span>
-          </button>
-        ))}
-      </div>
-    </fieldset>
-  );
-}
-
+const ICONO_ESTADO: Record<EstadoLibro, Icon> = {
+  por_leer: BookBookmark,
+  leyendo: BookOpen,
+  terminado: SealCheck,
+};
+const ICONO_FORMATO: Record<Formato, Icon> = {
+  papel: Book,
+  ebook: DeviceTablet,
+  audio: Headphones,
+};
 const ESTADOS = (Object.keys(ETIQUETA_ESTADO) as EstadoLibro[]).map((id) => ({
   id,
   etiqueta: ETIQUETA_ESTADO[id],
+  icono: ICONO_ESTADO[id],
 }));
 const FORMATOS = (Object.keys(ETIQUETA_FORMATO) as Formato[]).map((id) => ({
   id,
   etiqueta: ETIQUETA_FORMATO[id],
+  icono: ICONO_FORMATO[id],
 }));
 
 /**
@@ -119,9 +98,12 @@ export function LibroForm({
   return (
     <form id={formId} noValidate onSubmit={enviar} className="mt-2">
       <Paper seed={formId} flat>
-        <div className="flex flex-col gap-5">
+        <div className="flex flex-col gap-6">
           <PaperInput
-            label="Título *"
+            label="Título"
+            required
+            aria-required="true"
+            placeholder="Como figura en la tapa"
             value={s.titulo}
             onChange={(e) => {
               set({ titulo: e.target.value });
@@ -130,11 +112,11 @@ export function LibroForm({
             error={ver('titulo')}
             maxLength={300}
             autoFocus={modo === 'crear'}
-            fieldClassName="font-quote text-q-body"
+            fieldClassName="font-quote text-q-feature"
           />
           <PaperInput
             label="Autor"
-            hint="Si son varios, separalos con coma."
+            placeholder="Si son varios, separados por coma"
             value={s.autor}
             onChange={(e) => {
               set({ autor: e.target.value });
@@ -152,7 +134,7 @@ export function LibroForm({
 
           <div className="flex flex-col gap-3">
             <Combobox
-              label="Saga (opcional)"
+              label="Saga"
               selectedLabel={s.saga ? ('nueva' in s.saga ? s.saga.nueva : s.saga.nombre) : null}
               query={sagaQuery}
               onQueryChange={setSagaQuery}
@@ -168,7 +150,7 @@ export function LibroForm({
               <div className="flex items-end gap-3">
                 <PaperInput
                   label="Orden en la saga"
-                  hint="1, 2… o 2,5 para una novela corta."
+                  placeholder="1, 2… o 2,5"
                   inputMode="decimal"
                   value={s.orden}
                   onChange={(e) => set({ orden: e.target.value })}
@@ -179,7 +161,7 @@ export function LibroForm({
                 <button
                   type="button"
                   onClick={() => set({ saga: null, orden: '' })}
-                  className="min-h-11 px-2 text-body-sm text-estelar-600 underline underline-offset-4"
+                  className="min-h-11 px-2 text-body-sm text-lacre-600 underline underline-offset-4"
                 >
                   Sin saga
                 </button>
@@ -189,7 +171,7 @@ export function LibroForm({
 
           {modo === 'crear' ? (
             <>
-              <Opciones
+              <Eleccion
                 etiqueta="¿Cómo está?"
                 opciones={ESTADOS}
                 valor={s.estado}
@@ -216,21 +198,17 @@ export function LibroForm({
               )}
             </>
           ) : (
-            <div>
-              <Opciones
-                etiqueta="Estado"
-                opciones={ESTADOS}
-                valor={s.estado}
-                onChange={(estado) => set({ estado: estado ?? s.estado })}
-              />
-              <p className="mt-1 text-body-sm text-sepia-700">
-                Sale solo de las lecturas; cambialo acá solo para corregirlo.
-              </p>
-            </div>
+            <Eleccion
+              etiqueta="Estado"
+              descripcion="Sale solo de las lecturas; cambialo acá solo para corregirlo."
+              opciones={ESTADOS}
+              valor={s.estado}
+              onChange={(estado) => set({ estado: estado ?? s.estado })}
+            />
           )}
 
-          <Opciones
-            etiqueta="Formato (opcional)"
+          <Eleccion
+            etiqueta="Formato"
             opciones={FORMATOS}
             valor={s.formato}
             onChange={(formato) => set({ formato })}

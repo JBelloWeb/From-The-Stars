@@ -2,10 +2,8 @@ import { WarningCircle, WifiSlash } from '@phosphor-icons/react';
 import { motion, useAnimationControls, useReducedMotion } from 'motion/react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Navigate, useLocation, useNavigate } from 'react-router';
-import { Candle } from '@/components/Candle';
 import { Logo } from '@/components/Logo';
 import { Paper } from '@/components/Paper';
-import { StarrySky } from '@/components/StarrySky';
 import { useOnline } from '@/lib/useOnline';
 import { supabase } from '@/lib/supabase';
 import { entrar, mensajeDeFallo } from './entrar';
@@ -85,11 +83,10 @@ export function EntrarPage() {
 
   return (
     <main className="relative flex min-h-dvh flex-col items-center px-4 pt-[calc(3rem+env(safe-area-inset-top))] pb-10">
-      <StarrySky candle />
       {!online && (
         <div
           role="status"
-          className="relative z-10 mb-6 flex w-full max-w-content items-center gap-2 rounded-field bg-noche-800 px-4 py-3 text-body-sm text-bruma-300"
+          className="relative z-10 mb-6 flex w-full max-w-content items-center gap-2 vidrio rounded-field px-4 py-3 text-body-sm text-bruma-300"
         >
           <WifiSlash size={20} aria-hidden="true" />
           Sin conexión. Si ya ingresaste en este dispositivo, podés seguir leyendo tus citas.
@@ -177,8 +174,6 @@ export function EntrarPage() {
           </form>
         </Paper>
       </motion.div>
-
-      <Candle className="absolute bottom-4 left-4 z-10" />
     </main>
   );
 }

@@ -1,6 +1,6 @@
-import { X } from '@phosphor-icons/react';
 import { useState } from 'react';
-import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
+import { CabeceraFormulario } from '@/components/CabeceraFormulario';
+import { useNavigate, useParams, useSearchParams } from 'react-router';
 import { Button } from '@/components/Button';
 import { Paper } from '@/components/Paper';
 import { Sheet } from '@/components/Sheet';
@@ -15,39 +15,6 @@ import {
   type LibroFormState,
 } from './formulario';
 import { useActualizarLibro, useBorrarLibro, useCrearLibro, useLibro } from './hooks';
-
-function Cabecera({
-  titulo,
-  cerrar,
-  formId,
-  guardando,
-}: {
-  titulo: string;
-  cerrar: string;
-  formId: string;
-  guardando: boolean;
-}) {
-  return (
-    <header className="flex min-h-14 items-center gap-2 pt-[env(safe-area-inset-top)]">
-      <Link
-        to={cerrar}
-        aria-label="Cerrar sin guardar"
-        className="-ml-2 grid size-11 place-items-center rounded-full text-marfil-100"
-      >
-        <X size={24} weight="light" aria-hidden="true" />
-      </Link>
-      <h1 className="flex-1 text-title text-marfil-100">{titulo}</h1>
-      <button
-        type="submit"
-        form={formId}
-        aria-disabled={guardando || undefined}
-        className="min-h-11 px-2 text-label text-laton-400 aria-disabled:opacity-40"
-      >
-        {guardando ? 'Guardando…' : 'Guardar'}
-      </button>
-    </header>
-  );
-}
 
 export function LibroNuevoPage() {
   const navigate = useNavigate();
@@ -77,7 +44,12 @@ export function LibroNuevoPage() {
 
   return (
     <main className="mx-auto max-w-content px-screen pb-6">
-      <Cabecera titulo="Nuevo libro" cerrar={volver} formId={formId} guardando={crear.isPending} />
+      <CabeceraFormulario
+        titulo="Nuevo libro"
+        cerrar={volver}
+        formId={formId}
+        guardando={crear.isPending}
+      />
       <LibroForm
         formId={formId}
         modo="crear"
@@ -120,7 +92,7 @@ export function LibroEditarPage() {
 
   return (
     <main className="mx-auto max-w-content px-screen pb-6">
-      <Cabecera
+      <CabeceraFormulario
         titulo="Editar libro"
         cerrar={`/libros/${id}`}
         formId={formId}

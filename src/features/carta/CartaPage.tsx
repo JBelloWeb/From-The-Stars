@@ -2,7 +2,6 @@ import { ArrowLeft } from '@phosphor-icons/react';
 import { Suspense, lazy, useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, useBlocker, useNavigate } from 'react-router';
 import { Button } from '@/components/Button';
-import { Candle } from '@/components/Candle';
 import { Paper } from '@/components/Paper';
 import { StarrySky } from '@/components/StarrySky';
 import { cn } from '@/lib/cn';
@@ -99,21 +98,21 @@ export function CartaPage() {
       tabIndex={-1}
       className="relative flex min-h-dvh flex-col px-screen pt-[env(safe-area-inset-top)] pb-[calc(2rem+env(safe-area-inset-bottom))] focus:outline-none"
     >
-      <StarrySky candle seed="carta" intense={leyendo} />
+      <StarrySky fondo={false} seed="carta" intense={leyendo} />
 
       <div className="relative z-10 flex h-14 items-center justify-between">
         <Link
           to="/"
           aria-label="Volver al escritorio"
           className={cn(
-            '-ml-2 grid size-11 place-items-center text-marfil-100',
+            '-ml-2 inline-flex min-h-11 items-center gap-2 px-2 text-bruma-300 hover:text-marfil-100',
             !conVolver && 'invisible',
           )}
           tabIndex={conVolver ? undefined : -1}
         >
-          <ArrowLeft size={24} weight="light" aria-hidden="true" />
+          <ArrowLeft size={20} weight="light" aria-hidden="true" />
+          <span className="font-display text-caption tracking-[0.16em] uppercase">Escritorio</span>
         </Link>
-        <Candle />
       </div>
 
       <div role="status" aria-live="polite" aria-atomic="true" className="sr-only">

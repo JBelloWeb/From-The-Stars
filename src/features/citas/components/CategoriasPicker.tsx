@@ -18,10 +18,12 @@ export function CategoriasPicker({ grupos, value, onChange, loading }: Categoria
   const lleno = value.length >= MAX_CATEGORIAS;
   return (
     <fieldset className="flex flex-col gap-3">
-      <legend className="text-label text-tinta-700">Categorías (opcional)</legend>
-      <p className="text-body-sm text-sepia-700">
-        Si no elegís ninguna, las estrellas las eligen por vos. Hasta {MAX_CATEGORIAS}.
-      </p>
+      <legend className="font-display text-caption tracking-[0.14em] text-sepia-700 uppercase">
+        Categorías
+        <span className="sr-only">
+          . Si no elegís ninguna, las estrellas las eligen por vos. Hasta {MAX_CATEGORIAS}.
+        </span>
+      </legend>
       {loading && <p className="text-body-sm text-sepia-700 italic">Abriendo el fichero…</p>}
       {grupos.map((g) => (
         <div key={g.grupo} role="group" aria-label={g.etiqueta} className="flex flex-col gap-1">

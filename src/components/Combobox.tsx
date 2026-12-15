@@ -81,7 +81,10 @@ export function Combobox({
 
   return (
     <div className="relative flex flex-col gap-1">
-      <label htmlFor={id} className="text-label text-tinta-700">
+      <label
+        htmlFor={id}
+        className="font-display text-caption tracking-[0.14em] text-sepia-700 uppercase"
+      >
         {label}
       </label>
       <div className="relative">
@@ -137,9 +140,10 @@ export function Combobox({
             }
           }}
           className={cn(
-            'min-h-11 w-full rounded-none border-0 border-b border-sepia-500 bg-transparent py-2 pr-8 pl-0',
-            'text-body text-tinta-900 placeholder:text-sepia-700 placeholder:italic',
-            'focus:border-b-2 focus:border-estelar-600 focus:pb-[7px] aria-invalid:border-error-papel',
+            'min-h-11 w-full rounded-none border-0 border-b border-dotted border-sepia-500 bg-transparent py-2 pr-8 pl-0',
+            'text-body text-tinta-900 placeholder:text-sepia-500 placeholder:italic',
+            'focus:border-b-2 focus:border-solid focus:border-lacre-600 focus:pb-[7px] focus:outline-none focus-visible:outline-none',
+            'aria-invalid:border-solid aria-invalid:border-error-papel',
           )}
         />
         <CaretDown

@@ -1,6 +1,6 @@
-import { X } from '@phosphor-icons/react';
 import { useState } from 'react';
-import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
+import { CabeceraFormulario } from '@/components/CabeceraFormulario';
+import { useNavigate, useParams, useSearchParams } from 'react-router';
 import { useLibro } from '@/features/bitacora/hooks';
 import { Button } from '@/components/Button';
 import { Paper } from '@/components/Paper';
@@ -11,39 +11,6 @@ import { FORM_VACIO, estadoDesdeCita } from './formulario';
 import { ConfirmarQuemar } from './components/ConfirmarQuemar';
 import { useBorrarCita, useCita, useGuardarCita } from './hooks';
 import type { CitaInput } from './tipos';
-
-function Cabecera({
-  titulo,
-  cerrar,
-  formId,
-  guardando,
-}: {
-  titulo: string;
-  cerrar: string;
-  formId: string;
-  guardando: boolean;
-}) {
-  return (
-    <header className="flex min-h-14 items-center gap-2 pt-[env(safe-area-inset-top)]">
-      <Link
-        to={cerrar}
-        aria-label="Cerrar sin guardar"
-        className="-ml-2 grid size-11 place-items-center rounded-full text-marfil-100"
-      >
-        <X size={24} weight="light" aria-hidden="true" />
-      </Link>
-      <h1 className="flex-1 text-title text-marfil-100">{titulo}</h1>
-      <button
-        type="submit"
-        form={formId}
-        aria-disabled={guardando || undefined}
-        className="min-h-11 px-2 text-label text-laton-400 aria-disabled:opacity-40"
-      >
-        {guardando ? 'Guardando…' : 'Guardar'}
-      </button>
-    </header>
-  );
-}
 
 export function CitaNuevaPage() {
   const navigate = useNavigate();
@@ -87,7 +54,12 @@ export function CitaNuevaPage() {
 
   return (
     <main className="mx-auto max-w-content px-screen pb-6">
-      <Cabecera titulo="Nueva cita" cerrar={volver} formId={formId} guardando={guardar.isPending} />
+      <CabeceraFormulario
+        titulo="Nueva cita"
+        cerrar={volver}
+        formId={formId}
+        guardando={guardar.isPending}
+      />
       {esperandoLibro ? (
         <p role="status" className="mt-6 text-center text-body text-bruma-300">
           Abriendo el libro…
@@ -129,7 +101,7 @@ export function CitaEditarPage() {
 
   return (
     <main className="mx-auto max-w-content px-screen pb-6">
-      <Cabecera
+      <CabeceraFormulario
         titulo="Editar cita"
         cerrar={`/citas/${id}`}
         formId={formId}

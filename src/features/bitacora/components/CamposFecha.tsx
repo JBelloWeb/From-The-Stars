@@ -1,5 +1,5 @@
 import { PaperInput } from '@/components/PaperInput';
-import { cn } from '@/lib/cn';
+import { claseChip } from '@/components/Chip';
 import { convertirPrecision, hoyIso } from '../reglas';
 import type { PrecisionFecha } from '../tipos';
 
@@ -48,7 +48,9 @@ export function CamposFecha({
 
   return (
     <fieldset className="flex flex-col gap-3">
-      <legend className="mb-2 text-label text-tinta-700">Fechas (opcionales)</legend>
+      <legend className="mb-2 font-display text-caption tracking-[0.14em] text-sepia-700 uppercase">
+        Fechas
+      </legend>
       <div role="group" aria-label="Precisión de las fechas" className="flex gap-2">
         {PRECISIONES.map((p) => (
           <button
@@ -64,16 +66,7 @@ export function CamposFecha({
             }
             className="group inline-flex min-h-11 items-center"
           >
-            <span
-              className={cn(
-                'inline-flex h-8 items-center rounded-pill px-3 text-caption',
-                precision === p.id
-                  ? 'bg-laton-400 text-noche-900'
-                  : 'border border-sepia-500 bg-papel-200 text-tinta-700',
-              )}
-            >
-              {p.etiqueta}
-            </span>
+            <span className={claseChip(precision === p.id, 'paper')}>{p.etiqueta}</span>
           </button>
         ))}
       </div>

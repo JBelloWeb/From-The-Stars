@@ -157,6 +157,7 @@
   --animate-shake: shake 300ms linear 1;
   --animate-candle: candle-halo 4s ease-in-out infinite alternate;
   --animate-flame: flame 3.2s ease-in-out infinite;
+  --animate-niebla: niebla 70s ease-in-out infinite alternate;
   /* Brillo que recorre los objetos del escritorio una vez al llegar (uno tras otro, --i). */
   --animate-insinuar: insinuar 1.6s ease-in-out calc(0.7s + var(--i, 0) * 0.3s) 1 backwards;
 }

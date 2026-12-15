@@ -3,6 +3,7 @@ import { Reorder, useDragControls } from 'motion/react';
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { Button } from '@/components/Button';
+import { BotonIcono } from '@/components/BotonIcono';
 import { PageHeader } from '@/components/PageHeader';
 import { Paper } from '@/components/Paper';
 import { PaperInput, PaperTextarea } from '@/components/PaperInput';
@@ -38,16 +39,10 @@ export function SagaPage() {
       <PageHeader
         title="Saga"
         back="/bitacora"
+        backLabel="Bitácora"
         action={
           saga.data && (
-            <button
-              type="button"
-              aria-label="Editar saga"
-              onClick={() => setEditar(true)}
-              className="grid size-11 place-items-center rounded-full text-laton-400"
-            >
-              <PencilSimple size={24} weight="light" aria-hidden="true" />
-            </button>
+            <BotonIcono icon={PencilSimple} label="Editar saga" onClick={() => setEditar(true)} />
           )
         }
       />
@@ -466,7 +461,7 @@ function EditarSagaSheet({
               maxLength={200}
             />
             <PaperInput
-              label="Cantidad de libros (opcional)"
+              label="Cantidad de libros"
               inputMode="numeric"
               value={total}
               onChange={(e) => setTotal(e.target.value)}

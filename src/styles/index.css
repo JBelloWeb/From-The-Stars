@@ -17,7 +17,7 @@
     font-size: var(--text-body);
     line-height: var(--text-body--line-height);
     color: var(--color-text-primary);
-    background-color: var(--color-bg-app);
+    /* Sin fondo propio: lo pinta `html` y encima va el `Cielo` fijo (z negativo). */
     font-synthesis-weight: none;
     text-rendering: optimizeLegibility;
   }

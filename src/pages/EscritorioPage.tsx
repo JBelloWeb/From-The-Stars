@@ -24,9 +24,24 @@ const posicion = ([left, top, width, height]: Rect): CSSProperties => ({
 });
 
 /**
+ * Encuadre de la ilustración (Correcciones §14). En vertical llena la pantalla de abajo hacia
+ * arriba: se agranda hasta recortar como mucho un 10 % de los costados (más el izquierdo, donde solo
+ * está la vela) para no cortar los objetos; lo poco que sobre arriba queda tras la barra de estado y
+ * sigue en cielo. En horizontal ocupa todo el ancho apoyada abajo.
+ */
+function encuadre(ar: number, ancha: boolean): CSSProperties {
+  if (ancha) return { left: 0, right: 0, aspectRatio: `${ar}` };
+  const ancho = `max(100vw, min(calc(100dvh * ${ar}), 110vw))`;
+  return {
+    width: ancho,
+    aspectRatio: `${ar}`,
+    left: `calc((100vw - ${ancho}) * 0.58)`,
+  };
+}
+
+/**
  * El escritorio (Correcciones §4, §8): una ilustración bajo la ventana al cielo. Se navega
- * tocando los objetos de la escena, sin menús ni carteles. La ilustración ocupa todo el ancho
- * y se apoya abajo; si sobra alto, arriba sigue el cielo.
+ * tocando los objetos de la escena, sin menús ni carteles.
  */
 export function EscritorioPage() {
   const ancha = useMediaQuery('(min-aspect-ratio: 1/1)');
@@ -36,14 +51,11 @@ export function EscritorioPage() {
   const libro = elegirLeyendo(estante.data ?? [], azar);
 
   return (
-    <main className="relative h-dvh overflow-hidden bg-noche-950">
+    <main className="fixed inset-0 overflow-hidden bg-noche-950">
       <h1 className="sr-only">From The Stars</h1>
       <StarrySky seed="escritorio" />
 
-      <div
-        className="absolute inset-x-0 bottom-0"
-        style={{ aspectRatio: `${escena.ancho} / ${escena.alto}` }}
-      >
+      <div className="absolute bottom-0" style={encuadre(escena.ancho / escena.alto, ancha)}>
         <img
           src={escena.src}
           alt=""

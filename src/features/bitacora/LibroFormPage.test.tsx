@@ -80,7 +80,7 @@ describe('LibroNuevoPage', () => {
 
   it('se crea solo con el título y queda por leer, sin lecturas', async () => {
     renderPage();
-    await userEvent.type(screen.getByLabelText('Título *'), 'Ficciones');
+    await userEvent.type(screen.getByLabelText('Título', { exact: true }), 'Ficciones');
     await userEvent.click(screen.getByRole('button', { name: 'Guardar' }));
     expect(await screen.findByText('Ficha creada')).toBeInTheDocument();
     expect(args(inserts('libros')[0]!, 'insert')![0]).toMatchObject({
@@ -94,7 +94,7 @@ describe('LibroNuevoPage', () => {
 
   it('si se elige "Terminado" con solo el año, crea la lectura terminada', async () => {
     renderPage();
-    await userEvent.type(screen.getByLabelText('Título *'), 'El Aleph');
+    await userEvent.type(screen.getByLabelText('Título', { exact: true }), 'El Aleph');
     await userEvent.click(screen.getByRole('button', { name: 'Terminado' }));
     await userEvent.click(screen.getByRole('button', { name: 'Solo año' }));
     await userEvent.type(screen.getByLabelText('Terminé'), '2012');
@@ -111,7 +111,7 @@ describe('LibroNuevoPage', () => {
 
   it('no deja una fecha de fin anterior a la de inicio', async () => {
     renderPage();
-    await userEvent.type(screen.getByLabelText('Título *'), 'El Aleph');
+    await userEvent.type(screen.getByLabelText('Título', { exact: true }), 'El Aleph');
     await userEvent.click(screen.getByRole('button', { name: 'Terminado' }));
     await userEvent.click(screen.getByRole('button', { name: 'Solo año' }));
     await userEvent.type(screen.getByLabelText('Empecé'), '2015');
@@ -123,7 +123,7 @@ describe('LibroNuevoPage', () => {
 
   it('avisa si el libro ya está en la estantería, y se puede guardar igual', async () => {
     renderPage();
-    await userEvent.type(screen.getByLabelText('Título *'), 'rayuela');
+    await userEvent.type(screen.getByLabelText('Título', { exact: true }), 'rayuela');
     await userEvent.type(screen.getByLabelText('Autor'), 'Julio Cortazar');
     await waitFor(() => expect(fake.rpc).toHaveBeenCalledWith('listar_bitacora'));
     await userEvent.click(screen.getByRole('button', { name: 'Guardar' }));

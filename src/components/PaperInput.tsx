@@ -23,7 +23,10 @@ interface FieldShellProps {
 function FieldShell({ id, label, hint, error, children, className }: FieldShellProps) {
   return (
     <div className={cn('flex flex-col gap-1', className)}>
-      <label htmlFor={id} className="text-label text-tinta-700">
+      <label
+        htmlFor={id}
+        className="font-display text-caption tracking-[0.14em] text-sepia-700 uppercase"
+      >
         {label}
       </label>
       {children}
@@ -42,11 +45,13 @@ function FieldShell({ id, label, hint, error, children, className }: FieldShellP
   );
 }
 
+/** Campo sobre papel (Correcciones §16): sin cajas, renglón punteado de tinta que al enfocar se
+ *  vuelve un trazo de lacre. */
 const lineField =
-  'w-full bg-transparent text-tinta-900 border-0 border-b border-sepia-500 rounded-none px-0 py-2 ' +
-  'placeholder:text-sepia-700 placeholder:italic ' +
-  'focus:border-b-2 focus:border-estelar-600 focus:pb-[7px] ' +
-  'aria-invalid:border-error-papel transition-colors duration-(--dur-s) ease-standard';
+  'w-full bg-transparent text-tinta-900 border-0 border-b border-dotted border-sepia-500 rounded-none px-0 py-2 ' +
+  'placeholder:text-sepia-500 placeholder:italic ' +
+  'focus:outline-none focus-visible:outline-none focus:border-solid focus:border-b-2 focus:border-lacre-600 focus:pb-[7px] ' +
+  'aria-invalid:border-solid aria-invalid:border-error-papel transition-colors duration-(--dur-s) ease-standard';
 
 const describedBy = (id: string, hint: unknown, error: unknown) =>
   error ? `${id}-error` : hint ? `${id}-hint` : undefined;

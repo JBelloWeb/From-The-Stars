@@ -1,11 +1,14 @@
-import { Books, MagnifyingGlass, Plus, Rows } from '@phosphor-icons/react';
+import { Books, Plus, Rows } from '@phosphor-icons/react';
 import { useState } from 'react';
 import { Link } from 'react-router';
+import { BotonIcono } from '@/components/BotonIcono';
 import { Button } from '@/components/Button';
+import { CampoBusqueda } from '@/components/CampoBusqueda';
 import { Chip } from '@/components/Chip';
 import { PageHeader } from '@/components/PageHeader';
 import { Paper } from '@/components/Paper';
 import { PaperInput } from '@/components/PaperInput';
+import { Pestanas } from '@/components/Pestanas';
 import { Sheet } from '@/components/Sheet';
 import { cn } from '@/lib/cn';
 import { toast } from '@/stores/toast';
@@ -44,46 +47,19 @@ export function BitacoraPage() {
         title="Bitácora"
         action={
           segmento === 'libros' ? (
-            <Link
-              to="/libros/nuevo"
-              aria-label="Nuevo libro"
-              className="grid size-11 place-items-center rounded-full text-laton-400"
-            >
-              <Plus size={24} weight="light" aria-hidden="true" />
-            </Link>
+            <BotonIcono icon={Plus} label="Nuevo libro" to="/libros/nuevo" />
           ) : (
-            <button
-              type="button"
-              aria-label="Nueva saga"
-              onClick={() => setNuevaSaga(true)}
-              className="grid size-11 place-items-center rounded-full text-laton-400"
-            >
-              <Plus size={24} weight="light" aria-hidden="true" />
-            </button>
+            <BotonIcono icon={Plus} label="Nueva saga" onClick={() => setNuevaSaga(true)} />
           )
         }
       />
 
-      <div
-        role="group"
-        aria-label="Ver"
-        className="mb-3 grid grid-cols-2 gap-1 rounded-field bg-noche-800 p-1"
-      >
-        {SEGMENTOS.map((s) => (
-          <button
-            key={s.id}
-            type="button"
-            aria-pressed={segmento === s.id}
-            onClick={() => set({ segmento: s.id })}
-            className={cn(
-              'min-h-11 rounded-control px-2 text-body-sm',
-              segmento === s.id ? 'bg-laton-400 font-bold text-noche-900' : 'text-bruma-300',
-            )}
-          >
-            {s.etiqueta}
-          </button>
-        ))}
-      </div>
+      <Pestanas
+        label="Ver"
+        opciones={SEGMENTOS}
+        valor={segmento}
+        onChange={(id) => set({ segmento: id })}
+      />
 
       {segmento === 'libros' ? <Libros /> : <Sagas />}
       <NuevaSagaSheet open={nuevaSaga} onClose={() => setNuevaSaga(false)} />
@@ -101,24 +77,14 @@ function Libros() {
 
   return (
     <>
-      <div className="relative mb-2">
-        <label htmlFor="buscar-libros" className="sr-only">
-          Buscar por título, autor o saga
-        </label>
-        <MagnifyingGlass
-          size={20}
-          aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-bruma-300"
-        />
-        <input
-          id="buscar-libros"
-          type="search"
-          value={q}
-          onChange={(e) => set({ q: e.target.value })}
-          placeholder="Título, autor o saga"
-          className="min-h-12 w-full rounded-field border border-noche-400 bg-noche-800 py-2 pr-3 pl-10 text-body text-marfil-100 placeholder:text-bruma-300"
-        />
-      </div>
+      <CampoBusqueda
+        id="buscar-libros"
+        label="Buscar por título, autor o saga"
+        value={q}
+        onChange={(v) => set({ q: v })}
+        placeholder="Título, autor o saga"
+        className="mb-2"
+      />
 
       <div
         role="group"
@@ -141,7 +107,7 @@ function Libros() {
             id="orden-estante"
             value={orden}
             onChange={(e) => set({ orden: e.target.value as typeof orden })}
-            className="min-h-11 rounded-field border border-noche-400 bg-noche-800 px-2 text-body-sm text-marfil-100"
+            className="vidrio min-h-11 rounded-pill px-3 text-body-sm text-marfil-100"
           >
             {ORDENES.map((o) => (
               <option key={o.id} value={o.id}>
@@ -409,8 +375,8 @@ function NuevaSagaSheet({ open, onClose }: { open: boolean; onClose: () => void 
               maxLength={200}
             />
             <PaperInput
-              label="Cantidad de libros (opcional)"
-              hint="Para mostrar el progreso, por ejemplo 3 de 5."
+              label="Cantidad de libros"
+              placeholder="Por ejemplo, 5"
               inputMode="numeric"
               value={total}
               onChange={(e) => setTotal(e.target.value)}

@@ -1,7 +1,9 @@
+import { EnvelopeSimpleOpen, Seal, type Icon } from '@phosphor-icons/react';
 import { useState, type FormEvent } from 'react';
 import { Firma } from '@/components/QuoteCard';
 import { Paper } from '@/components/Paper';
 import { PaperInput, PaperTextarea } from '@/components/PaperInput';
+import { cn } from '@/lib/cn';
 import { firma } from '@/lib/firma';
 import { useCategorias } from '../hooks';
 import { aInput, validarCita, type CampoCita, type CitaFormState } from '../formulario';
@@ -50,13 +52,18 @@ export function CitaForm({ formId, initial, onSubmit, submitError }: CitaFormPro
         <div className="flex flex-col gap-5">
           <PaperTextarea
             id={`${formId}-texto`}
-            label="Cita *"
+            label="Cita"
             tone="quote"
             value={s.texto}
             onChange={(e) => set('texto', e.target.value)}
             onBlur={tocar('texto')}
             error={ver('texto')}
-            hint={`${s.texto.trim().length} / ${TEXTO_MAX}`}
+            // El contador aparece recién cerca del tope (Correcciones §3).
+            hint={
+              s.texto.trim().length >= TEXTO_MAX * 0.8
+                ? `${s.texto.trim().length} / ${TEXTO_MAX}`
+                : undefined
+            }
             placeholder="Pegá o escribí la cita, tal cual está en el libro."
             lang={s.idioma.trim() || undefined}
             required
@@ -91,7 +98,7 @@ export function CitaForm({ formId, initial, onSubmit, submitError }: CitaFormPro
           <div className="grid grid-cols-2 gap-4">
             <PaperInput
               id={`${formId}-pagina`}
-              label="Página / capítulo"
+              label="Página"
               value={s.pagina}
               onChange={(e) => set('pagina', e.target.value)}
               onBlur={tocar('pagina')}
@@ -106,7 +113,6 @@ export function CitaForm({ formId, initial, onSubmit, submitError }: CitaFormPro
               onChange={(e) => set('idioma', e.target.value)}
               onBlur={tocar('idioma')}
               error={ver('idioma')}
-              hint="Nunca se traduce."
               autoCapitalize="off"
               spellCheck={false}
               maxLength={5}
@@ -127,7 +133,7 @@ export function CitaForm({ formId, initial, onSubmit, submitError }: CitaFormPro
             onChange={(e) => set('nota', e.target.value)}
             onBlur={tocar('nota')}
             error={ver('nota')}
-            hint="Por qué te gusta. Nunca se usa en las cartas."
+            placeholder="Por qué te gusta (nunca se usa en las cartas)"
             rows={2}
           />
 
@@ -136,16 +142,20 @@ export function CitaForm({ formId, initial, onSubmit, submitError }: CitaFormPro
               checked={s.favorita}
               onChange={(v) => set('favorita', v)}
               label="Sellar como favorita"
+              icono={Seal}
             />
             <Casilla
               checked={s.excluirDeCartas}
               onChange={(v) => set('excluirDeCartas', v)}
               label="No usarla para responder cartas"
+              icono={EnvelopeSimpleOpen}
             />
           </div>
 
           <div className="border-t border-dashed border-sepia-500 pt-4">
-            <p className="mb-1 text-caption text-sepia-700 uppercase">Así se va a firmar</p>
+            <p className="mb-1 font-display text-caption tracking-[0.14em] text-sepia-700 uppercase">
+              Así se va a firmar
+            </p>
             <div
               aria-live="polite"
               data-testid="firma-preview"
@@ -166,23 +176,38 @@ export function CitaForm({ formId, initial, onSubmit, submitError }: CitaFormPro
   );
 }
 
+/** Casilla como sello (Correcciones §16): se marca quedando sellada en lacre. */
 function Casilla({
   checked,
   onChange,
   label,
+  icono: Icono,
 }: {
   checked: boolean;
   onChange: (v: boolean) => void;
   label: string;
+  icono: Icon;
 }) {
   return (
-    <label className="flex min-h-11 cursor-pointer items-center gap-3 text-body text-tinta-900">
+    <label className="group flex min-h-11 cursor-pointer items-center gap-3 text-body text-tinta-900">
       <input
         type="checkbox"
         checked={checked}
         onChange={(e) => onChange(e.target.checked)}
-        className="size-5 accent-laton-600"
+        className="peer sr-only"
       />
+      <span
+        aria-hidden="true"
+        className={cn(
+          'grid size-8 shrink-0 place-items-center rounded-full transition-[background-color,color,border-color] duration-(--dur-s)',
+          'peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-estelar-600',
+          checked
+            ? 'bg-[radial-gradient(circle_at_30%_25%,var(--color-vino-400),var(--color-lacre-600)_65%,var(--color-lacre-800))] text-papel-50 shadow-[0_2px_4px_rgb(60_10_20/0.35)]'
+            : 'border border-dashed border-sepia-500 text-sepia-500 group-hover:border-lacre-600 group-hover:text-lacre-600',
+        )}
+      >
+        <Icono size={16} weight={checked ? 'fill' : 'light'} />
+      </span>
       {label}
     </label>
   );

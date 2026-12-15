@@ -185,7 +185,7 @@ function Contenido({
           )}
 
           <PaperTextarea
-            label="Reflexión de esta lectura (opcional)"
+            label="Reflexión de esta lectura"
             tone="quote"
             value={f.reflexion}
             error={reflexionError}

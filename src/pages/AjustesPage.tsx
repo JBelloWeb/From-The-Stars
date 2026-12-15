@@ -7,8 +7,10 @@ import { supabase } from '@/lib/supabase';
 function Group({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="mt-6">
-      <h2 className="mb-2 px-1 text-caption text-bruma-300 uppercase">{title}</h2>
-      <ul className="divide-y divide-noche-600 overflow-hidden rounded-field bg-noche-800">
+      <h2 className="mb-2 px-1 font-display text-caption tracking-[0.16em] text-bruma-300 uppercase">
+        {title}
+      </h2>
+      <ul className="vidrio divide-y divide-marfil-100/10 overflow-hidden rounded-sheet">
         {children}
       </ul>
     </section>

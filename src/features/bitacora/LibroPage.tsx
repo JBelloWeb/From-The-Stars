@@ -2,6 +2,7 @@ import { PencilSimple } from '@phosphor-icons/react';
 import { useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { Button } from '@/components/Button';
+import { BotonIcono } from '@/components/BotonIcono';
 import { PageHeader } from '@/components/PageHeader';
 import { Paper } from '@/components/Paper';
 import { PaperTextarea } from '@/components/PaperInput';
@@ -38,15 +39,10 @@ export function LibroPage() {
       <PageHeader
         title="Ficha"
         back="/bitacora"
+        backLabel="Bitácora"
         action={
           libro.data && (
-            <Link
-              to={`/libros/${id}/editar`}
-              aria-label="Editar libro"
-              className="grid size-11 place-items-center rounded-full text-laton-400"
-            >
-              <PencilSimple size={24} weight="light" aria-hidden="true" />
-            </Link>
+            <BotonIcono icon={PencilSimple} label="Editar libro" to={`/libros/${id}/editar`} />
           )
         }
       />

@@ -67,7 +67,7 @@ async function entrar(page: Page) {
 
 async function crearLibro(page: Page, titulo: string) {
   await page.goto('/libros/nuevo');
-  await page.getByLabel('Título *').fill(titulo);
+  await page.getByLabel('Título', { exact: true }).fill(titulo);
   await page.getByRole('button', { name: 'Guardar' }).click();
   await expect(page.getByRole('heading', { name: titulo })).toBeVisible();
 }
@@ -114,7 +114,7 @@ test('libro solo con título → por leer; leer, puntuar 3,5 y releer', async ({
 test('saga con orden y progreso X/Y', async ({ page }) => {
   await entrar(page);
   await page.goto('/libros/nuevo');
-  await page.getByLabel('Título *').fill('Primero de la saga');
+  await page.getByLabel('Título', { exact: true }).fill('Primero de la saga');
   await page.getByRole('combobox', { name: 'Saga (opcional)' }).fill('Saga e2e');
   await page.getByRole('option', { name: 'Nueva saga «Saga e2e»' }).click();
   await page.getByLabel('Orden en la saga').fill('1');
@@ -124,7 +124,7 @@ test('saga con orden y progreso X/Y', async ({ page }) => {
 
   await page.getByRole('link', { name: /Saga e2e, #1/ }).click();
   await page.getByRole('link', { name: /Libro a la saga/ }).click();
-  await page.getByLabel('Título *').fill('Segundo de la saga');
+  await page.getByLabel('Título', { exact: true }).fill('Segundo de la saga');
   await page.getByLabel('Orden en la saga').fill('1');
   await page.getByRole('button', { name: 'Guardar' }).click();
   await expect(page.getByText(/El 1 ya es «Primero de la saga»/)).toBeVisible();
@@ -147,7 +147,7 @@ test('la ficha lista sus citas y "+ Cita" precarga el libro', async ({ page }) =
   await crearLibro(page, 'Libro con citas e2e');
   await page.getByRole('link', { name: 'Nueva cita de este libro' }).click();
   await expect(page.getByRole('combobox', { name: /Libro/ })).toHaveValue(/Libro con citas e2e/);
-  await page.getByLabel('Cita *').fill('Una frase que vale la pena guardar.');
+  await page.getByLabel('Cita', { exact: true }).fill('Una frase que vale la pena guardar.');
   await page.getByRole('button', { name: 'Guardar' }).click();
   await expect(page.getByRole('heading', { name: 'Libro con citas e2e' })).toBeVisible();
   await expect(page.getByText('Una frase que vale la pena guardar.')).toBeVisible();
@@ -189,7 +189,7 @@ test('una portada de más de 5 MB se guarda con menos de 150 KB', async ({ page,
   const buffer = Buffer.from(png, 'base64');
   expect(buffer.length).toBeGreaterThan(5 * 1024 * 1024);
 
-  await page.getByLabel('Título *').fill('Libro con portada e2e');
+  await page.getByLabel('Título', { exact: true }).fill('Libro con portada e2e');
   await page.getByLabel('Subir una imagen de portada').setInputFiles({
     name: 'portada.png',
     mimeType: 'image/png',

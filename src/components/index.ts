@@ -1,5 +1,4 @@
 export { Button, type ButtonProps } from './Button';
-export { Candle } from './Candle';
 export { Chip, type ChipProps } from './Chip';
 export { Logo, Monograma } from './Logo';
 export { PageHeader } from './PageHeader';

@@ -54,7 +54,9 @@ export function PortadaPicker({
 
   return (
     <fieldset className="flex flex-col gap-3">
-      <legend className="mb-2 text-label text-tinta-700">Portada (opcional)</legend>
+      <legend className="mb-2 font-display text-caption tracking-[0.14em] text-sepia-700 uppercase">
+        Portada
+      </legend>
       <div className="flex items-start gap-4">
         <div className="w-24 shrink-0">
           <PortadaLibro src={src} titulo={titulo.trim() || 'Sin título'} autor={autor} compacto />
