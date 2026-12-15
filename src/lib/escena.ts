@@ -1,8 +1,10 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import horizontalSerena from '@/assets/escena/escena-horizontal-serena.webp';
+import horizontalVitral from '@/assets/escena/escena-horizontal-vitral.webp';
 import horizontal from '@/assets/escena/escena-horizontal.webp';
 import verticalSerena from '@/assets/escena/escena-vertical-serena.webp';
+import verticalVitral from '@/assets/escena/escena-vertical-vitral.webp';
 import vertical from '@/assets/escena/escena-vertical.webp';
 
 /** Rectángulo en % de la ilustración: [izquierda, arriba, ancho, alto]. */
@@ -47,18 +49,21 @@ function zonas(w: number, h: number, px: Record<ZonaId, [number, number, number,
   }));
 }
 
-export type EstiloEscena = 'velaris' | 'serena';
+export type EstiloEscena = 'velaris' | 'serena' | 'vitral';
 
 export const ESTILOS_ESCENA: readonly { id: EstiloEscena; etiqueta: string }[] = [
   { id: 'velaris', etiqueta: 'Velaris' },
   { id: 'serena', etiqueta: 'Noche serena' },
+  { id: 'vitral', etiqueta: 'Vitral' },
 ];
 
 /**
  * Ilustraciones del escritorio (Correcciones §8): cada estilo tiene una vertical (celular) y una
  * horizontal (pantallas anchas). Las zonas marcan los objetos pintados: carta → escribir, frasco
  * de estrellas → citas, libros → bitácora, vela → ajustes. Coordenadas en píxeles del original.
- * "Velaris" es la escena saturada original; "Noche serena", una variante desaturada y más calma.
+ * "Velaris" es la escena saturada original; "Noche serena", una variante desaturada y más calma;
+ * "Vitral" (Correcciones §20), una ventana gótica de vitral con el paisaje de referencia detrás
+ * (compuesta con `design-src/escena/vitral-*-frente.png` + `paisaje-velaris.png`).
  */
 export const ESCENAS: Record<EstiloEscena, Record<'vertical' | 'horizontal', Escena>> = {
   velaris: {
@@ -111,6 +116,32 @@ export const ESCENAS: Record<EstiloEscena, Record<'vertical' | 'horizontal', Esc
         ajustes: [38, 476, 172, 702],
       }),
       libro: [20, 72, 9.5],
+    },
+  },
+  vitral: {
+    vertical: {
+      src: verticalVitral,
+      ancho: 864,
+      alto: 1536,
+      zonas: zonas(864, 1536, {
+        carta: [190, 1262, 655, 1448],
+        citas: [698, 1265, 834, 1425],
+        bitacora: [550, 1065, 864, 1292],
+        ajustes: [18, 970, 130, 1298],
+      }),
+      libro: [6, 85, 15],
+    },
+    horizontal: {
+      src: horizontalVitral,
+      ancho: 1536,
+      alto: 864,
+      zonas: zonas(1536, 864, {
+        carta: [525, 675, 955, 820],
+        citas: [980, 620, 1100, 765],
+        bitacora: [1160, 580, 1536, 785],
+        ajustes: [90, 475, 230, 730],
+      }),
+      libro: [17.5, 74, 9.5],
     },
   },
 };
