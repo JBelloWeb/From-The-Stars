@@ -12,11 +12,11 @@
 @import '@fontsource/cinzel/latin-500.css';
 
 /* Dancing Script variable: el paquete no trae CSS solo-latin, se declara a mano.
-   font-display: optional (doc 3.3): si no llega a tiempo, la carta cae en EB Garamond itálica. */
+   font-display: block: siempre Dancing Script, nunca una cursiva del sistema (Correcciones §1). */
 @font-face {
   font-family: 'Dancing Script';
   font-style: normal;
-  font-display: optional;
+  font-display: block;
   font-weight: 400 700;
   src: url('@fontsource-variable/dancing-script/files/dancing-script-latin-wght-normal.woff2')
     format('woff2-variations');

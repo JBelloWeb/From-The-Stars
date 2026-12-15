@@ -17,7 +17,7 @@ export interface PiezasRitual {
   sobre: HTMLElement;
   /** El papel que se pliega. */
   papel: HTMLElement;
-  /** Texto y renglones: se ocultan al pasar los 90°. */
+  /** Texto de la carta: se oculta al pasar los 90°. */
   contenido: HTMLElement;
   /** Sombra de los pliegues. */
   pliegue: HTMLElement | null;

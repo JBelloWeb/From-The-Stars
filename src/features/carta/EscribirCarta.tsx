@@ -99,11 +99,9 @@ export function EscribirCarta({ carta, reduce, textareaRef }: Props) {
                   autoComplete="off"
                   autoCorrect="on"
                   aria-describedby={describedBy}
-                  placeholder="hoy me siento…"
                   className={cn(
                     'mt-2 block min-h-[10.9375rem] w-full resize-none overflow-y-auto bg-transparent text-tinta-900',
-                    'bg-[repeating-linear-gradient(180deg,transparent_0_34px,var(--color-papel-300)_34px_35px)] bg-local',
-                    'leading-[35px] placeholder:text-sepia-700 placeholder:italic',
+                    'leading-[1.6]',
                     'rounded-control focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-4',
                     imprenta ? 'font-ui text-body' : 'font-hand text-h-letter',
                   )}

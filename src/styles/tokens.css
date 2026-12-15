@@ -84,7 +84,7 @@
   --font-quote:
     'EB Garamond', 'EB Garamond Fallback', Garamond, 'Iowan Old Style', 'Palatino Linotype',
     Georgia, serif;
-  --font-hand: 'Dancing Script', 'Segoe Script', 'Apple Chancery', cursive;
+  --font-hand: 'Dancing Script', cursive;
   --font-display: 'Cinzel', 'Trajan Pro', Georgia, serif;
 
   /* ── 3.2 Escala tipográfica (mobile first; ≥768 px más abajo) ── */
