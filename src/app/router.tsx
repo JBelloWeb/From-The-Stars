@@ -54,11 +54,33 @@ export const router = createBrowserRouter([
           },
           {
             path: '/bitacora',
-            lazy: async () => ({ Component: (await import('@/pages/BitacoraPage')).BitacoraPage }),
+            lazy: async () => ({
+              Component: (await import('@/features/bitacora/BitacoraPage')).BitacoraPage,
+            }),
+          },
+          {
+            path: '/libros/nuevo',
+            lazy: async () => ({
+              Component: (await import('@/features/bitacora/LibroFormPage')).LibroNuevoPage,
+            }),
           },
           {
             path: '/libros/:id',
-            lazy: async () => ({ Component: (await import('@/pages/LibroPage')).LibroPage }),
+            lazy: async () => ({
+              Component: (await import('@/features/bitacora/LibroPage')).LibroPage,
+            }),
+          },
+          {
+            path: '/libros/:id/editar',
+            lazy: async () => ({
+              Component: (await import('@/features/bitacora/LibroFormPage')).LibroEditarPage,
+            }),
+          },
+          {
+            path: '/sagas/:id',
+            lazy: async () => ({
+              Component: (await import('@/features/bitacora/SagaPage')).SagaPage,
+            }),
           },
           {
             path: '/ajustes',

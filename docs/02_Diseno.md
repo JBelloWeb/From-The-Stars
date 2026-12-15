@@ -400,7 +400,7 @@ Pantalla densa y funcional sobre la noche; las citas son tarjetas de papel.
 - Eliminar: diálogo de confirmación sobre papel "¿Quemar esta cita? No se puede deshacer." [Cancelar] [Quemar].
 
 ### 5.7 Bitácora (libros, sagas, ficha)
-**Lista**: estantería. Segmento "Libros | Sagas", filtros "Leyendo / Leídos / Releídos", orden.
+**Lista**: estantería. Segmento "Libros | Sagas", pestañas "Todos / Leyendo / Por leer / Terminados / Releídos", orden y búsqueda. Dos vistas con un botón: grilla de portadas (3 columnas; sin portada, un lomo de cuero con el título en `font-hand` y un tono `lomo-0…5` derivado del título) y filas tipo lomo (abajo). Sin estado "abandonado".
 
 ```
 ┌──────────────────────────────┐

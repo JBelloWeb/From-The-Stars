@@ -347,8 +347,8 @@ La sección Citas muestra **"Mis citas"** por defecto y la base aparece en una p
 | saga_id | uuid (FK) | No | |
 | orden_en_saga | decimal(4,1) | Si hay saga | Permite 1, 2, 2.5 (novelas cortas) |
 | portada | url o archivo | No | Ver 3.5 |
-| estado | enum | Sí | `por_leer` · `leyendo` · `terminado` · `abandonado` |
-| puntuacion | decimal (1,0 a 5,0, en pasos de 0,5) | No | Solo se habilita si hubo al menos una lectura terminada o abandonada |
+| estado | enum | Sí | `por_leer` · `leyendo` · `terminado`. Sin `abandonado` (decisión del usuario, dic 2026) |
+| puntuacion | decimal (1,0 a 5,0, en pasos de 0,5) | No | Solo se habilita si el libro está terminado o tiene al menos una lectura terminada |
 | reflexion_general | text (markdown simple) | No | |
 | formato | enum `papel` / `ebook` / `audio` | No | |
 | creado_en / editado_en | timestamp | Sí | |
@@ -363,7 +363,7 @@ La sección Citas muestra **"Mis citas"** por defecto y la base aparece en una p
 | numero | int | Sí | Automático: 1, 2, 3… |
 | fecha_inicio | date | No | Admite precisión parcial (solo año, o año y mes) para lecturas viejas |
 | fecha_fin | date | No | Tiene que ser igual o posterior a `fecha_inicio` |
-| estado | enum `en_curso` / `terminada` / `abandonada` | Sí | |
+| estado | enum `en_curso` / `terminada` | Sí | |
 | reflexion | text | No | Reflexión de esa lectura |
 
 **Saga (`saga`)**: id, nombre (obligatorio, único), autor, total_libros (opcional, para mostrar "3/5"), estado derivado (`sin_empezar` / `en_curso` / `completa`), reflexion (opcional), puntuacion (opcional).
@@ -372,14 +372,14 @@ La sección Citas muestra **"Mis citas"** por defecto y la base aparece en una p
 
 - **Estado del libro**, derivado de las lecturas con posibilidad de corregirlo a mano:
   - sin lecturas → `por_leer`;
-  - última lectura `en_curso` → `leyendo`;
-  - última lectura `terminada` → `terminado`;
-  - última lectura `abandonada` → `abandonado`, salvo que exista una lectura anterior `terminada`, en cuyo caso queda `terminado` (se abandonó una relectura).
+  - alguna lectura `en_curso` (también una relectura) → `leyendo`;
+  - alguna lectura `terminada` y ninguna en curso → `terminado`.
+  - Lo recalcula el servidor (trigger) cada vez que se crea, cambia o borra una lectura. Una corrección manual dura hasta el próximo cambio de lecturas.
 - **Puntuación**: **una sola por libro** (decisión del usuario). Las relecturas no tienen puntuación propia; si cambia la opinión, se edita la del libro.
 - **Iniciar una lectura**: el botón "Empezar a leer" crea una lectura `en_curso` con fecha de hoy. Si el libro está terminado, el botón dice "Releer" y crea la lectura n+1.
 - **Terminar**: "Lo terminé" pone `fecha_fin` en hoy (editable) y abre una hoja opcional para puntuar y reflexionar.
 - Solo puede haber **una lectura `en_curso` por libro**. Puede haber varios libros en curso al mismo tiempo.
-- **Saga**: el orden es único dentro de la saga. Si se carga un orden repetido, se pide reordenar arrastrando.
+- **Saga**: el orden es único dentro de la saga. Si se carga un orden repetido, se avisa en línea y se puede reordenar la saga (arrastrando o con flechas); al reordenar se conservan los números, incluidos los medios como 2,5.
 - **Vínculo con citas**: la ficha del libro muestra sus citas (filtrables por personaje), con un botón "+ Cita" que precarga el libro. La ficha de la saga reúne las citas de todos sus libros.
 
 ### 3.4 Flujos
@@ -387,7 +387,7 @@ La sección Citas muestra **"Mis citas"** por defecto y la base aparece en una p
 **Agregar libro:** "+ Libro" → título (obligatorio) → autor → saga (autocompletado o "Nueva saga" con el orden) → estado inicial (por defecto `por_leer`. Si se elige `leyendo` o `terminado`, se crea la lectura correspondiente y se piden las fechas, opcionales) → portada (opcional) → guardar.
 
 **Vistas:**
-- **Estantería** (por defecto): portadas en grilla, con pestañas *Leyendo · Por leer · Terminados · Abandonados · Todos*.
+- **Estantería** (por defecto): grilla de portadas o filas tipo lomo (se elige con un botón y se recuerda), con pestañas *Todos · Leyendo · Por leer · Terminados · Releídos*.
 - **Sagas**: lista con el progreso ("3/5") y, al abrir una, los libros en orden.
 - **Ficha de libro**: portada, título, autor, saga y orden, estrellas, estado, botón de acción principal según el estado, reflexión, lecturas (línea de tiempo) y citas.
 - Orden: fecha de última lectura, título, puntuación o fecha de alta. Búsqueda por título, autor o saga.
@@ -409,21 +409,21 @@ La sección Citas muestra **"Mis citas"** por defecto y la base aparece en una p
 | Fecha de fin anterior a la de inicio | Error de validación en línea. |
 | Fecha futura | Se permite en `fecha_inicio` (lectura planificada) con aviso. No se permite en `fecha_fin`. |
 | Se puntúa un libro `por_leer` | Las estrellas aparecen deshabilitadas con un tooltip: "Puntuá cuando lo hayas leído". |
-| Se borra una saga | Sus libros se conservan sin saga, previa confirmación. |
+| Se borra una saga | Sus libros se conservan sin saga, previa confirmación. Los personajes de la saga pasan al libro de su primera cita (o al primer libro de la saga). |
 | Se borra una lectura | Se recalculan el estado y las veces leído. |
 | Libro duplicado (mismo título y autor) | Aviso: "Ya está en tu estantería". Se puede crear igual (p. ej. otra edición). |
 | Un libro en dos sagas | No se permite: un libro pertenece a una sola saga. |
 
 ### 3.7 Criterios de aceptación
 
-- [ ] Se puede crear un libro solo con el título y queda como `por_leer`.
-- [ ] Se puede puntuar 3,5 y queda visible con media estrella. No se puede puntuar 0 ni 3,3.
-- [ ] Con "Releer" sobre un libro terminado se crea la lectura n.º 2, y "veces leído" pasa a 2 cuando esta se termina.
-- [ ] Cada lectura muestra sus propias fechas y su reflexión en la línea de tiempo.
-- [ ] Una saga muestra sus libros en el orden configurado y el progreso "X/Y".
-- [ ] La ficha del libro lista todas sus citas, y "+ Cita" precarga el libro.
-- [ ] Una portada subida de 5 MB se guarda con menos de 150 KB.
-- [ ] Los libros, las lecturas y las citas se pueden crear y editar sin conexión, y se sincronizan al reconectar.
+- [x] Se puede crear un libro solo con el título y queda como `por_leer`.
+- [x] Se puede puntuar 3,5 y queda visible con media estrella. No se puede puntuar 0 ni 3,3.
+- [x] Con "Releer" sobre un libro terminado se crea la lectura n.º 2, y "veces leído" pasa a 2 cuando esta se termina.
+- [x] Cada lectura muestra sus propias fechas y su reflexión en la línea de tiempo.
+- [x] Una saga muestra sus libros en el orden configurado y el progreso "X/Y".
+- [x] La ficha del libro lista todas sus citas, y "+ Cita" precarga el libro.
+- [x] Una portada subida de 5 MB se guarda con menos de 150 KB.
+- [ ] Los libros, las lecturas y las citas se pueden crear y editar sin conexión, y se sincronizan al reconectar. **Pasa a la Fase 4** (depende de la cola de sincronización).
 
 ---
 
@@ -511,8 +511,8 @@ La sección Citas muestra **"Mis citas"** por defecto y la base aparece en una p
 | **0. Fundaciones** | dic 2026 – ene 2027 (2–3 semanas) | Base técnica y estética | Elegir el stack con capas gratuitas, modelo de datos, login con PIN, RLS, shell de la PWA, sistema visual (escritorio, papel, tipografías) | Login funcionando en el celular y PWA instalable |
 | **1. Cajón de citas** | ene 2027 (2–3 semanas) | Poder cargar el material | CRUD de citas, libros mínimos, personajes, taxonomía, asignación silenciosa de categorías con IA, búsqueda, importación pegando texto, estructura del seed lista para la colección base que aporta el usuario | Al menos 50 citas propias cargadas por el usuario |
 | **2. Cartas a las estrellas** | feb 2027 (2–3 semanas) | La experiencia central | Flujo completo de la carta, animaciones, selección con IA, anti-repetición, respaldo, favoritas, verificación de que nada se persiste | Todos los criterios de 1.12 en verde |
-| **3. Bitácora** | feb – mar 2027 (2 semanas) | Completar el MVP | Libros, sagas, lecturas y relecturas, puntuación, reflexiones, portadas, vínculo con las citas | Criterios de 3.7 en verde → **lanzamiento del MVP (mar 2027)** |
-| **4. Offline y pulido** | mar 2027 (1–2 semanas) | Robustez | Caché IndexedDB, cola de sincronización, accesibilidad (reduced motion, contraste), pruebas en iOS y Android | Uso de una semana real sin bugs bloqueantes |
+| **3. Bitácora** | feb – mar 2027 (2 semanas) | Completar el MVP | Libros, sagas, lecturas y relecturas, puntuación, reflexiones, portadas, vínculo con las citas | Criterios de 3.7 en verde, salvo el offline, que pasa a la Fase 4 (hecho: dic 2026) |
+| **4. Offline y pulido** | mar 2027 (1–2 semanas) | Robustez | Caché IndexedDB, cola de sincronización (incluye crear y editar libros, lecturas y citas sin conexión, último criterio de 3.7), accesibilidad (reduced motion, contraste), pruebas en iOS y Android | Uso de una semana real sin bugs bloqueantes → **lanzamiento del MVP (mar 2027)** |
 | **5. v2** | abr – jun 2027 | Hábito y salida | Cita del día, exportar, compartir como imagen, CSV, adoptar citas, Open Library | |
 | **6. Futuro** | segundo semestre de 2027 en adelante | Profundidad | Estadísticas, notificaciones, wrapped, búsqueda semántica, temas, OCR | |
 

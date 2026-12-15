@@ -149,13 +149,13 @@ Todas las tablas llevan `id uuid`, `user_id uuid` (RLS), `created_at`, `updated_
 
 | Tabla | Campos principales |
 |---|---|
-| `sagas` | `nombre`, `autor`, `orden_total?`, `notas?` |
+| `sagas` | `nombre`, `autor`, `total_libros?`, `reflexion?`, `puntuacion?` |
 | `libros` | `titulo`, `autor`, `saga_id?`, `orden_en_saga?`, `anio?`, `portada_url?`, `idioma`, `puntuacion?` (1 a 5, admite medias; **una sola por libro**) |
 | `personajes` | `nombre`, `libro_id?`, `saga_id?` (un personaje puede cruzar toda una saga) |
 | `categorias` | `nombre`, `color?`, `descripcion?` (emociones/temas) |
 | `citas` | `texto`, `libro_id`, `personaje_id?`, `pagina?`, `nota_personal?`, `origen` (`base` \| `usuario`), `favorita`, `idioma` (el de la carga, nunca se traduce), `texto_hash` |
 | `cita_categorias` | `cita_id`, `categoria_id` (N a N) |
-| `lecturas` | `libro_id`, `fecha_inicio?`, `fecha_fin?`, `estado` (`leyendo` \| `terminado` \| `abandonado`), `reflexion?` |
+| `lecturas` | `libro_id`, `fecha_inicio?`, `fecha_fin?`, `estado` (`en_curso` \| `terminada`), `reflexion?` |
 | `respuestas_recientes` | `cita_id`, `respondida_at`. Guarda solo qué cita salió, nunca el texto de la carta. Sirve para no repetir. |
 
 - "Veces leído" = `count(lecturas terminadas)` por libro. Cada relectura tiene su propio período y reflexión.

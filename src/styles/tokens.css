@@ -21,6 +21,13 @@
   --color-madera-700: #2e2015;
   --color-madera-500: #5a3f2a;
   --color-cuero-700: #4a2e24;
+  /* Lomos generados (portada placeholder, §3.5): seis cueros, el tono sale del título. */
+  --color-lomo-0: #4a2e24;
+  --color-lomo-1: #3b2a40;
+  --color-lomo-2: #233a36;
+  --color-lomo-3: #4d3a1f;
+  --color-lomo-4: #2a3350;
+  --color-lomo-5: #5a2626;
   --color-papel-50: #f7f0e1;
   --color-papel-100: #efe4cc;
   --color-papel-200: #e3d3b0;

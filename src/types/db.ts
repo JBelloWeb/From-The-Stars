@@ -205,14 +205,14 @@ isOneToOne: false
                   ]
                 },"sagas": {
                   Row: {
-                    "autor": string | null,"created_at": string,"deleted_at": string | null,"id": string,"nombre": string,"notas": string | null,"origen": string,"total_libros": number | null,"updated_at": string,"user_id": string | null
+                    "autor": string | null,"created_at": string,"deleted_at": string | null,"id": string,"nombre": string,"origen": string,"puntuacion": number | null,"reflexion": string | null,"total_libros": number | null,"updated_at": string,"user_id": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "autor"?: string | null,"created_at"?: string,"deleted_at"?: string | null,"id"?: string,"nombre": string,"notas"?: string | null,"origen"?: string,"total_libros"?: number | null,"updated_at"?: string,"user_id"?: string | null
+                    "autor"?: string | null,"created_at"?: string,"deleted_at"?: string | null,"id"?: string,"nombre": string,"origen"?: string,"puntuacion"?: number | null,"reflexion"?: string | null,"total_libros"?: number | null,"updated_at"?: string,"user_id"?: string | null
                   }
                   Update: {
-                    "autor"?: string | null,"created_at"?: string,"deleted_at"?: string | null,"id"?: string,"nombre"?: string,"notas"?: string | null,"origen"?: string,"total_libros"?: number | null,"updated_at"?: string,"user_id"?: string | null
+                    "autor"?: string | null,"created_at"?: string,"deleted_at"?: string | null,"id"?: string,"nombre"?: string,"origen"?: string,"puntuacion"?: number | null,"reflexion"?: string | null,"total_libros"?: number | null,"updated_at"?: string,"user_id"?: string | null
                   }
                   Relationships: [
                     
@@ -240,6 +240,9 @@ isOneToOne: false
             "aplicar_categorias_ia":
 { Args: { "p_asignaciones": Json }; Returns: number
                            },
+"borrar_saga":
+{ Args: { "p_saga": string }; Returns: undefined
+                           },
 "buscar_citas":
 { Args: { "p_categorias"?: (string)[],"p_libro"?: string,"p_limite"?: number,"p_offset"?: number,"p_origen"?: string,"p_pendientes"?: boolean,"p_personaje"?: string,"p_q"?: string,"p_saga"?: string,"p_solo_favoritas"?: boolean }; Returns: {
               "categorias": Json,"created_at": string,"excluir_de_cartas": boolean,"favorita": boolean,"id": string,"idioma": string,"libro_autor": string,"libro_id": string,"libro_titulo": string,"nota_personal": string,"origen": string,"pagina": string,"pendiente_etiquetado": boolean,"personaje_id": string,"personaje_nombre": string,"saga_id": string,"saga_nombre": string,"texto": string,"total": number
@@ -248,8 +251,16 @@ isOneToOne: false
 "carta_contexto":
 { Args: Record<PropertyKey, never>; Returns: Json
                            },
+"estado_libro_derivado":
+{ Args: { "p_libro_id": string }; Returns: string
+                           },
 "gasto_ia_mes":
 { Args: { "p_mes": string }; Returns: number
+                           },
+"listar_bitacora":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "autor": string,"citas": number,"created_at": string,"estado": string,"formato": string,"id": string,"inicio_en_curso": string,"orden_en_saga": number,"portada_url": string,"primera_lectura": string,"puntuacion": number,"saga_id": string,"saga_nombre": string,"titulo": string,"ultima_lectura": string,"updated_at": string,"veces_leido": number
+            }[]
                            },
 "login_bloqueado_hasta":
 { Args: Record<PropertyKey, never>; Returns: string
@@ -265,6 +276,9 @@ isOneToOne: false
                            },
 "normalizar_texto":
 { Args: { "p_texto": string }; Returns: string
+                           },
+"reordenar_saga":
+{ Args: { "p_libros": (string)[],"p_ordenes": (number)[],"p_saga": string }; Returns: undefined
                            },
 "sumar_uso_ia":
 { Args: { "p_costo_usd": number,"p_mes": string,"p_tokens_entrada": number,"p_tokens_salida": number }; Returns: number

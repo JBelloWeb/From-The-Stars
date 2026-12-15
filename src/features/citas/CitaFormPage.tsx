@@ -1,6 +1,7 @@
 import { X } from '@phosphor-icons/react';
 import { useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
+import { useLibro } from '@/features/bitacora/hooks';
 import { Button } from '@/components/Button';
 import { Paper } from '@/components/Paper';
 import { toast } from '@/stores/toast';
@@ -46,8 +47,13 @@ function Cabecera({
 
 export function CitaNuevaPage() {
   const navigate = useNavigate();
+  const [params] = useSearchParams();
+  // "+ Cita" desde la ficha del libro: llega con ?libro=<id> y el libro queda precargado.
+  const libroId = params.get('libro') ?? '';
+  const libro = useLibro(libroId);
   const guardar = useGuardarCita();
   const formId = 'cita-nueva';
+  const volver = libroId ? `/libros/${libroId}` : '/citas';
 
   const onSubmit = (input: CitaInput) => {
     if (guardar.isPending) return;
@@ -56,21 +62,45 @@ export function CitaNuevaPage() {
       {
         onSuccess: () => {
           toast('Cita guardada', 'success');
-          void navigate('/citas');
+          void navigate(volver);
         },
       },
     );
   };
 
+  const esperandoLibro = Boolean(libroId) && libro.isPending;
+  const initial =
+    libroId && libro.data
+      ? {
+          ...FORM_VACIO,
+          libro: {
+            id: libro.data.id,
+            titulo: libro.data.titulo,
+            autor: libro.data.autor,
+            saga_id: libro.data.saga_id,
+            saga_nombre: libro.data.saga_nombre,
+            origen: 'usuario',
+          },
+          idioma: libro.data.idioma,
+        }
+      : FORM_VACIO;
+
   return (
     <main className="mx-auto max-w-content px-screen pb-6">
-      <Cabecera titulo="Nueva cita" cerrar="/citas" formId={formId} guardando={guardar.isPending} />
-      <CitaForm
-        formId={formId}
-        initial={FORM_VACIO}
-        onSubmit={onSubmit}
-        submitError={guardar.isError ? mensajeDeError(guardar.error, 'cita') : null}
-      />
+      <Cabecera titulo="Nueva cita" cerrar={volver} formId={formId} guardando={guardar.isPending} />
+      {esperandoLibro ? (
+        <p role="status" className="mt-6 text-center text-body text-bruma-300">
+          Abriendo el libro…
+        </p>
+      ) : (
+        <CitaForm
+          key={libro.data?.id ?? 'sin-libro'}
+          formId={formId}
+          initial={initial}
+          onSubmit={onSubmit}
+          submitError={guardar.isError ? mensajeDeError(guardar.error, 'cita') : null}
+        />
+      )}
     </main>
   );
 }
