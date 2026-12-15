@@ -33,7 +33,7 @@ export function LibroCombobox({
   return (
     <div className="flex flex-col gap-3">
       <Combobox
-        label={required ? `${label} *` : label}
+        label={label}
         required={required}
         selectedLabel={value ? value.titulo : null}
         query={query}
@@ -111,7 +111,7 @@ function NuevoLibroForm({
         Queda en la bitácora como <em>por leer</em>.
       </p>
       <PaperInput
-        label="Título *"
+        label="Título"
         value={titulo}
         onChange={(e) => setTitulo(e.target.value)}
         error={tituloError}
@@ -119,14 +119,14 @@ function NuevoLibroForm({
         autoFocus
       />
       <PaperInput
-        label="Autor *"
+        label="Autor"
         value={autor}
         onChange={(e) => setAutor(e.target.value)}
         error={autorError}
         maxLength={200}
       />
       <PaperInput
-        label="Saga (opcional)"
+        label="Saga"
         value={saga}
         onChange={(e) => setSaga(e.target.value)}
         list={sagasId}

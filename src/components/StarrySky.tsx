@@ -50,6 +50,8 @@ export interface StarrySkyProps {
   seed?: string;
   /** Las estrellas "leen": titila un tercio del cielo, más rápido (espera de la carta). */
   intense?: boolean;
+  /** Con fondo de noche propio (por defecto) o solo las estrellas, para superponer al `Cielo`. */
+  fondo?: boolean;
 }
 
 /**
@@ -62,6 +64,7 @@ export function StarrySky({
   candle = false,
   seed = 'cielo',
   intense = false,
+  fondo = true,
 }: StarrySkyProps) {
   const reduce = useReducedMotion();
   const stars = useMemo(() => makeStars(count, hashString(seed)), [count, seed]);
@@ -80,7 +83,7 @@ export function StarrySky({
       aria-hidden="true"
       className={cn('pointer-events-none absolute inset-0 overflow-hidden', className)}
     >
-      <div className="texture-sky absolute inset-0" />
+      {fondo && <div className="texture-sky absolute inset-0" />}
       <svg className="absolute inset-0 h-full w-full" preserveAspectRatio="none">
         {stars.map((st, i) => {
           const twinkle = st.twinkle || (intense && i % 3 === 0);

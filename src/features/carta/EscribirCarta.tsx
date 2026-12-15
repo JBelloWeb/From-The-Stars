@@ -80,10 +80,7 @@ export function EscribirCarta({ carta, reduce, textareaRef }: Props) {
                   <p className="font-hand text-h-sign text-tinta-900" aria-hidden="true">
                     A las estrellas,
                   </p>
-                  <label
-                    htmlFor="carta-texto"
-                    className="shrink-0 text-caption text-sepia-700 [font-variant-caps:all-small-caps]"
-                  >
+                  <label htmlFor="carta-texto" className="sr-only">
                     Tu carta
                   </label>
                 </div>
@@ -99,11 +96,9 @@ export function EscribirCarta({ carta, reduce, textareaRef }: Props) {
                   autoComplete="off"
                   autoCorrect="on"
                   aria-describedby={describedBy}
-                  placeholder="hoy me siento…"
                   className={cn(
                     'mt-2 block min-h-[10.9375rem] w-full resize-none overflow-y-auto bg-transparent text-tinta-900',
-                    'bg-[repeating-linear-gradient(180deg,transparent_0_34px,var(--color-papel-300)_34px_35px)] bg-local',
-                    'leading-[35px] placeholder:text-sepia-700 placeholder:italic',
+                    'leading-[1.6]',
                     'rounded-control focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-4',
                     imprenta ? 'font-ui text-body' : 'font-hand text-h-letter',
                   )}
@@ -156,7 +151,8 @@ export function EscribirCarta({ carta, reduce, textareaRef }: Props) {
               {MENSAJE_SIN_CIELO}
             </>
           ) : (
-            'Esta carta no se guardará.'
+            // Interfaz limpia (Correcciones §3): el aviso queda para el lector de pantalla.
+            <span className="sr-only">Esta carta no se guardará.</span>
           )}
         </p>
       </div>

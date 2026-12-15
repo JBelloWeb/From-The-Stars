@@ -4,6 +4,35 @@ Fecha: 2026-12-11. Basado en `00_Brief.md` y `README.md`. Alcance: concepto visu
 
 ---
 
+## 0. Rediseño Velaris (2026-12-15, `Correcciones.md` + `Mood Board.canvas`)
+
+Prevalece sobre lo que contradiga en las secciones siguientes.
+
+- **Dirección:** Velaris, la ciudad de luz estelar. Noche índigo y violeta, luz estelar plateada, ámbar de vela y vino. Fantasía pintada, interfaz limpia y sin mensajes de sistema.
+- **Paleta:** `noche-*` pasa a índigo (`#0a0919`, `#110f2a`, `#1b1840`, `#3b3570`, `#7a76ad`); `madera-*` y `cuero-700` a ciruela oscuro; `lacre-*` a vino (`#7a1f33`, `#561526`); nuevos `vino-400 #a3354f` y `violeta-400 #9a7bd8`; `bruma-300 #b0abcf`. Lomos en tonos joya (vino, índigo, esmeralda, violeta, azul noche, ciruela).
+- **Cursiva:** Dancing Script siempre (`font-display: block`, sin Segoe Script ni Apple Chancery de respaldo). La diferencia entre pantallas era el respaldo del sistema, no la resolución.
+- **Monograma:** una C de serifa alta (es por una persona) con terminal en gota y la cola rematada en una estrella de cuatro puntas. SVG propio en `Logo.tsx` (`Monograma`); favicon e íconos PWA salen de `scripts/generar-iconos.mjs`.
+- **Escritorio = escena ilustrada** (reemplaza §5.2 y la textura de madera de §4.1): una ilustración pintada vertical (celular) y otra horizontal (pantalla ancha) de una ventana al cielo sobre Velaris y un escritorio. Ocupa todo el ancho, se apoya abajo y, si sobra alto, arriba sigue el cielo. Fuentes en `design-src/escena/` (generadas con IA en Figma), WebP en `src/assets/escena/` (≈ 200 KB cada una, en el precache).
+- **Navegación por la escena** (reemplaza la barra inferior de §8): carta con lacre → escribir; frasco de estrellas → citas; pila de libros → bitácora; vela → ajustes. Cada objeto es un enlace con nombre accesible; al llegar, un brillo recorre los objetos una vez; al pasar o enfocar vuelve el brillo y aparece su nombre en Cinzel. Las demás pantallas vuelven al escritorio con "← Escritorio" (ver segunda ronda). Zonas en `src/lib/escena.ts`.
+- **Libro en curso:** la portada (o lomo generado) del libro en estado "leyendo" se apoya en el escritorio; si hay varios, uno al azar por visita. Lleva a su ficha.
+- **Carta:** sin placeholder ni renglones; la etiqueta y el aviso "no se guardará" quedan solo para lector de pantalla.
+- **Bitácora:** la vista principal es un estante: lomos de cuero parados sobre tablas de madera, título en vertical, ancho y alto derivados del id, el libro en curso asoma. La lista queda como vista alternativa.
+- **Mensajes:** las confirmaciones (guardado, borrado) solo se anuncian al lector de pantalla; se ven los errores y los avisos con acción.
+
+**Segunda ronda (Correcciones 12–20):**
+
+- **Sin vela dibujada:** se quitó el SVG de la vela de la carta y de la entrada (la vela pintada de la escena sigue siendo Ajustes).
+- **Cielo en todas las vistas** (`Cielo.tsx`, fijo detrás de todo): degradé índigo, nebulosas violeta, azul y vino, estrellas, el resplandor desenfocado de la ciudad tomado de la escena y dos capas de niebla lavanda que se desplazan muy lento (quietas con movimiento reducido). El `body` no tiene fondo propio.
+- **iPhone a pantalla completa:** barra de estado translúcida (`apple-mobile-web-app-status-bar-style: black-translucent`), escritorio `fixed inset-0`; en vertical la escena se agranda hasta recortar ≤ 10 % de los costados (más el izquierdo) y lo que sobra arriba queda tras la barra de estado, en cielo. Los generadores solo entregan 9:16, por eso el encuadre y no una imagen 1:2.
+- **Controles "vidrio de noche"** (`@utility vidrio`): píldoras translúcidas con filo de luz. Pestañas en Cinzel con una estrella bajo la elegida (`Pestanas`), buscador en píldora (`CampoBusqueda`), acciones de cabecera en círculos de vidrio (`BotonIcono`), chips que se encienden en violeta con una estrella (sobre papel: punteados que se sellan en lacre), botón primario dorado con halo, hojas y ajustes en vidrio.
+- **Cabeceras:** "← Escritorio" (o "← Bitácora", "← Citas") escrito en Cinzel; título centrado en Cinzel con `Ornamento` (filete y estrella de cuatro puntas). Formularios: "× Cancelar" y el sello dorado "Guardar" (`CabeceraFormulario`).
+- **Formularios menos rígidos:** etiquetas en Cinzel versalitas, renglón punteado que al enfocar se vuelve trazo de lacre (sin cajas ni contorno azul), elecciones como fichas con ícono que quedan selladas en lacre (`Eleccion`), casillas como sellos, sin "(opcional)" ni asteriscos (lo obligatorio va con `aria-required`), aclaraciones como placeholder o solo para lector de pantalla, contador de la cita recién cerca del tope.
+- **Carta → niebla estrellada:** al final del ritual el sobre sube apenas, se desenfoca y se deshace en ~200 motas de polvo estelar con destellos y bocanadas de niebla violeta (`nieblaEstrellada` en `ritual.ts`).
+- **Escenas del escritorio** (`src/lib/escena.ts`): "Velaris" (la original, saturada, predeterminada) y "Noche serena" (desaturada: luna, índigo pizarra, lavanda y plata, niebla en el valle). Se elige en Ajustes → Apariencia → Escena del escritorio y se recuerda en el dispositivo; el resplandor del cielo de las demás vistas toma la escena elegida.
+- **Escena "Vitral"** (Correcciones §20): ventana gótica de vitral índigo y violeta, con estrella de cuatro puntas en el arco y montañas facetadas a los lados (inspirada en la referencia del vitral de Velaris, sin copiarla), y el paisaje de referencia de la montaña nevada y la ciudad iluminada visto a través. En horizontal, dos vitrales angostos acompañan a la ventana central. Se compone con `design-src/escena/vitral-*-frente.png` (abertura en verde, recortada) sobre `paisaje-velaris.png`. El paisaje es una ilustración de terceros: sirve para uso personal, pero si la app se publica hay que revisar sus derechos o reemplazarlo.
+
+---
+
 ## 1. Concepto visual
 
 **"Un escritorio junto a la ventana, de noche."** La app es el escritorio de alguien que escribe a las estrellas: madera oscura gastada, una vela encendida, un tintero, papeles sueltos con bordes irregulares y, del otro lado de la ventana, un cielo profundo con constelaciones. Cuando una carta se envía, se dobla, se desprende del escritorio y se disuelve en polvo de estrellas. La respuesta llega igual de silenciosa: un papel que aparece y se escribe solo, con tinta que todavía se está secando.
@@ -18,7 +47,7 @@ La inspiración es la *atmósfera* de las notas que aparecen y se desvanecen en 
 - **Vela**: la única fuente de calor. Un halo ámbar en una esquina de la pantalla que respira lento. Ilumina el papel desde un lado (degradé radial cálido).
 - **Latón**: detalles finos (filetes, bordes de botones primarios, íconos activos, sellos). Brillo mate, nunca dorado "lujo" saturado.
 - **Lacre**: rojo vino para el sello de la carta. Se usa muy poco: es un acento ceremonial, no un color de UI.
-- **Cuero**: barra de navegación inferior y lomos de la bitácora; marrón rojizo oscuro con costura punteada.
+- **Cuero**: lomos de la bitácora (la barra de navegación inferior se quitó en §0); marrón rojizo oscuro con costura punteada.
 
 ### Principios
 1. **Ceremonia en las cartas, eficiencia en el resto.** La pantalla de carta es lenta, inmersiva y sin distracciones. Citas, bitácora y ajustes son rápidas, densas y legibles.
@@ -48,7 +77,7 @@ Contraste calculado con la fórmula de luminancia relativa WCAG 2.x. Requisitos:
 | `madera-800` | `#24180F` | Superficie del escritorio |
 | `madera-700` | `#2E2015` | Veta / variaciones del escritorio |
 | `madera-500` | `#5A3F2A` | Bordes gastados, resaltes de madera |
-| `cuero-700` | `#4A2E24` | Navegación inferior, lomos de libros |
+| `cuero-700` | `#3A1F2E` (antes `#4A2E24`, §0) | Lomos de libros |
 | `papel-50` | `#F7F0E1` | Papel claro (modo día, fondos de lectura largos) |
 | `papel-100` | `#EFE4CC` | Papel principal (cartas, tarjetas de cita) |
 | `papel-200` | `#E3D3B0` | Papel envejecido, estado presionado, zonas de papel secundarias |
@@ -217,6 +246,8 @@ Generar las texturas SVG como `data:` URIs en CSS o un único sprite inline; nun
 ---
 
 ## 5. Pantallas clave (mobile, 360–430 px de ancho)
+
+> **[Reemplazado por §0]** Ya no hay navegación inferior: se navega tocando los objetos de la escena del escritorio y cada pantalla vuelve con "← Escritorio". Se conserva el diseño original como referencia.
 
 Navegación inferior en todas las pantallas autenticadas salvo durante la ceremonia de carta. Cinco destinos:
 
@@ -400,7 +431,7 @@ Pantalla densa y funcional sobre la noche; las citas son tarjetas de papel.
 - Eliminar: diálogo de confirmación sobre papel "¿Quemar esta cita? No se puede deshacer." [Cancelar] [Quemar].
 
 ### 5.7 Bitácora (libros, sagas, ficha)
-**Lista**: estantería. Segmento "Libros | Sagas", filtros "Leyendo / Leídos / Releídos", orden.
+**Lista**: estantería. Segmento "Libros | Sagas", pestañas "Todos / Leyendo / Por leer / Terminados / Releídos", orden y búsqueda. Dos vistas con un botón: grilla de portadas (3 columnas; sin portada, un lomo de cuero con el título en `font-hand` y un tono `lomo-0…5` derivado del título) y filas tipo lomo (abajo). Sin estado "abandonado".
 
 ```
 ┌──────────────────────────────┐
@@ -444,6 +475,8 @@ Pantalla densa y funcional sobre la noche; las citas son tarjetas de papel.
 ### 5.8 Ajustes
 Lista agrupada sobre `noche-800`, sin papel (es "chrome").
 
+> **[Actualizado en §0]** La lista es de vidrio de noche con títulos de grupo en Cinzel. En Apariencia se suma **Escena del escritorio**: Velaris / Noche serena / Vitral.
+
 ```
 ┌──────────────────────────────┐
 │ Ajustes                      │
@@ -485,6 +518,8 @@ Lista agrupada sobre `noche-800`, sin papel (es "chrome").
 Solo animar `transform`, `opacity`, `clip-path` y `filter` en capas pequeñas; nada de `width/height/top`. Usar Web Animations API o CSS; sin librerías pesadas.
 
 ### 6.2 Enviar carta: "se dobla, se sella y se vuelve estrellas" (total ≈ 2,4 s)
+
+> **[Actualizado en §0]** El paso 4 es ahora "niebla estrellada": el sobre sube apenas (−10vh), se desenfoca y se deshace en ~200 motas con destellos y bocanadas violeta en un canvas (`nieblaEstrellada`, `ritual.ts`).
 1. **Presión del sello** (0–240 ms): el sello baja `scale(0.92)` y vuelve, `ease-standard`; vibración háptica corta (`navigator.vibrate(10)` si está disponible). El teclado se cierra.
 2. **Pliegue** (240–900 ms): el papel se dobla en tres: mitad inferior `rotateX(180deg)` hacia arriba (330 ms, `ease-paper`, perspectiva 800 px), luego tercio superior hacia abajo (330 ms). El texto se oculta al pasar los 90°. Alternativa liviana: `scaleY` escalonado + sombra que se intensifica.
 3. **Lacre** (900–1200 ms): un sello pequeño aparece sobre el sobre con `scale(1.3→1)` y `opacity 0→1`, `ease-enter`.
@@ -524,7 +559,7 @@ Solo animar `transform`, `opacity`, `clip-path` y `filter` en capas pequeñas; n
 - **Contraste**: todos los pares de texto de la sección 2.2 cumplen AA (la mayoría AAA). Texto de UI nunca directamente sobre la textura de madera con ruido sin superficie: siempre sobre `madera-800` plano o una tarjeta.
 - **Foco visible**: anillo de 2 px + 2 px de separación, `estelar-300` sobre noche/madera/cuero y `estelar-600` sobre papel (≥3:1 contra ambos fondos adyacentes). Nunca `outline: none` sin reemplazo. Usar `:focus-visible`.
 - **Objetivos táctiles**: mínimo 44×44 px; 8 px entre objetivos adyacentes.
-- **Semántica**: nav inferior como `<nav aria-label="Principal">` con `aria-current="page"`; chips como `button` con `aria-pressed`; hojas inferiores como `dialog` con foco atrapado y `Esc`/gesto para cerrar; textarea de carta con `<label>` visible "Tu carta" (el "A las estrellas," es decorativo).
+- **Semántica**: la escena del escritorio es `<nav aria-label="Escritorio">` con un enlace con nombre por objeto; chips como `button` con `aria-pressed`; hojas inferiores como `dialog` con foco atrapado y `Esc`/gesto para cerrar; textarea de carta con `<label>` visible "Tu carta" (el "A las estrellas," es decorativo).
 - **Lectores de pantalla**: la animación de respuesta no debe leerse palabra por palabra: el contenedor tiene la cita completa en el DOM con `aria-live="polite"` anunciada una sola vez al terminar (o de inmediato si reduced motion); las palabras animadas son `aria-hidden`. Estados: "Enviando carta", "Las estrellas están leyendo", "Respuesta recibida".
 - **Decorativos** (vela, estrellas, partículas, marcos, renglones): `aria-hidden="true"`.
 - **Texto**: soportar zoom 200 % y tamaños de fuente del sistema; la script nunca es obligatoria (ajuste "letra de imprenta"); idioma `lang="es"`, citas en otro idioma marcadas con `lang` si el usuario lo indica.
@@ -556,9 +591,13 @@ Altura 48 px (44 px mínimo en compactos), radio 6 px (papel) / 999 px solo para
 Papel `papel-100` con borde deckle sutil, padding 20 px, sombra de papel, rotación aleatoria fija por id entre −0,6° y 0,6° (0° con reduced motion para no marear). Contenido: cita `q-body` en `tinta-900` con comilla de apertura decorativa grande (`laton-600`, 40 px, EB Garamond) colgando a la izquierda; firma `q-source` `sepia-700`; chips mini; indicador "sellada" (estrella de 8 puntas `lacre-600`). Truncado a 4 líneas con fundido a `papel-100`.
 
 ### Chips de categoría
+> **[Actualizado en §0]** De noche: vidrio, y al elegirse borde violeta con brillo y una estrella de cuatro puntas en lugar del `Check`. Sobre papel: punteados que se sellan en lacre vino.
+
 Altura 32 px (área táctil 44 px con margen), padding 12 px, radio pill, `t-caption`. Inactivo: borde 1 px `noche-400`, texto `marfil-100`. Activo: fondo `laton-400`, texto `noche-900`, ícono `Check` 16 px. Sobre papel (en tarjetas): fondo `papel-200`, texto `tinta-700`, sin borde. Scroll horizontal con fundido en el borde derecho para indicar más.
 
 ### Navegación inferior
+> **[Quitada en §0]** Reemplazada por la escena navegable.
+
 Barra de cuero `cuero-700` con costura punteada superior, altura 64 px + `env(safe-area-inset-bottom)`. 5 ítems: ícono 28 px + label `t-caption` (labels siempre visibles). Inactivo `bruma-300` (5.05:1), activo `laton-400` (5.24:1) con ícono Fill y una pequeña estrella encima. Botón central "Escribir" = sello de lacre que sobresale. Se oculta en la pantalla de carta/respuesta y al hacer scroll hacia abajo en listas largas (reaparece al subir).
 
 ### Otros

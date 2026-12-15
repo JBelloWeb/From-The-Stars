@@ -1,6 +1,7 @@
-import { X } from '@phosphor-icons/react';
 import { useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router';
+import { CabeceraFormulario } from '@/components/CabeceraFormulario';
+import { useNavigate, useParams, useSearchParams } from 'react-router';
+import { useLibro } from '@/features/bitacora/hooks';
 import { Button } from '@/components/Button';
 import { Paper } from '@/components/Paper';
 import { toast } from '@/stores/toast';
@@ -11,43 +12,15 @@ import { ConfirmarQuemar } from './components/ConfirmarQuemar';
 import { useBorrarCita, useCita, useGuardarCita } from './hooks';
 import type { CitaInput } from './tipos';
 
-function Cabecera({
-  titulo,
-  cerrar,
-  formId,
-  guardando,
-}: {
-  titulo: string;
-  cerrar: string;
-  formId: string;
-  guardando: boolean;
-}) {
-  return (
-    <header className="flex min-h-14 items-center gap-2 pt-[env(safe-area-inset-top)]">
-      <Link
-        to={cerrar}
-        aria-label="Cerrar sin guardar"
-        className="-ml-2 grid size-11 place-items-center rounded-full text-marfil-100"
-      >
-        <X size={24} weight="light" aria-hidden="true" />
-      </Link>
-      <h1 className="flex-1 text-title text-marfil-100">{titulo}</h1>
-      <button
-        type="submit"
-        form={formId}
-        aria-disabled={guardando || undefined}
-        className="min-h-11 px-2 text-label text-laton-400 aria-disabled:opacity-40"
-      >
-        {guardando ? 'Guardando…' : 'Guardar'}
-      </button>
-    </header>
-  );
-}
-
 export function CitaNuevaPage() {
   const navigate = useNavigate();
+  const [params] = useSearchParams();
+  // "+ Cita" desde la ficha del libro: llega con ?libro=<id> y el libro queda precargado.
+  const libroId = params.get('libro') ?? '';
+  const libro = useLibro(libroId);
   const guardar = useGuardarCita();
   const formId = 'cita-nueva';
+  const volver = libroId ? `/libros/${libroId}` : '/citas';
 
   const onSubmit = (input: CitaInput) => {
     if (guardar.isPending) return;
@@ -56,21 +29,50 @@ export function CitaNuevaPage() {
       {
         onSuccess: () => {
           toast('Cita guardada', 'success');
-          void navigate('/citas');
+          void navigate(volver);
         },
       },
     );
   };
 
+  const esperandoLibro = Boolean(libroId) && libro.isPending;
+  const initial =
+    libroId && libro.data
+      ? {
+          ...FORM_VACIO,
+          libro: {
+            id: libro.data.id,
+            titulo: libro.data.titulo,
+            autor: libro.data.autor,
+            saga_id: libro.data.saga_id,
+            saga_nombre: libro.data.saga_nombre,
+            origen: 'usuario',
+          },
+          idioma: libro.data.idioma,
+        }
+      : FORM_VACIO;
+
   return (
     <main className="mx-auto max-w-content px-screen pb-6">
-      <Cabecera titulo="Nueva cita" cerrar="/citas" formId={formId} guardando={guardar.isPending} />
-      <CitaForm
+      <CabeceraFormulario
+        titulo="Nueva cita"
+        cerrar={volver}
         formId={formId}
-        initial={FORM_VACIO}
-        onSubmit={onSubmit}
-        submitError={guardar.isError ? mensajeDeError(guardar.error, 'cita') : null}
+        guardando={guardar.isPending}
       />
+      {esperandoLibro ? (
+        <p role="status" className="mt-6 text-center text-body text-bruma-300">
+          Abriendo el libro…
+        </p>
+      ) : (
+        <CitaForm
+          key={libro.data?.id ?? 'sin-libro'}
+          formId={formId}
+          initial={initial}
+          onSubmit={onSubmit}
+          submitError={guardar.isError ? mensajeDeError(guardar.error, 'cita') : null}
+        />
+      )}
     </main>
   );
 }
@@ -99,7 +101,7 @@ export function CitaEditarPage() {
 
   return (
     <main className="mx-auto max-w-content px-screen pb-6">
-      <Cabecera
+      <CabeceraFormulario
         titulo="Editar cita"
         cerrar={`/citas/${id}`}
         formId={formId}

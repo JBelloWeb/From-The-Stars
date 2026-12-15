@@ -1,9 +1,12 @@
-import { CaretDown, ClipboardText, MagnifyingGlass, Plus } from '@phosphor-icons/react';
+import { CaretDown, ClipboardText, Plus } from '@phosphor-icons/react';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
+import { BotonIcono } from '@/components/BotonIcono';
 import { Button } from '@/components/Button';
-import { Chip } from '@/components/Chip';
+import { CampoBusqueda } from '@/components/CampoBusqueda';
+import { Chip, claseChip } from '@/components/Chip';
 import { PageHeader } from '@/components/PageHeader';
+import { Pestanas } from '@/components/Pestanas';
 import { Paper } from '@/components/Paper';
 import { QuoteCard } from '@/components/QuoteCard';
 import { Sheet } from '@/components/Sheet';
@@ -51,66 +54,28 @@ export function CitasPage() {
       <PageHeader
         title="Citas"
         action={
-          <div className="flex items-center">
-            <Link
-              to="/citas/importar"
-              aria-label="Importar citas"
-              className="grid size-11 place-items-center rounded-full text-laton-400"
-            >
-              <ClipboardText size={24} weight="light" aria-hidden="true" />
-            </Link>
-            <Link
-              to="/citas/nueva"
-              aria-label="Nueva cita"
-              className="grid size-11 place-items-center rounded-full text-laton-400"
-            >
-              <Plus size={24} weight="light" aria-hidden="true" />
-            </Link>
+          <div className="flex items-center gap-2">
+            <BotonIcono icon={ClipboardText} label="Importar citas" to="/citas/importar" />
+            <BotonIcono icon={Plus} label="Nueva cita" to="/citas/nueva" />
           </div>
         }
       />
 
-      <div
-        role="group"
-        aria-label="Colección"
-        className="mb-3 grid grid-cols-2 gap-1 rounded-field bg-noche-800 p-1"
-      >
-        {SEGMENTOS.map((s) => (
-          <button
-            key={s.origen}
-            type="button"
-            aria-pressed={filtros.origen === s.origen}
-            onClick={() => setFiltros({ origen: s.origen })}
-            className={cn(
-              'min-h-11 rounded-control px-2 text-body-sm',
-              filtros.origen === s.origen
-                ? 'bg-laton-400 font-bold text-noche-900'
-                : 'text-bruma-300',
-            )}
-          >
-            {s.label}
-          </button>
-        ))}
-      </div>
+      <Pestanas
+        label="Colección"
+        opciones={SEGMENTOS.map((s) => ({ id: s.origen, etiqueta: s.label }))}
+        valor={filtros.origen}
+        onChange={(origen) => setFiltros({ origen })}
+      />
 
-      <div className="relative mb-2">
-        <label htmlFor="buscar-citas" className="sr-only">
-          {propias ? 'Buscar en tus citas' : 'Buscar en la biblioteca'}
-        </label>
-        <MagnifyingGlass
-          size={20}
-          aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-bruma-300"
-        />
-        <input
-          id="buscar-citas"
-          type="search"
-          value={q}
-          onChange={(e) => setQ(e.target.value)}
-          placeholder={propias ? 'Buscar en tus citas' : 'Buscar en la biblioteca'}
-          className="min-h-12 w-full rounded-field border border-noche-400 bg-noche-800 py-2 pr-3 pl-10 text-body text-marfil-100 placeholder:text-bruma-300"
-        />
-      </div>
+      <CampoBusqueda
+        id="buscar-citas"
+        label={propias ? 'Buscar en tus citas' : 'Buscar en la biblioteca'}
+        value={q}
+        onChange={setQ}
+        placeholder={propias ? 'Buscar en tus citas' : 'Buscar en la biblioteca'}
+        className="mb-2"
+      />
 
       <div
         role="group"
@@ -126,14 +91,7 @@ export function CitasPage() {
           aria-haspopup="dialog"
           className="group inline-flex min-h-11 shrink-0 items-center"
         >
-          <span
-            className={cn(
-              'inline-flex h-8 items-center gap-1 rounded-pill px-3 text-caption',
-              filtros.libroId
-                ? 'bg-laton-400 text-noche-900'
-                : 'border border-noche-400 text-marfil-100',
-            )}
-          >
+          <span className={claseChip(Boolean(filtros.libroId))}>
             Libro: {libroTitulo ?? 'Todos'}
             <CaretDown size={14} aria-hidden="true" />
           </span>
@@ -312,7 +270,7 @@ function FiltroLibroSheet({
         value={q}
         onChange={(e) => setQ(e.target.value)}
         placeholder="Buscar libro"
-        className="mb-2 min-h-11 w-full rounded-field border border-noche-400 bg-noche-900 px-3 text-body text-marfil-100 placeholder:text-bruma-300"
+        className="vidrio mb-2 min-h-11 w-full rounded-pill px-4 text-body text-marfil-100 placeholder:text-bruma-300"
       />
       <ul className="max-h-[50dvh] overflow-y-auto">
         <li>

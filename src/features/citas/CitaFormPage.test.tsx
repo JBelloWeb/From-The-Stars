@@ -55,8 +55,11 @@ function renderPage() {
 }
 
 async function completarTextoYLibro() {
-  await userEvent.type(screen.getByLabelText('Cita *'), 'No dejes que el miedo decida.');
-  await userEvent.click(screen.getByRole('combobox', { name: 'Libro *' }));
+  await userEvent.type(
+    screen.getByLabelText('Cita', { exact: true }),
+    'No dejes que el miedo decida.',
+  );
+  await userEvent.click(screen.getByRole('combobox', { name: 'Libro' }));
   await userEvent.click(await screen.findByRole('option', { name: /Una corte de rosas/ }));
 }
 
@@ -73,7 +76,7 @@ describe('CitaNuevaPage', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Guardar' }));
     expect(await screen.findByText('Falta la cita.')).toBeInTheDocument();
     expect(screen.getByText('Elegí o creá el libro.')).toBeInTheDocument();
-    expect(screen.getByLabelText('Cita *')).toHaveAttribute('aria-invalid', 'true');
+    expect(screen.getByLabelText('Cita', { exact: true })).toHaveAttribute('aria-invalid', 'true');
     expect(fake.llamadas.some((l) => metodo(l) === 'insert')).toBe(false);
   });
 

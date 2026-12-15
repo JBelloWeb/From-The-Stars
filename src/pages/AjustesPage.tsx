@@ -1,14 +1,18 @@
 import { CaretRight, SignOut } from '@phosphor-icons/react';
 import type { ReactNode } from 'react';
 import { useNavigate } from 'react-router';
+import { Chip } from '@/components/Chip';
 import { PageHeader } from '@/components/PageHeader';
+import { ESTILOS_ESCENA, useEscena } from '@/lib/escena';
 import { supabase } from '@/lib/supabase';
 
 function Group({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="mt-6">
-      <h2 className="mb-2 px-1 text-caption text-bruma-300 uppercase">{title}</h2>
-      <ul className="divide-y divide-noche-600 overflow-hidden rounded-field bg-noche-800">
+      <h2 className="mb-2 px-1 font-display text-caption tracking-[0.16em] text-bruma-300 uppercase">
+        {title}
+      </h2>
+      <ul className="vidrio divide-y divide-marfil-100/10 overflow-hidden rounded-sheet">
         {children}
       </ul>
     </section>
@@ -27,12 +31,31 @@ function Row({ label, value }: { label: string; value?: string }) {
   );
 }
 
+/** Escena del escritorio: la saturada original o la noche serena. */
+function EscenaRow() {
+  const estilo = useEscena((s) => s.estilo);
+  const elegir = useEscena((s) => s.elegir);
+  return (
+    <li className="flex flex-wrap items-center justify-between gap-x-3 px-4 py-1 text-body text-marfil-100">
+      <span id="escena-label">Escena del escritorio</span>
+      <div role="group" aria-labelledby="escena-label" className="flex gap-1">
+        {ESTILOS_ESCENA.map((e) => (
+          <Chip key={e.id} selected={estilo === e.id} onToggle={() => elegir(e.id)}>
+            {e.etiqueta}
+          </Chip>
+        ))}
+      </div>
+    </li>
+  );
+}
+
 export function AjustesPage() {
   const navigate = useNavigate();
   return (
     <main className="mx-auto max-w-content px-screen">
       <PageHeader title="Ajustes" />
       <Group title="Apariencia">
+        <EscenaRow />
         <Row label="Tema" value="Nocturno" />
         <Row label="Cartas en letra de imprenta" />
         <Row label="Reducir animaciones" value="Auto" />

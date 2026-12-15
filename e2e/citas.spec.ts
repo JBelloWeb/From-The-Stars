@@ -22,13 +22,13 @@ test('alta de cita → aparece en el cajón', async ({ page }) => {
   await page.getByRole('link', { name: 'Nueva cita' }).click();
   await expect(page.getByRole('heading', { name: 'Nueva cita' })).toBeVisible();
 
-  await page.getByLabel('Cita *').fill(texto);
+  await page.getByLabel('Cita', { exact: true }).fill(texto);
 
-  const libro = page.getByRole('combobox', { name: 'Libro *' });
+  const libro = page.getByRole('combobox', { name: 'Libro', exact: true });
   await libro.click();
   await libro.fill(titulo);
   await page.getByRole('option', { name: `Crear «${titulo}» en la bitácora` }).click();
-  await page.getByLabel('Autor *').fill('Autora de prueba');
+  await page.getByLabel('Autor', { exact: true }).fill('Autora de prueba');
   await page.getByRole('button', { name: 'Crear libro' }).click();
   await expect(libro).toHaveValue(titulo);
 
