@@ -109,10 +109,10 @@ test.describe('carta (backend simulado)', () => {
     await expect(page).toHaveURL(/\/$/);
   });
 
-  test('el sello de la barra inferior lleva a la carta', async ({ page }) => {
+  test('la carta del escritorio lleva a escribir', async ({ page }) => {
     await backendSimulado(page, { status: 404, body: { error: 'sin_citas' } });
     await page
-      .getByRole('navigation', { name: 'Principal' })
+      .getByRole('navigation', { name: 'Escritorio' })
       .getByRole('link', { name: /Escribir/ })
       .click();
     await expect(page).toHaveURL(/\/carta$/);

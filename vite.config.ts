@@ -71,8 +71,8 @@ export default defineConfig({
         scope: '/',
         display: 'standalone',
         orientation: 'portrait',
-        theme_color: '#0E1220',
-        background_color: '#090B14',
+        theme_color: '#110F2A',
+        background_color: '#0A0919',
         categories: ['books', 'lifestyle'],
         icons: [
           { src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png' },
@@ -88,7 +88,7 @@ export default defineConfig({
       },
       workbox: {
         // Shell + fuentes woff2 autoalojadas quedan en el precache.
-        globPatterns: ['**/*.{js,css,html,svg,png,woff2,webmanifest}'],
+        globPatterns: ['**/*.{js,css,html,svg,png,webp,woff2,webmanifest}'],
         navigateFallback: '/index.html',
         navigateFallbackDenylist: [/^\/api\//],
         cleanupOutdatedCaches: true,

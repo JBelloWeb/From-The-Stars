@@ -65,7 +65,7 @@
     radial-gradient(1px 1px at 81% 61%, rgb(169 188 255 / 0.7), transparent),
     radial-gradient(1px 1px at 92% 12%, rgb(237 230 214 / 0.5), transparent),
     radial-gradient(1px 1px at 6% 88%, rgb(237 230 214 / 0.4), transparent),
-    linear-gradient(180deg, var(--color-noche-950) 0%, #10142a 40%, var(--color-noche-900) 100%);
+    linear-gradient(180deg, var(--color-noche-950) 0%, #17123a 40%, var(--color-noche-900) 100%);
   background-size:
     220px 260px,
     180px 210px,
@@ -79,6 +79,16 @@
 /* Halo de vela (decorativo). */
 @utility candle-halo {
   background: radial-gradient(circle at 85% 8%, rgb(244 184 96 / 0.18), transparent 45%);
+}
+
+@keyframes insinuar {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  45% {
+    opacity: 0.85;
+  }
 }
 
 @keyframes twinkle {

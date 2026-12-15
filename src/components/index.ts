@@ -1,8 +1,7 @@
-export { BottomNav } from './BottomNav';
 export { Button, type ButtonProps } from './Button';
 export { Candle } from './Candle';
 export { Chip, type ChipProps } from './Chip';
-export { Logo } from './Logo';
+export { Logo, Monograma } from './Logo';
 export { PageHeader } from './PageHeader';
 export { Paper, type PaperProps } from './Paper';
 export { PaperInput, PaperTextarea } from './PaperInput';
