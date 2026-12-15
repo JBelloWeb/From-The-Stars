@@ -11,7 +11,14 @@ const toneStyles: Record<ToastTone, { border: string; icon: string }> = {
 
 const icons = { info: Info, success: CheckCircle, error: WarningCircle } as const;
 
-/** Toasts sobre la noche, encima de la nav, anunciados con `aria-live="polite"`. */
+/**
+ * Toasts sobre la noche, anunciados con `aria-live="polite"`. Interfaz limpia (Correcciones §3):
+ * solo se ven los errores y los que ofrecen una acción; las confirmaciones (guardado, borrado) se
+ * anuncian al lector de pantalla pero no se muestran, porque el cambio ya se ve en la pantalla.
+ */
+export const esVisible = (t: { tone: ToastTone; action?: unknown }) =>
+  t.tone === 'error' || t.action !== undefined;
+
 export function Toaster() {
   const toasts = useToastStore((s) => s.toasts);
   const dismiss = useToastStore((s) => s.dismiss);
@@ -38,6 +45,7 @@ export function Toaster() {
               className={cn(
                 'pointer-events-auto flex w-full max-w-content items-center gap-3 rounded-field border-l-[3px] bg-noche-800 px-4 py-3 text-body-sm text-marfil-100 shadow-surface',
                 toneStyles[t.tone].border,
+                !esVisible(t) && 'sr-only',
               )}
             >
               <IconCmp size={20} aria-hidden="true" className={toneStyles[t.tone].icon} />

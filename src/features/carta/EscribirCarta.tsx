@@ -80,10 +80,7 @@ export function EscribirCarta({ carta, reduce, textareaRef }: Props) {
                   <p className="font-hand text-h-sign text-tinta-900" aria-hidden="true">
                     A las estrellas,
                   </p>
-                  <label
-                    htmlFor="carta-texto"
-                    className="shrink-0 text-caption text-sepia-700 [font-variant-caps:all-small-caps]"
-                  >
+                  <label htmlFor="carta-texto" className="sr-only">
                     Tu carta
                   </label>
                 </div>
@@ -154,7 +151,8 @@ export function EscribirCarta({ carta, reduce, textareaRef }: Props) {
               {MENSAJE_SIN_CIELO}
             </>
           ) : (
-            'Esta carta no se guardará.'
+            // Interfaz limpia (Correcciones §3): el aviso queda para el lector de pantalla.
+            <span className="sr-only">Esta carta no se guardará.</span>
           )}
         </p>
       </div>
