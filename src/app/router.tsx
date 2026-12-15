@@ -19,6 +19,8 @@ function Raiz() {
 export const router = createBrowserRouter([
   {
     element: <Raiz />,
+    // Mientras carga una pantalla diferida en la primera visita, solo el cielo.
+    HydrateFallback: Cielo,
     children: [
       {
         path: '/entrar',
