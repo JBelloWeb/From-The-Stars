@@ -125,7 +125,7 @@ Se prueba con `node --test` sobre los módulos puros de `supabase/functions/_sha
 
 ## 6. Hosting, deploy, dominio y CI
 
-- **Frontend:** Cloudflare Pages (gratis, ancho de banda ilimitado, HTTPS, previews por rama). `_redirects` con fallback SPA a `index.html`.
+- **Frontend:** Cloudflare Workers con archivos estáticos (gratis, HTTPS), conectado a GitHub. La configuración y el fallback SPA a `index.html` están en `wrangler.jsonc`. Reemplaza a Cloudflare Pages desde el 2026-12-24: la dirección es `*.workers.dev`. Donde el resto de los docs dice Pages o `*.pages.dev`, vale esto.
   - *Alternativa descartada:* Vercel Hobby. Funciona igual de bien, pero Cloudflare tiene límites más holgados y permite agregar un dominio propio sin costo extra.
 - **Backend:** Supabase free (DB, Auth y Edge Functions).
 - **Dominio:** `from-the-stars.pages.dev` (o el nombre libre más parecido). Sin dominio pago (decisión del usuario).

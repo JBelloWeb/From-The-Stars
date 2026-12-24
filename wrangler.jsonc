@@ -1,0 +1,11 @@
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  // El nombre tiene que coincidir con el del proyecto en Cloudflare.
+  "name": "from-the-stars",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // Las rutas de la app (/citas, /bitacora…) abren index.html.
+    "not_found_handling": "single-page-application"
+  }
+}

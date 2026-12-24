@@ -7,7 +7,7 @@ Brief y decisiones: `docs/00_Brief.md`. Stack: `docs/01_Tecnologias.md`. Diseño
 - Frontend (raíz del repo): Vite + React + TypeScript strict, React Router, vite-plugin-pwa, Tailwind CSS v4, Motion, TanStack Query, Zustand, Dexie.
 - Backend (`supabase/`): Postgres, Auth con una sola cuenta interna, RLS en todas las tablas, Edge Functions (Deno).
 - IA: Claude Haiku 5.5 (`claude-haiku-5-5`) desde Edge Functions. Tope de US$5/mes; al superarlo, modo palabras clave.
-- Hosting: Cloudflare Pages (`*.pages.dev`), sin dominio pago. CI con GitHub Actions.
+- Hosting: Cloudflare Workers con archivos estáticos (`wrangler.jsonc`, `*.workers.dev`), sin dominio pago. CI con GitHub Actions.
 
 ## Comandos
 - `npm run dev` · `npm run build` · `npm run lint` · `npm run typecheck` · `npm test`
