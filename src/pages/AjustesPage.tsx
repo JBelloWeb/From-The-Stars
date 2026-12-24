@@ -5,6 +5,7 @@ import { Chip } from '@/components/Chip';
 import { PageHeader } from '@/components/PageHeader';
 import { ESTILOS_ESCENA, useEscena } from '@/lib/escena';
 import { supabase } from '@/lib/supabase';
+import { InstalarRow } from './InstalarRow';
 
 function Group({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -62,6 +63,9 @@ export function AjustesPage() {
       </Group>
       <Group title="Respuestas">
         <Row label="Usar colección base" />
+      </Group>
+      <Group title="En el celular">
+        <InstalarRow />
       </Group>
       <Group title="Cuenta">
         <li>

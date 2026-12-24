@@ -6,6 +6,7 @@ import { LazyToaster } from '@/app/LazyToaster';
 import { router } from '@/app/router';
 import { crearPersister, crearQueryClient, opcionesPersistencia } from '@/lib/cacheOffline';
 import { supabase } from '@/lib/supabase';
+import '@/lib/instalacion';
 import '@/styles/index.css';
 
 const queryClient = crearQueryClient();
