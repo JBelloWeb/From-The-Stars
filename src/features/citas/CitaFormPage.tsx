@@ -111,7 +111,7 @@ export function CitaEditarPage() {
         <p role="status" className="mt-6 text-center text-body text-bruma-300">
           Buscando la cita en el cajón…
         </p>
-      ) : cita.isError ? (
+      ) : cita.isLoadingError ? (
         <Paper seed="editar-error" className="mt-4 text-center">
           <p className="font-quote text-q-body">{mensajeDeError(cita.error)}</p>
         </Paper>

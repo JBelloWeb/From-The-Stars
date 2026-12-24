@@ -1,1 +1,1111 @@
-[]
+[
+  {
+    "texto": "Cuanto más crece nuestra isla de conocimiento, más grandes son nuestras playas de ignorancia",
+    "libro": "El Ego es el Enemigo",
+    "autor": "Ryan Holiday",
+    "categorias": [
+      "sabiduria",
+      "dudas"
+    ],
+    "idioma": "es"
+  },
+  {
+    "texto": "Mientras existiese café en el mundo, ¿hasta qué punto podrían ser malas las cosas?",
+    "libro": "Ciudad de Cenizas",
+    "autor": "Cassandra Clare",
+    "saga": "Cazadores de Sombras",
+    "orden_en_saga": 2,
+    "categorias": [
+      "humor",
+      "consuelo",
+      "esperanza"
+    ],
+    "idioma": "es"
+  },
+  {
+    "texto": "Siempre que tú casi te mueres, yo casi me muero.",
+    "libro": "Ciudad de Cenizas",
+    "autor": "Cassandra Clare",
+    "saga": "Cazadores de Sombras",
+    "orden_en_saga": 2,
+    "categorias": [
+      "amor_romantico",
+      "miedo",
+      "ternura"
+    ],
+    "idioma": "es"
+  },
+  {
+    "texto": "Te fuiste a dormir con el corazón lleno de orgullo y el estómago vacío.",
+    "libro": "Cumbres Borrascosas",
+    "autor": "Emily Brontë",
+    "personaje": "Nelly Dean",
+    "categorias": [
+      "enojo",
+      "ironia"
+    ],
+    "idioma": "es"
+  },
+  {
+    "texto": "El que no tiene hecho la mitad del trabajo diario a las diez, corre peligro de dejar sin terminar la otra mitad para el final del día.",
+    "libro": "Cumbres Borrascosas",
+    "autor": "Emily Brontë",
+    "personaje": "Nelly Dean",
+    "categorias": [
+      "tiempo",
+      "sabiduria",
+      "proposito"
+    ],
+    "idioma": "es"
+  },
+  {
+    "texto": "De modo que nunca sabrá cuánto le quiero; y no es porque sea guapo, sino porque es más que yo misma. De lo que quiera que estén hechas nuestras almas, la suya y la mía son lo mismo.",
+    "libro": "Cumbres Borrascosas",
+    "autor": "Emily Brontë",
+    "personaje": "Catherine Earnshaw",
+    "categorias": [
+      "amor_romantico",
+      "poesia_belleza"
+    ],
+    "idioma": "es"
+  },
+  {
+    "texto": "Mi gran razón de vivir es él. Si todo lo demás pereciera y él perdurase, yo seguiría existiendo; pero si todo quedara y él pereciera, el universo entero me sería completamente extraño, no me parecería formar parte de él.",
+    "libro": "Cumbres Borrascosas",
+    "autor": "Emily Brontë",
+    "personaje": "Catherine Earnshaw",
+    "categorias": [
+      "amor_romantico",
+      "duelo_perdida",
+      "proposito"
+    ],
+    "idioma": "es"
+  },
+  {
+    "texto": "La falta de ideas se compensa con el exceso de ideologías",
+    "libro": "El Juego del Ángel",
+    "autor": "Carlos Ruiz Zafón",
+    "saga": "El Cementerio de los Libros Olvidados",
+    "orden_en_saga": 2,
+    "personaje": "Abuelo Sempere",
+    "categorias": [
+      "ironia",
+      "sabiduria"
+    ],
+    "idioma": "es"
+  },
+  {
+    "texto": "Es usted demasiado severo consigo mismo, lo cual es siempre una cualidad que distingue a las personas de valía",
+    "libro": "El Juego del Ángel",
+    "autor": "Carlos Ruiz Zafón",
+    "saga": "El Cementerio de los Libros Olvidados",
+    "orden_en_saga": 2,
+    "categorias": [
+      "autoestima",
+      "culpa",
+      "consuelo"
+    ],
+    "idioma": "es"
+  },
+  {
+    "texto": "No puedo morir todavía. Tengo cosas que hacer. Después tendré toda la vida entera para morirme",
+    "libro": "El Juego del Ángel",
+    "autor": "Carlos Ruiz Zafón",
+    "saga": "El Cementerio de los Libros Olvidados",
+    "orden_en_saga": 2,
+    "personaje": "David Martín",
+    "categorias": [
+      "humor",
+      "resiliencia",
+      "proposito"
+    ],
+    "idioma": "es"
+  },
+  {
+    "texto": "Cuanto más talento se tiene, más duda uno de tenerlo. Y a la inversa",
+    "libro": "El Juego del Ángel",
+    "autor": "Carlos Ruiz Zafón",
+    "saga": "El Cementerio de los Libros Olvidados",
+    "orden_en_saga": 2,
+    "categorias": [
+      "autoestima",
+      "dudas",
+      "verguenza"
+    ],
+    "idioma": "es"
+  },
+  {
+    "texto": "La tercera regla es que el sarcasmo no te lo tolero antes del mediodía. ¿Estamos?",
+    "libro": "El Juego del Ángel",
+    "autor": "Carlos Ruiz Zafón",
+    "saga": "El Cementerio de los Libros Olvidados",
+    "orden_en_saga": 2,
+    "personaje": "David Martín",
+    "categorias": [
+      "humor",
+      "ironia"
+    ],
+    "idioma": "es"
+  },
+  {
+    "texto": "El día que a las mujeres se les permita aprender a leer y escribir, este mundo será ingobernable",
+    "libro": "El Juego del Ángel",
+    "autor": "Carlos Ruiz Zafón",
+    "saga": "El Cementerio de los Libros Olvidados",
+    "orden_en_saga": 2,
+    "categorias": [
+      "ironia",
+      "libertad"
+    ],
+    "idioma": "es"
+  },
+  {
+    "texto": "¿Por qué será que cuanto menos tiene para decir alguien, lo dice de la manera más pomposa y pedante posible? ¿Será para engañar al mundo o a sí mismos?",
+    "libro": "El Juego del Ángel",
+    "autor": "Carlos Ruiz Zafón",
+    "saga": "El Cementerio de los Libros Olvidados",
+    "orden_en_saga": 2,
+    "categorias": [
+      "ironia",
+      "enojo"
+    ],
+    "idioma": "es"
+  },
+  {
+    "texto": "No cometa el error de confundir la palabra de Dios con la industria del misal que vive de ella",
+    "libro": "El Juego del Ángel",
+    "autor": "Carlos Ruiz Zafón",
+    "saga": "El Cementerio de los Libros Olvidados",
+    "orden_en_saga": 2,
+    "categorias": [
+      "ironia",
+      "sabiduria"
+    ],
+    "idioma": "es"
+  },
+  {
+    "texto": "...aquel mundo de páginas y sueños que él había creado",
+    "libro": "El Juego del Ángel",
+    "autor": "Carlos Ruiz Zafón",
+    "saga": "El Cementerio de los Libros Olvidados",
+    "orden_en_saga": 2,
+    "personaje": "David Martín",
+    "categorias": [
+      "poesia_belleza",
+      "asombro"
+    ],
+    "idioma": "es"
+  },
+  {
+    "texto": "...allí se hablaba de los libros como de vinos exquisitos, catalogando buqué, aroma, consistencia y año de cosecha",
+    "libro": "El Juego del Ángel",
+    "autor": "Carlos Ruiz Zafón",
+    "saga": "El Cementerio de los Libros Olvidados",
+    "orden_en_saga": 2,
+    "personaje": "David Martín",
+    "categorias": [
+      "poesia_belleza",
+      "alegria"
+    ],
+    "idioma": "es"
+  },
+  {
+    "texto": "A medida que avanza la vida y se tiene que renunciar a las ilusiones, a los sueños y a los deseos de la juventud, crece la sensación de sentirse víctima del mundo y de los demás.",
+    "libro": "El Juego del Ángel",
+    "autor": "Carlos Ruiz Zafón",
+    "saga": "El Cementerio de los Libros Olvidados",
+    "orden_en_saga": 2,
+    "categorias": [
+      "tiempo",
+      "cansancio",
+      "nostalgia"
+    ],
+    "idioma": "es"
+  },
+  {
+    "texto": "Es curioso lo fácil que es contarle a solas a un trozo de papel lo que no te atreves a decir a la cara",
+    "libro": "El Juego del Ángel",
+    "autor": "Carlos Ruiz Zafón",
+    "saga": "El Cementerio de los Libros Olvidados",
+    "orden_en_saga": 2,
+    "categorias": [
+      "verguenza",
+      "soledad",
+      "consuelo"
+    ],
+    "idioma": "es"
+  },
+  {
+    "texto": "El viejo librero siempre me había dicho que los libros tenían alma, el alma de quienes los habían escrito y de quienes los habían leído y soñado con ellos. Comprendí entonces que hasta el último momento había luchado por protegerme, sacrificándose para salvar aquel pedazo de papel y tinta que él creía que llevaba mi alma escrita.",
+    "libro": "El Juego del Ángel",
+    "autor": "Carlos Ruiz Zafón",
+    "saga": "El Cementerio de los Libros Olvidados",
+    "orden_en_saga": 2,
+    "personaje": "David Martín",
+    "categorias": [
+      "gratitud",
+      "duelo_perdida",
+      "ternura"
+    ],
+    "idioma": "es"
+  },
+  {
+    "texto": "El arte de leer está muriendo muy lentamente, que es un ritual íntimo, que un libro es un espejo y que sólo podemos encontrar en él lo que ya llevábamos dentro, que al leer ponemos mente y alma, y que ésos son bienes cada vez más escasos.",
+    "libro": "La Sombra del Viento",
+    "autor": "Carlos Ruiz Zafón",
+    "saga": "El Cementerio de los Libros Olvidados",
+    "orden_en_saga": 1,
+    "personaje": "Bea",
+    "categorias": [
+      "identidad",
+      "poesia_belleza",
+      "sabiduria"
+    ],
+    "idioma": "es"
+  },
+  {
+    "texto": "Es un gran error suponer que a los hombres les interesan menos los chismes que a las mujeres",
+    "libro": "La Riada",
+    "autor": "Michael McDowell",
+    "saga": "Blackwater",
+    "orden_en_saga": 1,
+    "categorias": [
+      "humor",
+      "ironia"
+    ],
+    "idioma": "es"
+  },
+  {
+    "texto": "Dios nos coja confesados",
+    "libro": "El Prisionero del Cielo",
+    "autor": "Carlos Ruiz Zafón",
+    "saga": "El Cementerio de los Libros Olvidados",
+    "orden_en_saga": 3,
+    "personaje": "Juan Sempere",
+    "categorias": [
+      "humor",
+      "miedo"
+    ],
+    "idioma": "es"
+  },
+  {
+    "texto": "Yo me gano la vida con la pluma, no con el pico. De eso ya andamos sobrados en este patio.",
+    "libro": "El Prisionero del Cielo",
+    "autor": "Carlos Ruiz Zafón",
+    "saga": "El Cementerio de los Libros Olvidados",
+    "orden_en_saga": 3,
+    "categorias": [
+      "ironia",
+      "identidad"
+    ],
+    "idioma": "es"
+  },
+  {
+    "texto": "En el futuro todas las novelas serán negras, porque si en esta segunda mitad de siglo carnicero va a haber un aroma dominante va a ser el de la falsedad y el crimen en calidad de eufemismo.",
+    "libro": "El Prisionero del Cielo",
+    "autor": "Carlos Ruiz Zafón",
+    "saga": "El Cementerio de los Libros Olvidados",
+    "orden_en_saga": 3,
+    "personaje": "Fermín Romero de Torres",
+    "categorias": [
+      "ironia",
+      "tiempo"
+    ],
+    "idioma": "es"
+  },
+  {
+    "texto": "A veces pienso que Darwin se equivocó y que en realidad el hombre desciende del cerdo, porque en ocho de cada diez homínidos hay un chorizo esperando a ser descubierto.",
+    "libro": "El Prisionero del Cielo",
+    "autor": "Carlos Ruiz Zafón",
+    "saga": "El Cementerio de los Libros Olvidados",
+    "orden_en_saga": 3,
+    "personaje": "Fermín Romero de Torres",
+    "categorias": [
+      "humor",
+      "enojo",
+      "ironia"
+    ],
+    "idioma": "es"
+  },
+  {
+    "texto": "...ha revertido a un estado de virginidad primigenio que tiene intrigadísima a la comunidad científica y que le ha granjeado un expediente de precanonización exprés en el arzobispado.",
+    "libro": "El Prisionero del Cielo",
+    "autor": "Carlos Ruiz Zafón",
+    "saga": "El Cementerio de los Libros Olvidados",
+    "orden_en_saga": 3,
+    "personaje": "Fermín Romero de Torres",
+    "categorias": [
+      "humor",
+      "ironia"
+    ],
+    "idioma": "es"
+  },
+  {
+    "texto": "Sucumbir al yugo del nacionalcatolicismo y sus subrepticias técnicas de adoctrinamiento mediante el despliegue de figuritas y leyendas turroneras no me parece la solución.",
+    "libro": "El Prisionero del Cielo",
+    "autor": "Carlos Ruiz Zafón",
+    "saga": "El Cementerio de los Libros Olvidados",
+    "orden_en_saga": 3,
+    "personaje": "Fermín Romero de Torres",
+    "categorias": [
+      "ironia",
+      "libertad"
+    ],
+    "idioma": "es"
+  },
+  {
+    "texto": "Llevaba casi dos años casado con aquella prodigiosa criatura y todavía me sorprendía despertarme a su lado sintiendo su calor.",
+    "libro": "El Prisionero del Cielo",
+    "autor": "Carlos Ruiz Zafón",
+    "saga": "El Cementerio de los Libros Olvidados",
+    "orden_en_saga": 3,
+    "personaje": "Daniel Sempere",
+    "categorias": [
+      "amor_romantico",
+      "gratitud",
+      "alegria"
+    ],
+    "idioma": "es"
+  },
+  {
+    "texto": "Me cago en la madre que lo parió.",
+    "libro": "El Prisionero del Cielo",
+    "autor": "Carlos Ruiz Zafón",
+    "saga": "El Cementerio de los Libros Olvidados",
+    "orden_en_saga": 3,
+    "personaje": "Fermín Romero de Torres",
+    "categorias": [
+      "enojo",
+      "humor"
+    ],
+    "idioma": "es"
+  },
+  {
+    "texto": "Lo que yo haría es ir en busca de ese cabestro y propinarle tamaña patada en las vergüenzas que cuando se las tuviesen que extirpar del cogote no le quedasen más ganas de meterse a cartujo. Pero yo soy yo. Y usted es usted.",
+    "libro": "El Prisionero del Cielo",
+    "autor": "Carlos Ruiz Zafón",
+    "saga": "El Cementerio de los Libros Olvidados",
+    "orden_en_saga": 3,
+    "personaje": "Fermín Romero de Torres",
+    "categorias": [
+      "enojo",
+      "humor",
+      "amistad"
+    ],
+    "idioma": "es"
+  },
+  {
+    "texto": "Hay épocas y lugares en los que no ser nadie es más honorable que ser alguien",
+    "libro": "El Prisionero del Cielo",
+    "autor": "Carlos Ruiz Zafón",
+    "saga": "El Cementerio de los Libros Olvidados",
+    "orden_en_saga": 3,
+    "categorias": [
+      "identidad",
+      "autoestima"
+    ],
+    "idioma": "es"
+  },
+  {
+    "texto": "Creo que es usted un hombre afortunado, al menos en amores, y que como casi todos los que lo son no se da cuenta.",
+    "libro": "El Prisionero del Cielo",
+    "autor": "Carlos Ruiz Zafón",
+    "saga": "El Cementerio de los Libros Olvidados",
+    "orden_en_saga": 3,
+    "personaje": "Fermín Romero de Torres",
+    "categorias": [
+      "gratitud",
+      "amor_romantico"
+    ],
+    "idioma": "es"
+  },
+  {
+    "texto": "Encontré los ojos de mi hijo y me dije que pronto iban a empezar a mirarme como si yo fuese el hombre más sabio y bueno del mundo, el portador de todas las respuestas.",
+    "libro": "El Prisionero del Cielo",
+    "autor": "Carlos Ruiz Zafón",
+    "saga": "El Cementerio de los Libros Olvidados",
+    "orden_en_saga": 3,
+    "personaje": "Daniel Sempere",
+    "categorias": [
+      "familia",
+      "ternura",
+      "dudas"
+    ],
+    "idioma": "es"
+  },
+  {
+    "texto": "Solo recordamos lo que nunca sucedió",
+    "libro": "Marina",
+    "autor": "Carlos Ruiz Zafón",
+    "personaje": "Marina",
+    "categorias": [
+      "memoria",
+      "nostalgia"
+    ],
+    "idioma": "es"
+  },
+  {
+    "texto": "Todos tenemos un secreto encerrado bajo llave en el ático del alma",
+    "libro": "Marina",
+    "autor": "Carlos Ruiz Zafón",
+    "categorias": [
+      "soledad",
+      "verguenza",
+      "identidad"
+    ],
+    "idioma": "es"
+  },
+  {
+    "texto": "¿Qué clase de ciencia es esa, capaz de poner un hombre en la Luna pero incapaz de poner un pedazo de pan en la mesa de cada ser humano?",
+    "libro": "Marina",
+    "autor": "Carlos Ruiz Zafón",
+    "personaje": "Germán",
+    "categorias": [
+      "enojo",
+      "ironia"
+    ],
+    "idioma": "es"
+  },
+  {
+    "texto": "De nada sirve toda la geografía, trigonometría y aritmética del mundo si no aprendes a pensar por ti mismo.",
+    "libro": "Marina",
+    "autor": "Carlos Ruiz Zafón",
+    "personaje": "Germán",
+    "categorias": [
+      "identidad",
+      "libertad",
+      "sabiduria"
+    ],
+    "idioma": "es"
+  },
+  {
+    "texto": "El tiempo hace con el cuerpo lo que la estupidez hace con el alma.",
+    "libro": "Marina",
+    "autor": "Carlos Ruiz Zafón",
+    "personaje": "Germán",
+    "categorias": [
+      "tiempo",
+      "ironia"
+    ],
+    "idioma": "es"
+  },
+  {
+    "texto": "El camino al infierno está hecho con buenas intenciones.",
+    "libro": "Marina",
+    "autor": "Carlos Ruiz Zafón",
+    "categorias": [
+      "culpa",
+      "ironia"
+    ],
+    "idioma": "es"
+  },
+  {
+    "texto": "Gracias por ser el mejor amigo que nunca he tenido.",
+    "libro": "Marina",
+    "autor": "Carlos Ruiz Zafón",
+    "personaje": "Marina",
+    "categorias": [
+      "amistad",
+      "gratitud",
+      "duelo_perdida"
+    ],
+    "idioma": "es"
+  },
+  {
+    "texto": "Si no le importas a nadie, ¿existes realmente?",
+    "libro": "Ángel Mecánico",
+    "autor": "Cassandra Clare",
+    "saga": "Cazadores de Sombras: Los Orígenes",
+    "orden_en_saga": 1,
+    "personaje": "Tessa Gray",
+    "categorias": [
+      "soledad",
+      "tristeza",
+      "pertenencia"
+    ],
+    "idioma": "es"
+  },
+  {
+    "texto": "...podías conocer a un hombre no por lo que sus amigos decían de él, sino por cómo trataba a sus criados.",
+    "libro": "Ángel Mecánico",
+    "autor": "Cassandra Clare",
+    "saga": "Cazadores de Sombras: Los Orígenes",
+    "orden_en_saga": 1,
+    "personaje": "Tessa Gray",
+    "categorias": [
+      "sabiduria"
+    ],
+    "idioma": "es"
+  },
+  {
+    "texto": "Uno siempre debe tener cuidado de los libros, y de lo que hay dentro de ellos, pues las palabras tienen el poder de cambiarnos.",
+    "libro": "Ángel Mecánico",
+    "autor": "Cassandra Clare",
+    "saga": "Cazadores de Sombras: Los Orígenes",
+    "orden_en_saga": 1,
+    "personaje": "Tessa Gray",
+    "categorias": [
+      "cambio_comienzos",
+      "asombro",
+      "sabiduria"
+    ],
+    "idioma": "es"
+  },
+  {
+    "texto": "Sólo los débiles de mente se rehúsan a ser influenciados por la literatura y la poesía.",
+    "libro": "Ángel Mecánico",
+    "autor": "Cassandra Clare",
+    "saga": "Cazadores de Sombras: Los Orígenes",
+    "orden_en_saga": 1,
+    "categorias": [
+      "poesia_belleza",
+      "ironia"
+    ],
+    "idioma": "es"
+  },
+  {
+    "texto": "A veces, cuando tengo que hacer algo que no quiero hacer, finjo que soy el personaje de un libro. Es más fácil saber lo que ellos harían.",
+    "libro": "Ángel Mecánico",
+    "autor": "Cassandra Clare",
+    "saga": "Cazadores de Sombras: Los Orígenes",
+    "orden_en_saga": 1,
+    "personaje": "Will Herondale",
+    "categorias": [
+      "coraje",
+      "miedo",
+      "ansiedad"
+    ],
+    "idioma": "es"
+  },
+  {
+    "texto": "Pero todavía siento la debilidad de desear que sepas con qué fuerza encendiste en mí algunas chispas a pesar de no ser yo más que ceniza, chispas que se convirtieron en fuego.",
+    "libro": "Príncipe Mecánico",
+    "autor": "Cassandra Clare",
+    "saga": "Cazadores de Sombras: Los Orígenes",
+    "orden_en_saga": 2,
+    "personaje": "Will Herondale",
+    "categorias": [
+      "desamor",
+      "amor_romantico",
+      "poesia_belleza"
+    ],
+    "idioma": "es"
+  },
+  {
+    "texto": "La virtud de los ángeles es que no pueden decaer; su defecto es que no pueden mejorar. El defecto del hombre es que puede decaer; y su virtud es que puede mejorar.",
+    "libro": "Príncipe Mecánico",
+    "autor": "Cassandra Clare",
+    "saga": "Cazadores de Sombras: Los Orígenes",
+    "orden_en_saga": 2,
+    "categorias": [
+      "esperanza",
+      "culpa",
+      "resiliencia"
+    ],
+    "idioma": "es"
+  },
+  {
+    "texto": "Eres la mitad de mi alma; porque sentía que su alma y mi alma eran un alma en dos cuerpos.",
+    "libro": "Confesiones",
+    "autor": "San Agustín",
+    "categorias": [
+      "amistad",
+      "amor_romantico",
+      "duelo_perdida"
+    ],
+    "idioma": "es"
+  },
+  {
+    "texto": "No lamentes demasiado las decisiones que tomaste en el pasado. Sólo toma las correctas en el futuro. Somos capaces de cambiar, y capaces de ser lo mejor que podemos ser, siempre.",
+    "libro": "Princesa Mecánica",
+    "autor": "Cassandra Clare",
+    "saga": "Cazadores de Sombras: Los Orígenes",
+    "orden_en_saga": 3,
+    "categorias": [
+      "culpa",
+      "cambio_comienzos",
+      "esperanza"
+    ],
+    "idioma": "es"
+  },
+  {
+    "texto": "La vida es un libro, y hay mil páginas que aún no he leído. Las querría leer contigo, tantas como pueda, antes de morir.",
+    "libro": "Princesa Mecánica",
+    "autor": "Cassandra Clare",
+    "saga": "Cazadores de Sombras: Los Orígenes",
+    "orden_en_saga": 3,
+    "personaje": "Will Herondale",
+    "categorias": [
+      "amor_romantico",
+      "tiempo",
+      "euforia"
+    ],
+    "idioma": "es"
+  },
+  {
+    "texto": "No me ruegues que te deje, o que regrese cuando te estoy siguiendo, porque a donde tú vayas, yo iré, y donde tú habites, yo habitaré. Tu gente será mi gente, y tu Dios, mi Dios. Donde mueras, yo moriré, y ahí seré enterrado. El Ángel me haga esto, y mucho más, si nada más que la muerte nos separa a ti y a mí.",
+    "libro": "Princesa Mecánica",
+    "autor": "Cassandra Clare",
+    "saga": "Cazadores de Sombras: Los Orígenes",
+    "orden_en_saga": 3,
+    "personaje": "Juramento parabatai",
+    "categorias": [
+      "amistad",
+      "pertenencia",
+      "familia"
+    ],
+    "idioma": "es"
+  },
+  {
+    "texto": "Ave atque vale. Saludos y adiós.",
+    "libro": "Princesa Mecánica",
+    "autor": "Cassandra Clare",
+    "saga": "Cazadores de Sombras: Los Orígenes",
+    "orden_en_saga": 3,
+    "categorias": [
+      "duelo_perdida",
+      "nostalgia"
+    ],
+    "idioma": "es"
+  },
+  {
+    "texto": "Todo encuentro tenía su separación, y así sería, mientras la vida fuera mortal. En todo encuentro había algo de la tristeza de la partida, pero en toda partida también había algo de la alegría del encuentro.",
+    "libro": "Princesa Mecánica",
+    "autor": "Cassandra Clare",
+    "saga": "Cazadores de Sombras: Los Orígenes",
+    "orden_en_saga": 3,
+    "categorias": [
+      "duelo_perdida",
+      "consuelo",
+      "calma"
+    ],
+    "idioma": "es"
+  },
+  {
+    "texto": "Los recuerdos que uno entierra en el silencio son los que nunca dejan de perseguirte.",
+    "libro": "El Laberinto de los Espíritus",
+    "autor": "Carlos Ruiz Zafón",
+    "saga": "El Cementerio de los Libros Olvidados",
+    "orden_en_saga": 4,
+    "categorias": [
+      "memoria",
+      "culpa",
+      "duelo_perdida"
+    ],
+    "idioma": "es"
+  },
+  {
+    "texto": "Nada como la química para dominar la lírica. Pero no se me vaya a aficionar al truco, que el licor es como el matarratas o la generosidad: cuanto más se usa menos efecto tiene.",
+    "libro": "El Laberinto de los Espíritus",
+    "autor": "Carlos Ruiz Zafón",
+    "saga": "El Cementerio de los Libros Olvidados",
+    "orden_en_saga": 4,
+    "personaje": "Fermín Romero de Torres",
+    "categorias": [
+      "humor",
+      "ironia"
+    ],
+    "idioma": "es"
+  },
+  {
+    "texto": "Amigo Daniel, ha querido Dios que sea más fácil ser padre y traer una criatura al mundo que obtener el carnet de conducir.",
+    "libro": "El Laberinto de los Espíritus",
+    "autor": "Carlos Ruiz Zafón",
+    "saga": "El Cementerio de los Libros Olvidados",
+    "orden_en_saga": 4,
+    "personaje": "Fermín Romero de Torres",
+    "categorias": [
+      "familia",
+      "humor"
+    ],
+    "idioma": "es"
+  },
+  {
+    "texto": "Nada que valga la pena en esta vida es fácil, Daniel.",
+    "libro": "El Laberinto de los Espíritus",
+    "autor": "Carlos Ruiz Zafón",
+    "saga": "El Cementerio de los Libros Olvidados",
+    "orden_en_saga": 4,
+    "personaje": "Fermín Romero de Torres",
+    "categorias": [
+      "resiliencia",
+      "coraje",
+      "cansancio"
+    ],
+    "idioma": "es"
+  },
+  {
+    "texto": "Pensaba que para navegar por este mundo bastaba con aprender bien tres cosas. Una: atarse los cordones de los zapatos. Dos: desnudar una mujer a conciencia. Y tres: leer para absorber cada día unas páginas compuestas con luz y destreza.",
+    "libro": "El Laberinto de los Espíritus",
+    "autor": "Carlos Ruiz Zafón",
+    "saga": "El Cementerio de los Libros Olvidados",
+    "orden_en_saga": 4,
+    "personaje": "Fermín Romero de Torres",
+    "categorias": [
+      "humor",
+      "sabiduria"
+    ],
+    "idioma": "es"
+  },
+  {
+    "texto": "No hace falta que lo diga si le da vergüenza, porque los varones somos así y la testosterona no alienta al verso. Pero que ella lo sienta. Porque estas cosas más que decirlas hay que demostrarlas.",
+    "libro": "El Laberinto de los Espíritus",
+    "autor": "Carlos Ruiz Zafón",
+    "saga": "El Cementerio de los Libros Olvidados",
+    "orden_en_saga": 4,
+    "personaje": "Fermín Romero de Torres",
+    "categorias": [
+      "amor_romantico",
+      "humor",
+      "verguenza"
+    ],
+    "idioma": "es"
+  },
+  {
+    "texto": "...una basílica esculpida con todas las bibliotecas del mundo...",
+    "libro": "El Laberinto de los Espíritus",
+    "autor": "Carlos Ruiz Zafón",
+    "saga": "El Cementerio de los Libros Olvidados",
+    "orden_en_saga": 4,
+    "personaje": "Alicia",
+    "categorias": [
+      "asombro",
+      "poesia_belleza"
+    ],
+    "idioma": "es"
+  },
+  {
+    "texto": "No se puede fiar uno de la prensa, a la que puede te la meten.",
+    "libro": "El Laberinto de los Espíritus",
+    "autor": "Carlos Ruiz Zafón",
+    "saga": "El Cementerio de los Libros Olvidados",
+    "orden_en_saga": 4,
+    "categorias": [
+      "humor",
+      "ironia"
+    ],
+    "idioma": "es"
+  },
+  {
+    "texto": "No se hizo la miel para la boca del burro.",
+    "libro": "El Laberinto de los Espíritus",
+    "autor": "Carlos Ruiz Zafón",
+    "saga": "El Cementerio de los Libros Olvidados",
+    "orden_en_saga": 4,
+    "categorias": [
+      "ironia",
+      "autoestima"
+    ],
+    "idioma": "es"
+  },
+  {
+    "texto": "El hombre sabio es aquel que no despierta volcanes, revoluciones o féminas preñadas.",
+    "libro": "El Laberinto de los Espíritus",
+    "autor": "Carlos Ruiz Zafón",
+    "saga": "El Cementerio de los Libros Olvidados",
+    "orden_en_saga": 4,
+    "personaje": "Fermín Romero de Torres",
+    "categorias": [
+      "humor",
+      "calma",
+      "sabiduria"
+    ],
+    "idioma": "es"
+  },
+  {
+    "texto": "Me pareció de esas contadísimas personas que hacen de este perro mundo un sitio que vale la pena visitar.",
+    "libro": "El Laberinto de los Espíritus",
+    "autor": "Carlos Ruiz Zafón",
+    "saga": "El Cementerio de los Libros Olvidados",
+    "orden_en_saga": 4,
+    "personaje": "Fermín Romero de Torres",
+    "categorias": [
+      "ternura",
+      "gratitud",
+      "amistad"
+    ],
+    "idioma": "es"
+  },
+  {
+    "texto": "Se bebe para recordar y se escribe para olvidar.",
+    "libro": "El Laberinto de los Espíritus",
+    "autor": "Carlos Ruiz Zafón",
+    "saga": "El Cementerio de los Libros Olvidados",
+    "orden_en_saga": 4,
+    "categorias": [
+      "memoria",
+      "nostalgia",
+      "tristeza"
+    ],
+    "idioma": "es"
+  },
+  {
+    "texto": "Todo hijo de puta precisa una biografía. El género más mentiroso de todo el catálogo.",
+    "libro": "El Laberinto de los Espíritus",
+    "autor": "Carlos Ruiz Zafón",
+    "saga": "El Cementerio de los Libros Olvidados",
+    "orden_en_saga": 4,
+    "personaje": "Vargas",
+    "categorias": [
+      "ironia",
+      "enojo"
+    ],
+    "idioma": "es"
+  },
+  {
+    "texto": "La elocuencia de una exposición es directamente proporcional a la inteligencia de quien la formula, del mismo modo que su credibilidad lo es a la estupidez de quien la recibe.",
+    "libro": "El Laberinto de los Espíritus",
+    "autor": "Carlos Ruiz Zafón",
+    "saga": "El Cementerio de los Libros Olvidados",
+    "orden_en_saga": 4,
+    "categorias": [
+      "ironia",
+      "sabiduria"
+    ],
+    "idioma": "es"
+  },
+  {
+    "texto": "No se ofenda al artillero, pero si gastara menos pistolas y más diccionario, a lo mejor no tendría que preguntar.",
+    "libro": "El Laberinto de los Espíritus",
+    "autor": "Carlos Ruiz Zafón",
+    "saga": "El Cementerio de los Libros Olvidados",
+    "orden_en_saga": 4,
+    "categorias": [
+      "ironia",
+      "humor"
+    ],
+    "idioma": "es"
+  },
+  {
+    "texto": "Mantenga el riego sanguíneo por encima del cuello y no se deje engatusar.",
+    "libro": "El Laberinto de los Espíritus",
+    "autor": "Carlos Ruiz Zafón",
+    "saga": "El Cementerio de los Libros Olvidados",
+    "orden_en_saga": 4,
+    "personaje": "Fermín Romero de Torres",
+    "categorias": [
+      "humor",
+      "calma"
+    ],
+    "idioma": "es"
+  },
+  {
+    "texto": "Hay que leer, Fernandito, que no todo en la adolescencia es meneársela como un macaco.",
+    "libro": "El Laberinto de los Espíritus",
+    "autor": "Carlos Ruiz Zafón",
+    "saga": "El Cementerio de los Libros Olvidados",
+    "orden_en_saga": 4,
+    "personaje": "Fermín Romero de Torres",
+    "categorias": [
+      "humor"
+    ],
+    "idioma": "es"
+  },
+  {
+    "texto": "El aprender a diferenciar entre por qué hace uno las cosas y por qué dice hacerlas es el primer paso para comenzar a conocerse a uno mismo. Y de ahí a dejar de ser un cretino hay un trecho.",
+    "libro": "El Laberinto de los Espíritus",
+    "autor": "Carlos Ruiz Zafón",
+    "saga": "El Cementerio de los Libros Olvidados",
+    "orden_en_saga": 4,
+    "personaje": "Fermín Romero de Torres",
+    "categorias": [
+      "identidad",
+      "dudas",
+      "ironia"
+    ],
+    "idioma": "es"
+  },
+  {
+    "texto": "La enfermedad más difícil de curar es la costumbre.",
+    "libro": "El Laberinto de los Espíritus",
+    "autor": "Carlos Ruiz Zafón",
+    "saga": "El Cementerio de los Libros Olvidados",
+    "orden_en_saga": 4,
+    "categorias": [
+      "cambio_comienzos",
+      "cansancio"
+    ],
+    "idioma": "es"
+  },
+  {
+    "texto": "El día que esa chispa del querer saber se nos acabe y los jóvenes se contenten con la basofia del momento, volveremos a la era de la babosa.",
+    "libro": "El Laberinto de los Espíritus",
+    "autor": "Carlos Ruiz Zafón",
+    "saga": "El Cementerio de los Libros Olvidados",
+    "orden_en_saga": 4,
+    "personaje": "Fermín Romero de Torres",
+    "categorias": [
+      "ironia",
+      "asombro"
+    ],
+    "idioma": "es"
+  },
+  {
+    "texto": "El corazón es una víscera que bombea sangre. No sonetos. Con suerte algo de ese riego llega a la cabeza, pero mayormente va a parar a la tripa y a las vergüenzas. Que como se descuide usted, le harán las veces de córtex cerebral hasta que cumpla las 25 primaveras. Mantenga la masa testicular alejada del timón y arribará a buen puerto. Haga el tonto y se le pasará la vida sin haber hecho nada de provecho.",
+    "libro": "El Laberinto de los Espíritus",
+    "autor": "Carlos Ruiz Zafón",
+    "saga": "El Cementerio de los Libros Olvidados",
+    "orden_en_saga": 4,
+    "personaje": "Fermín Romero de Torres",
+    "categorias": [
+      "humor",
+      "desamor",
+      "sabiduria"
+    ],
+    "idioma": "es"
+  },
+  {
+    "texto": "Cuando entra en juego la posesión de los bienes terrenales, es difícil que los hombres razonen con justicia.",
+    "libro": "El Nombre de la Rosa",
+    "autor": "Umberto Eco",
+    "categorias": [
+      "sabiduria",
+      "enojo"
+    ],
+    "idioma": "es"
+  },
+  {
+    "texto": "Me faltó coraje para hurgar en las debilidades de los malvados, porque comprendí que son las mismas debilidades que las de los santos.",
+    "libro": "El Nombre de la Rosa",
+    "autor": "Umberto Eco",
+    "categorias": [
+      "culpa",
+      "sabiduria",
+      "coraje"
+    ],
+    "idioma": "es"
+  },
+  {
+    "texto": "Así como es necesaria la presión para hacer estallar la pólvora, así el infortunio es necesario también para descubrir ciertas minas misteriosas ocultas en la inteligencia humana.",
+    "libro": "El Conde de Montecristo",
+    "autor": "Alexandre Dumas",
+    "categorias": [
+      "resiliencia",
+      "sabiduria"
+    ],
+    "idioma": "es"
+  },
+  {
+    "texto": "La civilización nos ha creado necesidades, vicios y falsos apetitos cuya influencia llega tal vez a ahogar en nosotros los buenos instintos, arrastrándonos al mal.",
+    "libro": "El Conde de Montecristo",
+    "autor": "Alexandre Dumas",
+    "categorias": [
+      "sabiduria",
+      "culpa"
+    ],
+    "idioma": "es"
+  },
+  {
+    "texto": "La filosofía no se aprende. La filosofía es el matrimonio entre la ciencia y el genio que las aplica. La filosofía es la nube resplandeciente en que puso Dios el pie para subir a la gloria.",
+    "libro": "El Conde de Montecristo",
+    "autor": "Alexandre Dumas",
+    "categorias": [
+      "asombro",
+      "poesia_belleza",
+      "sabiduria"
+    ],
+    "idioma": "es"
+  },
+  {
+    "texto": "Soy hijo de aquel que se mató porque tuvo una vez en su vida que faltar a su palabra.",
+    "libro": "El Conde de Montecristo",
+    "autor": "Alexandre Dumas",
+    "personaje": "Maximiliano Morrel",
+    "categorias": [
+      "familia",
+      "duelo_perdida"
+    ],
+    "idioma": "es"
+  },
+  {
+    "texto": "Un día está compuesto de 24 horas, cada hora se compone de 60 minutos, cada minuto de 60 segundos y en 86.400 segundos se puede hacer muchas cosas.",
+    "libro": "El Conde de Montecristo",
+    "autor": "Alexandre Dumas",
+    "personaje": "El Conde de Montecristo",
+    "categorias": [
+      "tiempo",
+      "esperanza",
+      "proposito"
+    ],
+    "idioma": "es"
+  },
+  {
+    "texto": "¡Oh, los hombres, raza de corderillos, que bien se les conoce en eso y qué dignos son en todo tiempo de ustedes mismos!",
+    "libro": "El Conde de Montecristo",
+    "autor": "Alexandre Dumas",
+    "personaje": "El Conde de Montecristo",
+    "categorias": [
+      "ironia",
+      "enojo"
+    ],
+    "idioma": "es"
+  },
+  {
+    "texto": "No es el árbol el que abandona la flor, sino la flor la que abandona al árbol.",
+    "libro": "El Conde de Montecristo",
+    "autor": "Alexandre Dumas",
+    "categorias": [
+      "desamor",
+      "duelo_perdida",
+      "poesia_belleza"
+    ],
+    "idioma": "es"
+  },
+  {
+    "texto": "Querido amigo, come de mi cocina y sigue mis consejos y no te irá mal física ni moralmente.",
+    "libro": "El Conde de Montecristo",
+    "autor": "Alexandre Dumas",
+    "categorias": [
+      "amistad",
+      "humor"
+    ],
+    "idioma": "es"
+  },
+  {
+    "texto": "Fui un insensato en no arrancarme el corazón el día que juré vengarme.",
+    "libro": "El Conde de Montecristo",
+    "autor": "Alexandre Dumas",
+    "personaje": "El Conde de Montecristo",
+    "categorias": [
+      "enojo",
+      "culpa",
+      "desamor"
+    ],
+    "idioma": "es"
+  },
+  {
+    "texto": "Dios mío, consérvame la memoria.",
+    "libro": "El Conde de Montecristo",
+    "autor": "Alexandre Dumas",
+    "personaje": "Edmundo Dantès",
+    "categorias": [
+      "memoria",
+      "miedo"
+    ],
+    "idioma": "es"
+  },
+  {
+    "texto": "No hay ventura ni desgracia en el mundo, sino la comparación de un estado con otro. He ahí todo. Solo el que ha experimentado el colmo del infortunio puede sentir la felicidad suprema. Es preciso haber querido morir, amigo mío, para saber cuán buena y hermosa es la vida.",
+    "libro": "El Conde de Montecristo",
+    "autor": "Alexandre Dumas",
+    "personaje": "Edmundo Dantès",
+    "categorias": [
+      "consuelo",
+      "resiliencia",
+      "alegria"
+    ],
+    "idioma": "es"
+  },
+  {
+    "texto": "Vivan, pues, y sean dichosos, hijos queridos de mi corazón, y no olviden nunca que hasta el día en que Dios se digne descifrar el porvenir del hombre, toda la sabiduría humana estará resumida en dos palabras: confiar y esperar.",
+    "libro": "El Conde de Montecristo",
+    "autor": "Alexandre Dumas",
+    "personaje": "El Conde de Montecristo",
+    "categorias": [
+      "esperanza",
+      "calma",
+      "ternura"
+    ],
+    "idioma": "es"
+  }
+]

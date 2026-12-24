@@ -475,7 +475,7 @@ Pantalla densa y funcional sobre la noche; las citas son tarjetas de papel.
 ### 5.8 Ajustes
 Lista agrupada sobre `noche-800`, sin papel (es "chrome").
 
-> **[Actualizado en §0]** La lista es de vidrio de noche con títulos de grupo en Cinzel. En Apariencia se suma **Escena del escritorio**: Velaris / Noche serena / Vitral.
+> **[Actualizado en §0]** La lista es de vidrio de noche con títulos de grupo en Cinzel. En Apariencia se suma **Escena del escritorio**: Velaris / Noche serena / Vitral. En el grupo **En el celular**, "Agregar a la pantalla de inicio": en Android abre el diálogo del navegador; en iPhone, que no lo permite, muestra los pasos. Con la app ya instalada dice "Ya está entre tus apps".
 
 ```
 ┌──────────────────────────────┐

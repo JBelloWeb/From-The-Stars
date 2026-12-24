@@ -102,7 +102,7 @@ export function LibroEditarPage() {
         <p role="status" className="mt-6 text-center text-body text-bruma-300">
           Buscando el libro en la estantería…
         </p>
-      ) : libro.isError ? (
+      ) : libro.isLoadingError ? (
         <Paper seed="libro-editar-error" className="mt-4 text-center">
           <p className="font-quote text-q-body">{mensajeDeError(libro.error)}</p>
         </Paper>

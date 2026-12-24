@@ -50,7 +50,7 @@ export function SagaPage() {
         <p role="status" className="mt-6 text-center text-body text-bruma-300">
           Buscando la saga…
         </p>
-      ) : saga.isError || estante.isError ? (
+      ) : saga.isLoadingError || estante.isLoadingError ? (
         <Paper seed="saga-error" className="mx-auto mt-4 max-w-sm text-center">
           <p className="font-quote text-q-body text-tinta-900">
             {mensajeDeError(saga.error ?? estante.error)}

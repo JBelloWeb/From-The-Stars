@@ -50,7 +50,7 @@ export function LibroPage() {
         <p role="status" className="mt-6 text-center text-body text-bruma-300">
           Buscando el libro en la estantería…
         </p>
-      ) : libro.isError ? (
+      ) : libro.isLoadingError ? (
         <Paper seed="libro-error" className="mx-auto mt-4 max-w-sm text-center">
           <p className="font-quote text-q-body text-tinta-900">{mensajeDeError(libro.error)}</p>
           <Link

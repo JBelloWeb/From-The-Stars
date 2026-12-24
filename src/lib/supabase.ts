@@ -9,6 +9,9 @@ if (!url || !anonKey) {
   console.warn('Faltan VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY (ver .env.example).');
 }
 
+/** Clave de localStorage donde supabase-js guarda la sesión. */
+export const CLAVE_SESION = 'fts-auth';
+
 export const supabase = createClient<Database>(
   url || 'http://127.0.0.1:44321',
   anonKey || 'missing-anon-key',
@@ -17,7 +20,7 @@ export const supabase = createClient<Database>(
       persistSession: true,
       autoRefreshToken: true,
       detectSessionInUrl: false,
-      storageKey: 'fts-auth',
+      storageKey: CLAVE_SESION,
     },
   },
 );

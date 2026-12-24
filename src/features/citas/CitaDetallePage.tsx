@@ -32,7 +32,7 @@ export function CitaDetallePage() {
         <p role="status" className="mt-6 text-center text-body text-bruma-300">
           Buscando la cita en el cajón…
         </p>
-      ) : cita.isError ? (
+      ) : cita.isLoadingError ? (
         <Paper seed="detalle-error" className="mx-auto mt-4 max-w-sm text-center">
           <p className="font-quote text-q-body text-tinta-900">{mensajeDeError(cita.error)}</p>
           <Link

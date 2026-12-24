@@ -5,6 +5,7 @@ import { Chip } from '@/components/Chip';
 import { PageHeader } from '@/components/PageHeader';
 import { ESTILOS_ESCENA, useEscena } from '@/lib/escena';
 import { supabase } from '@/lib/supabase';
+import { InstalarRow } from './InstalarRow';
 
 function Group({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -63,12 +64,17 @@ export function AjustesPage() {
       <Group title="Respuestas">
         <Row label="Usar colección base" />
       </Group>
+      <Group title="En el celular">
+        <InstalarRow />
+      </Group>
       <Group title="Cuenta">
         <li>
           <button
             type="button"
             onClick={async () => {
-              await supabase.auth.signOut();
+              const { error } = await supabase.auth.signOut();
+              // Sin conexión no se puede avisar al servidor: se cierra al menos en este dispositivo.
+              if (error) await supabase.auth.signOut({ scope: 'local' });
               navigate('/entrar', { replace: true });
             }}
             className="flex min-h-12 w-full items-center gap-2 px-4 text-left text-body text-error-noche"
