@@ -1,6 +1,7 @@
 /// <reference lib="dom" />
 // (DOM: la portada de prueba se genera dentro del navegador con page.evaluate.)
 import { expect, test, type Page } from '@playwright/test';
+import { SERVICE, URL_SB, admin, borrarUsuario, crearUsuario } from './usuarioDePrueba';
 
 /**
  * Bitácora contra el backend local real (RLS, triggers de estado, Storage). Crea un usuario
@@ -11,12 +12,6 @@ import { expect, test, type Page } from '@playwright/test';
  * Sin E2E_SERVICE_ROLE_KEY se saltea.
  */
 
-const URL_SB = process.env.VITE_SUPABASE_URL ?? '';
-const ANON = process.env.VITE_SUPABASE_ANON_KEY ?? '';
-const SERVICE = process.env.E2E_SERVICE_ROLE_KEY;
-const EMAIL = `e2e-bitacora-${Date.now()}@local.test`;
-const CLAVE = `e2e-${Math.random().toString(36).slice(2)}-Aa1!`;
-
 let userId = '';
 let sesion: Record<string, unknown> | null = null;
 
@@ -24,24 +19,11 @@ test.describe.configure({ mode: 'serial' });
 test.skip(!SERVICE, 'Definí E2E_SERVICE_ROLE_KEY y levantá el Supabase local.');
 
 test.beforeAll(async ({ request }) => {
-  const admin = { apikey: SERVICE!, Authorization: `Bearer ${SERVICE}` };
-  const creado = await request.post(`${URL_SB}/auth/v1/admin/users`, {
-    headers: admin,
-    data: { email: EMAIL, password: CLAVE, email_confirm: true },
-  });
-  expect(creado.ok()).toBe(true);
-  userId = ((await creado.json()) as { id: string }).id;
-  const token = await request.post(`${URL_SB}/auth/v1/token?grant_type=password`, {
-    headers: { apikey: ANON },
-    data: { email: EMAIL, password: CLAVE },
-  });
-  expect(token.ok()).toBe(true);
-  sesion = (await token.json()) as Record<string, unknown>;
+  ({ id: userId, sesion } = await crearUsuario(request, 'bitacora'));
 });
 
 test.afterAll(async ({ request }) => {
   if (!userId) return;
-  const admin = { apikey: SERVICE!, Authorization: `Bearer ${SERVICE}` };
   // Portadas del usuario de prueba, después el usuario (sus filas se borran en cascada).
   const lista = await request.post(`${URL_SB}/storage/v1/object/list/portadas`, {
     headers: admin,
@@ -53,12 +35,7 @@ test.afterAll(async ({ request }) => {
       headers: admin,
       data: { prefixes: archivos },
     });
-  // Las citas restringen el borrado del libro: se borran primero.
-  await request.delete(`${URL_SB}/rest/v1/citas?user_id=eq.${userId}`, { headers: admin });
-  const borrado = await request.delete(`${URL_SB}/auth/v1/admin/users/${userId}`, {
-    headers: admin,
-  });
-  expect(borrado.ok(), 'el usuario de prueba se tiene que poder borrar').toBe(true);
+  await borrarUsuario(request, userId);
 });
 
 async function entrar(page: Page) {
@@ -115,7 +92,7 @@ test('saga con orden y progreso X/Y', async ({ page }) => {
   await entrar(page);
   await page.goto('/libros/nuevo');
   await page.getByLabel('Título', { exact: true }).fill('Primero de la saga');
-  await page.getByRole('combobox', { name: 'Saga (opcional)' }).fill('Saga e2e');
+  await page.getByRole('combobox', { name: 'Saga' }).fill('Saga e2e');
   await page.getByRole('option', { name: 'Nueva saga «Saga e2e»' }).click();
   await page.getByLabel('Orden en la saga').fill('1');
   await page.getByRole('button', { name: 'Terminado', exact: true }).click();
@@ -134,7 +111,7 @@ test('saga con orden y progreso X/Y', async ({ page }) => {
 
   await page.getByRole('link', { name: /Saga e2e, #2/ }).click();
   await page.getByRole('button', { name: 'Editar saga' }).click();
-  await page.getByLabel('Cantidad de libros (opcional)').fill('3');
+  await page.getByLabel('Cantidad de libros').fill('3');
   await page.getByRole('button', { name: 'Guardar', exact: true }).click();
   await expect(page.getByText('1 de 3 leídos · En curso')).toBeVisible();
   const libros = page.getByRole('list', { name: 'Libros de Saga e2e en orden' }).getByRole('link');
