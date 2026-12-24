@@ -5,6 +5,7 @@ import {
   PAGINA_MAX,
   TEXTO_MAX,
   TEXTO_MIN,
+  type Categoria,
   type CitaFila,
   type CitaInput,
   type Libro,
@@ -63,6 +64,39 @@ export function aInput(s: CitaFormState): CitaInput {
     categorias: s.categorias,
     favorita: s.favorita,
     excluirDeCartas: s.excluirDeCartas,
+  };
+}
+
+/** Cómo se ve la cita del formulario mientras no llega al servidor. */
+export function vistaDeCita(
+  s: CitaFormState,
+  id: string,
+  categorias: Categoria[],
+  previa?: CitaFila,
+): CitaFila {
+  return {
+    id,
+    texto: s.texto.trim(),
+    pagina: s.pagina.trim() || null,
+    idioma: s.idioma.trim() || 'es',
+    origen: 'usuario',
+    favorita: s.favorita,
+    excluir_de_cartas: s.excluirDeCartas,
+    pendiente_etiquetado: s.categorias.length === 0,
+    nota_personal: s.nota.trim() || null,
+    created_at: previa?.created_at ?? new Date().toISOString(),
+    libro_id: s.libro?.id ?? null,
+    libro_titulo: s.libro?.titulo ?? null,
+    libro_autor: s.libro?.autor ?? null,
+    saga_id: s.libro?.saga_id ?? null,
+    saga_nombre: s.libro?.saga_nombre ?? null,
+    personaje_id: s.personaje?.id ?? null,
+    personaje_nombre: s.personaje?.nombre ?? null,
+    categorias: s.categorias.flatMap((k) => {
+      const c = categorias.find((x) => x.id === k) ?? previa?.categorias.find((x) => x.id === k);
+      return c ? [{ ...c, origen: 'usuario' as const }] : [];
+    }),
+    total: 1,
   };
 }
 

@@ -7,10 +7,14 @@ import { Paper } from '@/components/Paper';
 import { toast } from '@/stores/toast';
 import { mensajeDeError } from './api';
 import { CitaForm } from './components/CitaForm';
-import { FORM_VACIO, estadoDesdeCita } from './formulario';
+import { FORM_VACIO, estadoDesdeCita, type CitaFormState } from './formulario';
 import { ConfirmarQuemar } from './components/ConfirmarQuemar';
 import { useBorrarCita, useCita, useGuardarCita } from './hooks';
-import type { CitaInput } from './tipos';
+
+const avisarGuardada = (estado: 'guardada' | 'pendiente') =>
+  estado === 'guardada'
+    ? toast('Cita guardada', 'success')
+    : toast('Guardada en este dispositivo: se sube sola al volver la conexión', 'success', 4000);
 
 export function CitaNuevaPage() {
   const navigate = useNavigate();
@@ -22,13 +26,13 @@ export function CitaNuevaPage() {
   const formId = 'cita-nueva';
   const volver = libroId ? `/libros/${libroId}` : '/citas';
 
-  const onSubmit = (input: CitaInput) => {
+  const onSubmit = (estado: CitaFormState) => {
     if (guardar.isPending) return;
     guardar.mutate(
-      { input },
+      { estado },
       {
-        onSuccess: () => {
-          toast('Cita guardada', 'success');
+        onSuccess: (fin) => {
+          avisarGuardada(fin.estado);
           void navigate(volver);
         },
       },
@@ -86,13 +90,13 @@ export function CitaEditarPage() {
   const [confirmar, setConfirmar] = useState(false);
   const formId = 'cita-editar';
 
-  const onSubmit = (input: CitaInput) => {
-    if (guardar.isPending || !cita.data) return;
+  const onSubmit = (estado: CitaFormState) => {
+    if (guardar.isPending || cita.isPending || cita.isLoadingError) return;
     guardar.mutate(
-      { input, id, categoriasPrevias: cita.data.categorias.map((k) => k.id) },
+      { estado, previa: cita.data },
       {
-        onSuccess: () => {
-          toast('Cita guardada', 'success');
+        onSuccess: (fin) => {
+          avisarGuardada(fin.estado);
           void navigate(`/citas/${id}`, { replace: true });
         },
       },

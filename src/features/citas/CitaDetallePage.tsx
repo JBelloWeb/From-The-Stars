@@ -11,6 +11,7 @@ import { cn } from '@/lib/cn';
 import { toast } from '@/stores/toast';
 import { mensajeDeError } from './api';
 import { ConfirmarQuemar } from './components/ConfirmarQuemar';
+import { EstadoSync } from './components/EstadoSync';
 import { useBorrarCita, useCita, useMarcas } from './hooks';
 
 /** Detalle de una cita: papel con firma, datos, categorías y acciones. */
@@ -46,14 +47,7 @@ export function CitaDetallePage() {
         (() => {
           const c = cita.data;
           const propia = c.origen === 'usuario';
-          const favorita =
-            marcas.isPending && marcas.variables?.favorita !== undefined
-              ? marcas.variables.favorita
-              : c.favorita;
-          const excluida =
-            marcas.isPending && marcas.variables?.excluir_de_cartas !== undefined
-              ? marcas.variables.excluir_de_cartas
-              : c.excluir_de_cartas;
+          const { favorita, excluir_de_cartas: excluida } = c;
           return (
             <>
               <QuoteCard
@@ -64,6 +58,7 @@ export function CitaDetallePage() {
                 libro={c.libro_titulo}
                 sellada={favorita}
                 lang={c.idioma !== 'es' ? c.idioma : undefined}
+                footer={<EstadoSync pendiente={c.pendiente} />}
                 className="mt-2"
               />
 

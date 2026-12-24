@@ -65,7 +65,7 @@ describe('guardarCita: regla de categorías silenciosas', () => {
     const insert = fake.llamadas.find((l) => l.tabla === 'citas' && metodo(l) === 'insert')!;
     expect(args(insert, 'insert')![0]).toMatchObject({ pendiente_etiquetado: false });
     const cc = fake.llamadas.find((l) => l.tabla === 'cita_categorias')!;
-    expect(args(cc, 'insert')![0]).toEqual([
+    expect(args(cc, 'upsert')![0]).toEqual([
       { cita_id: 'cita-1', categoria_id: 'cat-a', origen: 'usuario' },
       { cita_id: 'cita-1', categoria_id: 'cat-b', origen: 'usuario' },
     ]);
@@ -93,7 +93,7 @@ describe('guardarCita: regla de categorías silenciosas', () => {
     });
   });
 
-  it('edición con categorías → solo agrega/quita la diferencia y no invoca', async () => {
+  it('edición con categorías → quita las que sobran, asegura las elegidas y no invoca', async () => {
     const fake = fakeSupabase(resolverOk);
     const r = await guardarCita(input({ categorias: ['cat-a', 'cat-c'] }), {
       id: 'cita-9',
@@ -101,9 +101,10 @@ describe('guardarCita: regla de categorías silenciosas', () => {
       client: asCliente(fake.client),
     });
     const cc = fake.llamadas.filter((l) => l.tabla === 'cita_categorias');
-    expect(cc.map(metodo)).toEqual(['delete', 'insert']);
+    expect(cc.map(metodo)).toEqual(['delete', 'upsert']);
     expect(args(cc[0]!, 'in')).toEqual(['categoria_id', ['cat-b']]);
-    expect(args(cc[1]!, 'insert')![0]).toEqual([
+    expect(args(cc[1]!, 'upsert')![0]).toEqual([
+      { cita_id: 'cita-9', categoria_id: 'cat-a', origen: 'usuario' },
       { cita_id: 'cita-9', categoria_id: 'cat-c', origen: 'usuario' },
     ]);
     expect(r.asignacion).toBeNull();

@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { useNavigate } from 'react-router';
 import { Chip } from '@/components/Chip';
 import { PageHeader } from '@/components/PageHeader';
+import { useCola } from '@/features/citas/cola';
 import { ESTILOS_ESCENA, useEscena } from '@/lib/escena';
 import { supabase } from '@/lib/supabase';
 import { InstalarRow } from './InstalarRow';
@@ -52,6 +53,7 @@ function EscenaRow() {
 
 export function AjustesPage() {
   const navigate = useNavigate();
+  const sinSubir = useCola((s) => s.ops.filter((o) => !o.hecha).length);
   return (
     <main className="mx-auto max-w-content px-screen">
       <PageHeader title="Ajustes" />
@@ -82,6 +84,12 @@ export function AjustesPage() {
             <SignOut size={20} aria-hidden="true" />
             Cerrar sesión
           </button>
+          {sinSubir > 0 && (
+            <p className="px-4 pb-3 text-body-sm text-bruma-300">
+              {sinSubir === 1 ? 'Hay 1 cambio' : `Hay ${sinSubir} cambios`} sin subir. Si cerrás
+              sesión, queda guardado en este dispositivo y se sube cuando vuelvas a entrar.
+            </p>
+          )}
         </li>
       </Group>
       <p className="mt-6 text-center text-caption text-bruma-300">Versión {__APP_VERSION__}</p>

@@ -6,8 +6,8 @@ import { PaperInput, PaperTextarea } from '@/components/PaperInput';
 import { cn } from '@/lib/cn';
 import { firma } from '@/lib/firma';
 import { useCategorias } from '../hooks';
-import { aInput, validarCita, type CampoCita, type CitaFormState } from '../formulario';
-import { PAGINA_MAX, TEXTO_MAX, type CitaInput } from '../tipos';
+import { validarCita, type CampoCita, type CitaFormState } from '../formulario';
+import { PAGINA_MAX, TEXTO_MAX } from '../tipos';
 import { CategoriasPicker } from './CategoriasPicker';
 import { LibroCombobox } from './LibroCombobox';
 import { PersonajeCombobox } from './PersonajeCombobox';
@@ -15,7 +15,7 @@ import { PersonajeCombobox } from './PersonajeCombobox';
 export interface CitaFormProps {
   formId: string;
   initial: CitaFormState;
-  onSubmit: (input: CitaInput) => void;
+  onSubmit: (estado: CitaFormState) => void;
   /** Error al guardar (duplicada, sin conexión…). */
   submitError?: string | null;
 }
@@ -43,7 +43,7 @@ export function CitaForm({ formId, initial, onSubmit, submitError }: CitaFormPro
       document.querySelector<HTMLElement>(`#${formId}-${primero}`)?.focus();
       return;
     }
-    onSubmit(aInput(s));
+    onSubmit(s);
   };
 
   return (

@@ -4,6 +4,7 @@ import { Link, useNavigate } from 'react-router';
 import { Button } from '@/components/Button';
 import { Chip } from '@/components/Chip';
 import { QuoteCard } from '@/components/QuoteCard';
+import { EstadoSync } from '@/features/citas/components/EstadoSync';
 import { useFiltrosCitas } from '@/features/citas/filtros';
 import type { CitaFila } from '@/features/citas/tipos';
 import { mensajeDeError } from '../api';
@@ -114,6 +115,7 @@ export function CitasDe({
                     categorias={[]}
                     sellada={c.favorita}
                     lang={c.idioma !== 'es' ? c.idioma : undefined}
+                    footer={<EstadoSync pendiente={c.pendiente} />}
                   />
                 </Link>
               </li>

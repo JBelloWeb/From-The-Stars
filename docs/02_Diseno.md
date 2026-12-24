@@ -400,7 +400,7 @@ Pantalla densa y funcional sobre la noche; las citas son tarjetas de papel.
 - Pestaña/segmento opcional "Mías / Colección base" encima de los chips.
 - Tocar una tarjeta abre el detalle: cita en `q-feature`, metadatos, categorías, acciones Editar / Sellar / Eliminar.
 - Vacío: papel con pluma: "Todavía no guardaste citas. Las estrellas usarán su colección mientras tanto." + botón "Guardar mi primera cita".
-- Offline: totalmente usable (lectura y alta); las citas creadas offline muestran un punto `bruma-300` "pendiente de sincronizar".
+- Offline: totalmente usable (lectura y alta); las citas con cambios sin subir muestran un punto `bruma-300` y "Pendiente de sincronizar"; si el servidor las rechaza, "No se pudo subir" y el motivo en `error-papel`.
 
 ### 5.6 Alta / edición de cita
 ```

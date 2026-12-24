@@ -106,9 +106,14 @@ Se prueba con `node --test` sobre los módulos puros de `supabase/functions/_sha
 
 **Estrategia de sync (simple, un solo usuario):**
 
-- Dexie es la fuente local. Cada fila tiene un `id` UUID generado en el cliente, `updated_at` y `deleted_at` (borrado lógico).
-- Las escrituras van a Dexie más una cola `outbox`. Al volver la conexión (`online` o al abrir la app), se hace push de la outbox con `upsert` a Supabase y luego pull de las filas con `updated_at > last_sync`.
-- Conflictos: last-write-wins por `updated_at`. Con un solo usuario son prácticamente inexistentes.
+- **Lectura:** lo ya visto queda en la caché de consultas (TanStack Query persistida en Dexie). Libros, sagas, personajes y categorías se guardan al abrir la app, para poder elegirlos sin conexión.
+- **Escritura (citas; la bitácora se suma después):** todo cambio va primero a la cola `outbox` de Dexie (`src/features/citas/cola.ts`) y después sube, en orden y de a uno. Con conexión, la pantalla espera hasta 8 segundos; si no llega, el cambio queda pendiente.
+- Se sube al abrir la app, al volver la conexión (`online`), al volver a la pantalla y cada minuto mientras quede algo.
+- Los `id` se generan en el cliente: repetir una subida cortada no duplica nada.
+- Lo pendiente se muestra encima de los datos del servidor, con su marca. Si el servidor rechaza una cita (por ejemplo, duplicada), se avisa, se puede corregir y no traba a las demás.
+- Importar citas por texto requiere conexión.
+- Cerrar sesión borra lo guardado para leer, pero no los cambios sin subir: suben al volver a entrar.
+- Conflictos: gana el último cambio que llega al servidor. Con un solo usuario son prácticamente inexistentes.
 - *Alternativa descartada:* PowerSync o ElectricSQL (sync automático Postgres-SQLite). Son robustos, pero suman un servicio y una complejidad que un solo usuario no justifica.
 
 ## 5. Colección base de citas (seed)

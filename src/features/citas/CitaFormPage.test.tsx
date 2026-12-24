@@ -115,7 +115,7 @@ describe('CitaNuevaPage', () => {
 
     expect(await screen.findByText('Listado')).toBeInTheDocument();
     const cc = fake.llamadas.find((l) => l.tabla === 'cita_categorias')!;
-    expect(args(cc, 'insert')![0]).toEqual([
+    expect(args(cc, 'upsert')![0]).toEqual([
       { cita_id: 'cita-1', categoria_id: 'cat-consuelo', origen: 'usuario' },
     ]);
     expect(fake.invoke).not.toHaveBeenCalled();
@@ -123,7 +123,7 @@ describe('CitaNuevaPage', () => {
 
   it('duplicada: muestra el mensaje en clave del cajón', async () => {
     fake = fakeSupabase((l) =>
-      l.tabla === 'citas'
+      l.tabla === 'citas' && metodo(l) === 'insert'
         ? { data: null, error: { code: '23505', message: 'dup', details: '', hint: '' } }
         : resolver(l),
     );

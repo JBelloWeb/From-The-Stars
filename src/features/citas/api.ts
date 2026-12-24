@@ -54,6 +54,8 @@ export function mensajeDeError(e: unknown, contexto: 'cita' | 'general' = 'gener
     if (e.code === '23505') {
       return contexto === 'cita' ? MENSAJE_DUPLICADA : 'Eso ya está guardado.';
     }
+    if (e.code === '23503' && contexto === 'cita')
+      return 'El libro o el personaje ya no está en la bitácora. Elegí otro.';
     if (e.code === '42501')
       return 'Esta cita es de la biblioteca de las estrellas: no se puede cambiar.';
     if (e.code === '23514') return 'Algún dato no cumple las reglas del cajón. Revisalo.';
@@ -351,6 +353,8 @@ export async function listarSagas(client: Cliente = supabase): Promise<Saga[]> {
 }
 
 export interface NuevoLibro {
+  /** Generado en el cliente: repetir el alta no duplica el libro. */
+  id?: string;
   titulo: string;
   autor: string;
   /** Nombre de saga (opcional): se reutiliza si existe, si no se crea. */
@@ -383,10 +387,21 @@ export async function crearLibro(nuevo: NuevoLibro, client: Cliente = supabase):
   const sagaId = sagaNombre ? await obtenerOCrearSaga(sagaNombre, client) : null;
   const { data, error } = await client
     .from('libros')
-    .insert({ titulo, autor, saga_id: sagaId, estado: 'por_leer' })
+    .insert({ id: nuevo.id, titulo, autor, saga_id: sagaId, estado: 'por_leer' })
     .select(SELECT_LIBRO)
     .single()
     .overrideTypes<LibroConSaga, { merge: false }>();
+  if (error?.code === '23505' && nuevo.id) {
+    // Un intento anterior llegó al servidor aunque no volviera la respuesta.
+    const { data: previo, error: e } = await client
+      .from('libros')
+      .select(SELECT_LIBRO)
+      .eq('id', nuevo.id)
+      .maybeSingle()
+      .overrideTypes<LibroConSaga, { merge: false }>();
+    if (e) lanzar(e);
+    if (previo) return aLibro(previo);
+  }
   if (error) lanzar(error);
   return aLibro(data);
 }
@@ -409,6 +424,18 @@ export async function listarPersonajes(
   return data ?? [];
 }
 
+/** Todos los personajes, para elegirlos sin conexión. */
+export async function listarTodosLosPersonajes(client: Cliente = supabase): Promise<Personaje[]> {
+  const { data, error } = await client
+    .from('personajes')
+    .select('id, nombre, libro_id, saga_id')
+    .is('deleted_at', null)
+    .order('nombre')
+    .limit(5000);
+  if (error) lanzar(error);
+  return data ?? [];
+}
+
 /**
  * Crea un personaje. Si el libro pertenece a una saga, queda ligado a la saga (se reutiliza en
  * toda la saga); si no, al libro. Si ya existía con ese nombre, devuelve el existente.
@@ -417,12 +444,14 @@ export async function crearPersonaje(
   nombre: string,
   libro: Pick<Libro, 'id' | 'saga_id'>,
   client: Cliente = supabase,
+  id?: string,
 ): Promise<Personaje> {
   const limpio = nombre.trim();
   if (!limpio) throw new CajonError('El personaje necesita un nombre.');
-  const fila: { nombre: string; libro_id: string | null; saga_id: string | null } = libro.saga_id
-    ? { nombre: limpio, saga_id: libro.saga_id, libro_id: null }
-    : { nombre: limpio, libro_id: libro.id, saga_id: null };
+  const fila: { id?: string; nombre: string; libro_id: string | null; saga_id: string | null } =
+    libro.saga_id
+      ? { id, nombre: limpio, saga_id: libro.saga_id, libro_id: null }
+      : { id, nombre: limpio, libro_id: libro.id, saga_id: null };
   const { data, error } = await client
     .from('personajes')
     .insert(fila)
@@ -464,8 +493,15 @@ function filaDeInput(input: CitaInput) {
   };
 }
 
+async function existeCita(id: string, client: Cliente): Promise<boolean> {
+  const { data, error } = await client.from('citas').select('id').eq('id', id).maybeSingle();
+  if (error) lanzar(error);
+  return data !== null;
+}
+
 /**
- * Alta (sin `id`) o edición (con `id`) de una cita propia.
+ * Alta (sin `id`, o con `nueva` y un id generado en el cliente) o edición de una cita propia.
+ * Repetir la misma llamada deja el mismo resultado: la cola la reintenta si se cortó a mitad.
  *
  * Regla clave: si quedan 0 categorías, la cita se marca `pendiente_etiquetado` y se pide a la
  * IA que las asigne en segundo plano, sin bloquear ni mostrar sugerencias. Si el usuario eligió
@@ -477,20 +513,34 @@ export async function guardarCita(
   input: CitaInput,
   {
     id,
+    nueva = !id,
     categoriasPrevias = [],
     client = supabase,
-  }: { id?: string; categoriasPrevias?: string[]; client?: Cliente } = {},
+  }: { id?: string; nueva?: boolean; categoriasPrevias?: string[]; client?: Cliente } = {},
 ): Promise<ResultadoGuardado> {
   const fila = filaDeInput(input);
-  let citaId: string;
+  let citaId = id;
+  let recienCreada = false;
 
-  if (id) {
-    const { error } = await client.from('citas').update(fila).eq('id', id);
+  if (nueva) {
+    const { data, error } = await client
+      .from('citas')
+      .insert({ id, ...fila })
+      .select('id')
+      .single();
+    if (!error) {
+      citaId = data.id;
+      recienCreada = true;
+    } else if (!id || error.code !== '23505' || !(await existeCita(id, client))) {
+      lanzar(error, 'cita');
+    }
+  }
+  if (!citaId) throw new CajonError('Algo se trabó en el cajón. Probá de nuevo.');
+
+  if (!recienCreada) {
+    const { error } = await client.from('citas').update(fila).eq('id', citaId);
     if (error) lanzar(error, 'cita');
-    citaId = id;
-
     const quitar = categoriasPrevias.filter((c) => !input.categorias.includes(c));
-    const agregar = input.categorias.filter((c) => !categoriasPrevias.includes(c));
     if (quitar.length) {
       const { error: e } = await client
         .from('cita_categorias')
@@ -499,28 +549,17 @@ export async function guardarCita(
         .in('categoria_id', quitar);
       if (e) lanzar(e);
     }
-    if (agregar.length) {
-      const { error: e } = await client
-        .from('cita_categorias')
-        .insert(agregar.map((c) => ({ cita_id: citaId, categoria_id: c, origen: 'usuario' })));
-      if (e) lanzar(e);
-    }
-  } else {
-    const { data, error } = await client.from('citas').insert(fila).select('id').single();
-    if (error) lanzar(error, 'cita');
-    citaId = data.id;
+  }
 
-    if (input.categorias.length) {
-      const { error: e } = await client
-        .from('cita_categorias')
-        .insert(
-          input.categorias.map((c) => ({ cita_id: citaId, categoria_id: c, origen: 'usuario' })),
-        );
-      if (e) {
-        // Sin categorías a medias: se deshace el alta.
-        await client.from('citas').delete().eq('id', citaId);
-        lanzar(e);
-      }
+  if (input.categorias.length) {
+    const { error } = await client.from('cita_categorias').upsert(
+      input.categorias.map((c) => ({ cita_id: citaId, categoria_id: c, origen: 'usuario' })),
+      { onConflict: 'cita_id,categoria_id', ignoreDuplicates: true, defaultToNull: false },
+    );
+    if (error) {
+      // Sin categorías a medias: si el servidor las rechazó, se deshace el alta.
+      if (recienCreada && error.code) await client.from('citas').delete().eq('id', citaId);
+      lanzar(error);
     }
   }
 
@@ -546,7 +585,7 @@ export async function borrarCita(id: string, client: Cliente = supabase): Promis
     .eq('id', id)
     .eq('origen', 'usuario');
   if (error) lanzar(error);
-  if (count === 0) throw new CajonError('Esta cita no se puede quemar.');
+  if (count === 0) throw new CajonError('Esta cita no se puede quemar.', 'no_encontrada');
 }
 
 // ───────────────────────────── importación ─────────────────────────────

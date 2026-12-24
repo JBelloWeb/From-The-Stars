@@ -12,6 +12,7 @@ import { QuoteCard } from '@/components/QuoteCard';
 import { Sheet } from '@/components/Sheet';
 import { cn } from '@/lib/cn';
 import { mensajeDeError } from './api';
+import { EstadoSync } from './components/EstadoSync';
 import { hayFiltros, useFiltrosCitas } from './filtros';
 import { useCategorias, useCitas, useDebounced, useLibros, useReintentoPendientes } from './hooks';
 import { normalizarTexto } from './importar';
@@ -40,8 +41,7 @@ export function CitasPage() {
   const [libroSheet, setLibroSheet] = useState(false);
   const { data: categorias = [] } = useCategorias();
   const citas = useCitas(filtros);
-  const filas = citas.data?.pages.flatMap((p) => p.filas) ?? [];
-  const total = citas.data?.pages[0]?.total ?? 0;
+  const { filas, total } = citas;
   const propias = filtros.origen === 'usuario';
 
   const toggleCategoria = (id: string, on: boolean) =>
@@ -109,7 +109,7 @@ export function CitasPage() {
 
       <div className="mb-3 flex min-h-11 items-center justify-between">
         <p className="text-caption text-bruma-300" aria-live="polite">
-          {citas.isSuccess && `${total} ${total === 1 ? 'cita' : 'citas'}`}
+          {(citas.isSuccess || filas.length > 0) && `${total} ${total === 1 ? 'cita' : 'citas'}`}
         </p>
         {hayFiltros(filtros) && (
           <Button
@@ -125,9 +125,9 @@ export function CitasPage() {
         )}
       </div>
 
-      {citas.isPending ? (
+      {citas.isPending && filas.length === 0 ? (
         <Esqueleto />
-      ) : citas.isLoadingError ? (
+      ) : citas.isLoadingError && filas.length === 0 ? (
         <Paper seed="citas-error" className="mx-auto max-w-sm text-center">
           <p className="font-quote text-q-body text-tinta-900">
             El cajón no quiso abrirse. {mensajeDeError(citas.error)}
@@ -161,6 +161,7 @@ export function CitasPage() {
                     categorias={c.categorias.map((k) => k.nombre)}
                     sellada={c.favorita}
                     lang={c.idioma !== 'es' ? c.idioma : undefined}
+                    footer={<EstadoSync pendiente={c.pendiente} />}
                   />
                 </Link>
               </li>

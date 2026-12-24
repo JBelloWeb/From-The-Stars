@@ -1,5 +1,8 @@
 import { useMutation, useQuery, useQueryClient, type QueryClient } from '@tanstack/react-query';
+import { useCola } from '@/features/citas/cola';
 import { claves as clavesCitas } from '@/features/citas/hooks';
+import { aplicarALista } from '@/features/citas/pendientes';
+import { FILTROS_VACIOS, type CitaFila, type FiltrosCitas } from '@/features/citas/tipos';
 import {
   VIGENCIA_PORTADA_S,
   actualizarLectura,
@@ -79,20 +82,35 @@ export function useSaga(id: string) {
   });
 }
 
+/** Suma los cambios de citas que todavía no subieron. */
+function useConPendientes<Q extends { data: CitaFila[] | undefined }>(
+  query: Q,
+  filtros: Partial<FiltrosCitas>,
+) {
+  const ops = useCola((s) => s.ops);
+  const { data } = query;
+  return {
+    ...query,
+    data: data && aplicarALista(data, 0, ops, { ...FILTROS_VACIOS, ...filtros }).filas,
+  };
+}
+
 export function useCitasDeLibro(id: string) {
-  return useQuery({
+  const query = useQuery({
     queryKey: claves.citasLibro(id),
     queryFn: () => citasDe({ libroId: id }),
     enabled: Boolean(id),
   });
+  return useConPendientes(query, { libroId: id });
 }
 
 export function useCitasDeSaga(id: string) {
-  return useQuery({
+  const query = useQuery({
     queryKey: claves.citasSaga(id),
     queryFn: () => citasDe({ sagaId: id }),
     enabled: Boolean(id),
   });
+  return useConPendientes(query, { sagaId: id });
 }
 
 // ───────────────────────────── mutaciones ─────────────────────────────

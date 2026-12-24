@@ -38,6 +38,8 @@ export interface CitaFila {
   categorias: CategoriaDeCita[];
   /** Total de filas que cumplen el filtro (igual en todas las filas de la página). */
   total: number;
+  /** Solo en el dispositivo: tiene cambios sin subir (con el motivo, si el servidor los rechazó). */
+  pendiente?: { error: string | null };
 }
 
 /** Parámetros de la RPC `buscar_citas`. */

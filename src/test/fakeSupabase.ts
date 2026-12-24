@@ -54,6 +54,7 @@ export function fakeSupabase(
     return builder;
   };
 
-  const client = { from, rpc, functions: { invoke } };
+  const auth = { getSession: async () => ({ data: { session: { user: { id: 'u1' } } } }) };
+  const client = { from, rpc, functions: { invoke }, auth };
   return { client, llamadas, invoke, rpc };
 }

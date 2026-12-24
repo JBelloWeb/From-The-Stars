@@ -303,14 +303,14 @@ La sección Citas muestra **"Mis citas"** por defecto y la base aparece en una p
 | Se borra una categoría propia | Se desvincula de las citas. Si una cita se queda sin categorías, se marca `pendiente_etiquetado`. |
 | Mismo personaje en varios libros de una saga | Se guarda como personaje de la saga. |
 | Cita editada después de haberse mostrado | El historial guarda solo el ID, así que no hay problema. |
-| Conflicto de sincronización offline (dos ediciones) | Gana la última edición, por `editada_en`. Es aceptable porque hay una soel usuario. |
+| Conflicto de sincronización offline (dos ediciones) | Gana el último cambio que llega al servidor. Es aceptable porque hay una soel usuario. |
 
 ### 2.9 Criterios de aceptación
 
 - [ ] Se puede crear una cita propia con texto y libro como únicos campos obligatorios, en 3 toques o menos después de pegar el texto.
 - [ ] Una cita guardada sin categorías recibe de 1 a 3 categorías de la IA sin que se muestre ningún paso de sugerencia ni confirmación.
 - [ ] Si el usuario eligió categorías, la IA no las cambia ni agrega otras.
-- [ ] Una cita creada sin conexión y sin categorías se sincroniza al reconectar y se etiqueta sola.
+- [x] Una cita creada sin conexión y sin categorías se sincroniza al reconectar y se etiqueta sola.
 - [ ] La búsqueda encuentra "corazon" en una cita que dice "Corazón".
 - [ ] Al pegar 50 citas en el formato definido se ven 50 filas en la vista previa, con los duplicados marcados.
 - [ ] Un CSV con columnas desconocidas se importa ignorándolas y lo avisa.
