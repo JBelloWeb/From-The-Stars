@@ -68,7 +68,9 @@ export function AjustesPage() {
           <button
             type="button"
             onClick={async () => {
-              await supabase.auth.signOut();
+              const { error } = await supabase.auth.signOut();
+              // Sin conexión no se puede avisar al servidor: se cierra al menos en este dispositivo.
+              if (error) await supabase.auth.signOut({ scope: 'local' });
               navigate('/entrar', { replace: true });
             }}
             className="flex min-h-12 w-full items-center gap-2 px-4 text-left text-body text-error-noche"

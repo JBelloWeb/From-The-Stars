@@ -1,22 +1,31 @@
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { PersistQueryClientProvider } from '@tanstack/react-query-persist-client';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { RouterProvider } from 'react-router';
 import { LazyToaster } from '@/app/LazyToaster';
 import { router } from '@/app/router';
+import { crearPersister, crearQueryClient, opcionesPersistencia } from '@/lib/cacheOffline';
+import { supabase } from '@/lib/supabase';
 import '@/styles/index.css';
 
-const queryClient = new QueryClient({
-  defaultOptions: {
-    queries: { retry: 1, refetchOnWindowFocus: false, networkMode: 'offlineFirst' },
-  },
+const queryClient = crearQueryClient();
+const persister = crearPersister();
+
+// Al cerrar sesión no queda nada guardado en el dispositivo.
+supabase.auth.onAuthStateChange((evento) => {
+  if (evento !== 'SIGNED_OUT') return;
+  queryClient.clear();
+  void persister.removeClient();
 });
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <QueryClientProvider client={queryClient}>
+    <PersistQueryClientProvider
+      client={queryClient}
+      persistOptions={opcionesPersistencia(persister)}
+    >
       <RouterProvider router={router} />
       <LazyToaster />
-    </QueryClientProvider>
+    </PersistQueryClientProvider>
   </StrictMode>,
 );

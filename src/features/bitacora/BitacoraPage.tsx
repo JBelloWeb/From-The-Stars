@@ -148,7 +148,7 @@ function Libros() {
         <p role="status" className="mt-6 text-center text-body text-bruma-300">
           Desempolvando la estantería…
         </p>
-      ) : estante.isError ? (
+      ) : estante.isLoadingError ? (
         <Paper seed="estante-error" className="mx-auto max-w-sm text-center">
           <p className="font-quote text-q-body text-tinta-900">
             La estantería no quiso abrirse. {mensajeDeError(estante.error)}
@@ -258,7 +258,7 @@ function Sagas() {
         Buscando las sagas…
       </p>
     );
-  if (sagas.isError)
+  if (sagas.isLoadingError)
     return (
       <p role="alert" className="mt-6 text-center text-body text-error-noche">
         {mensajeDeError(sagas.error)}

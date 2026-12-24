@@ -127,7 +127,7 @@ export function CitasPage() {
 
       {citas.isPending ? (
         <Esqueleto />
-      ) : citas.isError ? (
+      ) : citas.isLoadingError ? (
         <Paper seed="citas-error" className="mx-auto max-w-sm text-center">
           <p className="font-quote text-q-body text-tinta-900">
             El cajón no quiso abrirse. {mensajeDeError(citas.error)}
