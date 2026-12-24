@@ -27,7 +27,9 @@ const claves = JSON.parse(
     stdio: ['ignore', 'pipe', 'ignore'],
   }),
 );
-const serviceRoleKey = Object.values(claves.keys ?? claves).find((k) => k?.name === 'service_role')?.api_key;
+// La CLI devuelve un array o { keys: [...] }. Ojo: un array también tiene `.keys` (es un método).
+const lista = Array.isArray(claves) ? claves : claves.keys;
+const serviceRoleKey = lista?.find((k) => k?.name === 'service_role')?.api_key;
 if (!serviceRoleKey) throw new Error('No se encontró la clave service_role.');
 
 function pedirOculto(texto) {
