@@ -76,19 +76,22 @@ describe('entrar', () => {
     });
   });
 
-  it('error de red: sin conexión', async () => {
+  it('error de red: distingue estar sin internet de no llegar al servidor', async () => {
     const { client } = mockClient({
       data: null,
       error: new FunctionsFetchError(new TypeError('x')),
     });
+    await expect(entrar(client, '123456')).resolves.toEqual({ ok: false, motivo: 'sin_respuesta' });
+    const onLine = vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(false);
     await expect(entrar(client, '123456')).resolves.toEqual({ ok: false, motivo: 'sin_conexion' });
+    onLine.mockRestore();
   });
 
-  it('invoke que lanza TypeError: sin conexión', async () => {
+  it('invoke que lanza TypeError: no se llegó al servidor', async () => {
     const { client } = mockClient(async () => {
       throw new TypeError('Failed to fetch');
     });
-    await expect(entrar(client, '123456')).resolves.toEqual({ ok: false, motivo: 'sin_conexion' });
+    await expect(entrar(client, '123456')).resolves.toEqual({ ok: false, motivo: 'sin_respuesta' });
   });
 
   it('500: desconocido', async () => {

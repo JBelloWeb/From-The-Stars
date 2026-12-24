@@ -3,6 +3,9 @@
   // El nombre tiene que coincidir con el del proyecto en Cloudflare.
   "name": "from-the-stars",
   "compatibility_date": "2026-12-01",
+  // Una sola dirección: Supabase rechaza los enlaces por versión (CORS), así que no se publican.
+  "workers_dev": true,
+  "preview_urls": false,
   "assets": {
     "directory": "./dist",
     // Las rutas de la app (/citas, /bitacora…) abren index.html.

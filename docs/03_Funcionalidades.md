@@ -456,6 +456,7 @@ La sección Citas muestra **"Mis citas"** por defecto y la base aparece en una p
 | PIN incorrecto | El papel se sacude y se muestra cuántos intentos quedan. |
 | Bloqueo por intentos | "El sello no cede. Volvé a intentar en 15 minutos." |
 | Sin conexión y sin sesión | "Necesitás conexión para entrar la primera vez." |
+| Con internet, pero sin llegar al servidor | "No se pudo llegar a las estrellas. Revisá que la dirección sea la de siempre y probá de nuevo." |
 | Sin conexión y con sesión válida | Se entra a los datos en caché. Las cartas quedan deshabilitadas. |
 | Cambio de celular | Se entra con el PIN. Los datos están en la nube. |
 

@@ -18,6 +18,7 @@ export type EntrarResultado =
   | { ok: false; motivo: 'pin_invalido'; intentosRestantes: number | null }
   | { ok: false; motivo: 'bloqueado'; hasta: Date | null }
   | { ok: false; motivo: 'sin_conexion' }
+  | { ok: false; motivo: 'sin_respuesta' }
   | { ok: false; motivo: 'desconocido' };
 
 export type EntrarFallo = Exclude<EntrarResultado, { ok: true }>;
@@ -48,15 +49,19 @@ function esErrorDeRed(error: unknown): boolean {
   return typeof navigator !== 'undefined' && navigator.onLine === false;
 }
 
+/** Con internet, no llegar al servidor es otra cosa (caído, bloqueado o dirección no permitida). */
+const falloDeRed = (): EntrarFallo => ({
+  ok: false,
+  motivo: navigator.onLine === false ? 'sin_conexion' : 'sin_respuesta',
+});
+
 export async function entrar(client: SupabaseClientLike, pin: string): Promise<EntrarResultado> {
   let data: unknown;
   let error: unknown;
   try {
     ({ data, error } = await client.functions.invoke('entrar', { body: { pin } }));
   } catch (e) {
-    return esErrorDeRed(e)
-      ? { ok: false, motivo: 'sin_conexion' }
-      : { ok: false, motivo: 'desconocido' };
+    return esErrorDeRed(e) ? falloDeRed() : { ok: false, motivo: 'desconocido' };
   }
 
   if (error) {
@@ -83,9 +88,7 @@ export async function entrar(client: SupabaseClientLike, pin: string): Promise<E
       }
       return { ok: false, motivo: 'desconocido' };
     }
-    return esErrorDeRed(error)
-      ? { ok: false, motivo: 'sin_conexion' }
-      : { ok: false, motivo: 'desconocido' };
+    return esErrorDeRed(error) ? falloDeRed() : { ok: false, motivo: 'desconocido' };
   }
 
   if (!isTokens(data)) return { ok: false, motivo: 'desconocido' };
@@ -123,6 +126,8 @@ export function mensajeDeFallo(fallo: EntrarFallo): string {
         : 'El sello no cede. Volvé a intentar en un rato.';
     case 'sin_conexion':
       return 'Necesitás conexión para entrar la primera vez.';
+    case 'sin_respuesta':
+      return 'No se pudo llegar a las estrellas. Revisá que la dirección sea la de siempre y probá de nuevo.';
     case 'desconocido':
       return 'Las estrellas no respondieron esta vez. Probá de nuevo.';
   }

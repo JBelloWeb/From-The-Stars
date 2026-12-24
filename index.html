@@ -2,6 +2,11 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      // workers.dev también responde por http, y desde ahí Supabase rechaza el ingreso.
+      if (location.protocol === 'http:' && location.hostname.endsWith('.workers.dev'))
+        location.replace('https:' + location.href.slice(5));
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />

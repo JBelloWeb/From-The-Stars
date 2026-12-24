@@ -59,7 +59,8 @@ export function EntrarPage() {
       if (resultado.motivo === 'bloqueado') {
         setBloqueadoHasta(resultado.hasta ?? new Date(Date.now() + 15 * 60_000));
       }
-      if (!reduce && resultado.motivo !== 'sin_conexion') {
+      const sinRed = resultado.motivo === 'sin_conexion' || resultado.motivo === 'sin_respuesta';
+      if (!reduce && !sinRed) {
         void shake.start({
           x: [0, -4, 4, -4, 4, -2, 0],
           transition: { duration: 0.3, ease: 'linear' },
